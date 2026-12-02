@@ -1,3 +1,4 @@
+
 import { lazy, Suspense } from 'react'
 import Seo from '../components/Seo'
 import Hero from '../components/Hero'
@@ -23,42 +24,55 @@ export default function Home() {
   return (
     <>
       <Seo
-        title=""
-        description="Assignment Solution delivers subject-matched academic writing for students in the UK, USA, Australia, Canada and beyond — transparent pricing in your local currency."
+        title="Assignment Solution | Academic Writing Support"
+        description="Explore academic writing support, assignment guidance and subject-specific services at Assignment Solution. Get transparent pricing and reliable academic support."
         path="/"
       />
+
       <Hero />
+
       <TrustIndicators />
+
       <Suspense fallback={<SectionFallback />}>
         <Services />
       </Suspense>
+
       <Suspense fallback={<SectionFallback />}>
         <HowItWorks />
       </Suspense>
+
       <Suspense fallback={<SectionFallback />}>
         <WhyChooseUs />
       </Suspense>
+
       <Suspense fallback={<SectionFallback />}>
         <Statistics />
       </Suspense>
+
       <Suspense fallback={<SectionFallback />}>
         <Features />
       </Suspense>
+
       <Suspense fallback={<SectionFallback />}>
         <Writers />
       </Suspense>
+
       <Suspense fallback={<SectionFallback />}>
         <Testimonials />
       </Suspense>
+
       <Suspense fallback={<SectionFallback />}>
         <Pricing />
       </Suspense>
+
       <Suspense fallback={<SectionFallback />}>
         <FAQ />
       </Suspense>
+
       <Suspense fallback={<SectionFallback />}>
         <CTABanner />
       </Suspense>
+
       <Suspense fallback={<SectionFallback />}>
         <Contact />
       </Suspense>
