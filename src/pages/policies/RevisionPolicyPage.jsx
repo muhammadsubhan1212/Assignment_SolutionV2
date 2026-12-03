@@ -3,14 +3,15 @@ import LegalLayout, { LegalList } from '../../components/LegalLayout'
 export default function RevisionPolicyPage() {
   return (
     <LegalLayout
-      title="Revision Policy"
-      description="Assignment Solution revision windows and what qualifies as complimentary edits."
+      title="Revision Policy | Assignment Solution"
+      description="Learn about Assignment Solution's revision policy, including complimentary revision eligibility, revision request deadlines, scope changes and delivery conditions."
       path="/revision-policy"
     >
       <p>
         Complimentary revisions are available when feedback stays within the original brief, marking rubric, and
         agreed word count.
       </p>
+
       <LegalList
         items={[
           'Request revisions within the window stated on your order confirmation.',
