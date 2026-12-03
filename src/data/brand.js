@@ -11,7 +11,7 @@ export const brand = {
   rating: '4.9',
   ratingLabel: 'Excellent',
   copyrightYears: `2024–${new Date().getFullYear()}`,
-  domain: 'assignmentsolution.online',
+  domain: 'www.assignmentsolution.online',
 };
 
 export const navLinks = [
