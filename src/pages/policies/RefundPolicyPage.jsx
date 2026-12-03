@@ -4,11 +4,14 @@ import { brand } from '../../data/brand'
 export default function RefundPolicyPage() {
   return (
     <LegalLayout
-      title="Refund Policy"
-      description="Clear refund and cancellation terms for Assignment Solution orders."
+      title="Refund Policy | Assignment Solution"
+      description="Understand the Assignment Solution refund and cancellation policy, including eligibility, order cancellations, partial refunds, quality concerns and how to request a refund."
       path="/refund-policy"
     >
-      <p>Assignment Solution aims for fair resolution when work cannot proceed or delivery fails under confirmed terms.</p>
+      <p>
+        Assignment Solution aims for fair resolution when work cannot proceed or delivery fails under confirmed terms.
+      </p>
+
       <LegalList
         items={[
           'Cancellations before writer assignment may qualify for a full refund of amounts paid.',
@@ -17,7 +20,10 @@ export default function RefundPolicyPage() {
           'Chargebacks without contacting support may delay investigation outcomes.',
         ]}
       />
-      <p>Email {brand.email} with your order ID to start a refund review.</p>
+
+      <p>
+        Email {brand.email} with your order ID to start a refund review.
+      </p>
     </LegalLayout>
   )
 }
