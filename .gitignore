@@ -37,3 +37,4 @@ _audit_zanderio/bait-exfil-check.json
 .env
 .env.local
 .env.*.local
+.vercel
