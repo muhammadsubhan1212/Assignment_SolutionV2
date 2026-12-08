@@ -1,3 +1,12 @@
 {
-  "rewrites": [{ "source": "/((?!api/).*)", "destination": "/index.html" }]
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "installCommand": "dnf install -y nss nspr atk at-spi2-atk at-spi2-core cups-libs dbus-libs libdrm mesa-libgbm glib2 pango cairo alsa-lib libX11 libxcb libXcomposite libXdamage libXext libXfixes libXrandr libxkbcommon fontconfig dejavu-sans-fonts && npm install",
+  "buildCommand": "npm run build",
+  "rewrites": [
+    {
+      "source": "/((?!api/).*)",
+      "destination": "/"
+    }
+  ]
 }
