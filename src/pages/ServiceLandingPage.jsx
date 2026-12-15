@@ -1,11 +1,9 @@
+
 import { Link, useParams } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { Check, ArrowUpRight } from 'lucide-react'
 import Seo from '../components/Seo'
-import PriceCalculator from '../components/PriceCalculator'
 import Accordion from '../components/Accordion'
-import OrderCTA from '../components/OrderCTA'
-import { whyChooseItems } from '../data/home'
 import { getServiceBySlug, allServiceEntries } from '../data/servicesContent'
 import { img, servicePhotos } from '../data/images'
 
@@ -18,7 +16,7 @@ export default function ServiceLandingPage() {
       <>
         <Seo
           title="Service Not Found"
-          description="The requested service could not be found. Browse Assignment Solution's available academic support services."
+          description="Explore our educational guidance, tutoring, proofreading and editing resources."
           path={`/${slug || ''}`}
           noIndex={true}
         />
@@ -29,17 +27,15 @@ export default function ServiceLandingPage() {
           </p>
 
           <h1 className="mt-2 font-heading text-3xl font-extrabold text-ink-950">
-            This service doesn&apos;t exist
+            This service doesn't exist
           </h1>
 
-          <div className="mt-7 flex justify-center gap-3">
-            <Link
-              to="/services"
-              className="rounded-full bg-ink-950 px-6 py-3 text-sm font-medium text-white hover:bg-ink-800"
-            >
-              Browse services
-            </Link>
-          </div>
+          <Link
+            to="/services"
+            className="mt-7 inline-flex rounded-full bg-ink-950 px-6 py-3 text-sm font-medium text-white hover:bg-ink-800"
+          >
+            Explore educational services
+          </Link>
         </section>
       </>
     )
@@ -47,146 +43,194 @@ export default function ServiceLandingPage() {
 
   const related = allServiceEntries
     .filter(
-      (s) => s.category === service.category && s.slug !== service.slug
+      (item) =>
+        item.category === service.category &&
+        item.slug !== service.slug
     )
     .slice(0, 3)
 
   const serviceKeywords = [
     service.title,
     service.category,
-    'academic support',
-    'assignment guidance',
-    'university students',
-    'Assignment Solution',
+    'educational support',
+    'online learning',
+    'academic guidance',
+    'student learning support',
   ].join(', ')
 
   return (
     <>
       <Seo
-        title={service.seoTitle || `${service.title} | Academic Support Services`}
-        description={service.seoDescription || service.intro}
+        title={service.seoTitle}
+        description={service.seoDescription}
         path={`/${service.slug}`}
         keywords={serviceKeywords}
       />
 
-      {/* Split hero: dark editorial left + calculator right */}
+      {/* Hero */}
       <section className="border-b border-mist-200">
         <div className="grid lg:grid-cols-2">
           <div className="relative overflow-hidden bg-ink-950">
             <img
               src={img.studentWriting}
               alt=""
-              className="absolute inset-0 h-full w-full object-cover opacity-40"
+              className="absolute inset-0 h-full w-full object-cover opacity-30"
             />
 
             <div className="absolute inset-0 bg-gradient-to-br from-ink-950 via-ink-950/90 to-ink-900/70" />
 
-            <div className="relative px-5 pb-14 pt-32 sm:px-8 sm:pt-36 md:px-10 lg:pb-16 xl:pl-10">
-              <p className="mb-4 text-[12px] font-medium text-white/45">
+            <div className="relative px-5 pb-16 pt-32 sm:px-8 sm:pt-36 md:px-10 lg:pb-20">
+              <p className="mb-4 text-xs font-medium text-white/50">
                 <Link to="/services" className="hover:text-white">
-                  Services
+                  Educational Services
                 </Link>
 
-                <span className="mx-2 text-white/25">/</span>
+                <span className="mx-2">/</span>
 
-                <span className="text-white/75">{service.title}</span>
+                <span className="text-white/80">{service.title}</span>
               </p>
 
               <motion.h1
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-                className="max-w-[16ch] font-heading text-[2.1rem] font-extrabold leading-[1.05] tracking-[-0.03em] text-white md:text-[2.6rem]"
+                transition={{
+                  duration: 0.6,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+                className="max-w-[16ch] font-heading text-[2.1rem] font-extrabold leading-tight tracking-tight text-white md:text-[2.6rem]"
               >
                 {service.hero}
               </motion.h1>
 
-              <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-white/60">
+              <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-white/70">
                 {service.intro}
               </p>
 
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link
-                  to="/order-now"
+                  to="/contact-us"
                   className="inline-flex items-center rounded-full bg-brass-400 px-6 py-3 text-sm font-semibold text-ink-950 transition-colors hover:bg-brass-300"
                 >
-                  Start this service
+                  Ask about this service
                 </Link>
 
                 <Link
-                  to="/contact-us"
+                  to="/services"
                   className="inline-flex items-center rounded-lg border border-white/20 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
                 >
-                  Ask a question
+                  Explore services
                 </Link>
               </div>
             </div>
           </div>
 
-          <div className="relative bg-mist-50">
-            <div className="px-5 pb-14 pt-14 sm:px-8 md:px-10 lg:pt-32 xl:pr-10">
-              <div className="mx-auto w-full max-w-md lg:mx-0">
-                <PriceCalculator />
-              </div>
+          <div className="flex items-center bg-mist-50 px-6 py-14 sm:px-10 lg:px-12">
+            <div className="mx-auto max-w-md">
+              <span className="text-xs font-bold uppercase tracking-widest text-brass-600">
+                Learning and development
+              </span>
+
+              <h2 className="mt-4 font-heading text-2xl font-bold text-ink-950">
+                Develop your skills with the right guidance
+              </h2>
+
+              <p className="mt-4 text-sm leading-relaxed text-ink-600">
+                Every learner has different goals. Explore the available
+                support, understand the process, and choose the learning
+                guidance that suits your needs.
+              </p>
+
+              <ul className="mt-7 space-y-4">
+                {service.benefits.slice(0, 3).map((benefit) => (
+                  <li key={benefit} className="flex gap-3">
+                    <Check className="h-5 w-5 shrink-0 text-brass-600" />
+                    <span className="text-sm text-ink-700">
+                      {benefit}
+                    </span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Benefits */}
+      {/* Service benefits */}
       <section className="mx-auto max-w-6xl px-5 py-16 sm:px-6 sm:py-20 lg:px-8">
-        <h2 className="font-heading text-2xl font-semibold tracking-tight text-ink-950 sm:text-3xl">
-          Built for {service.title.toLowerCase()}
-        </h2>
+        <div className="max-w-2xl">
+          <p className="text-xs font-bold uppercase tracking-widest text-brass-600">
+            How we support learning
+          </p>
 
-        <p className="mt-3 max-w-lg text-[15px] leading-relaxed text-ink-600">
-          What students notice first when they work with us on this brief type.
-        </p>
+          <h2 className="mt-3 font-heading text-2xl font-semibold tracking-tight text-ink-950 sm:text-3xl">
+            Support designed around {service.title.toLowerCase()}
+          </h2>
+
+          <p className="mt-3 text-[15px] leading-relaxed text-ink-600">
+            Our approach focuses on helping learners understand concepts,
+            develop independent skills, and improve their own work.
+          </p>
+        </div>
 
         <div className="mt-8 grid gap-4 md:grid-cols-3">
-          {service.benefits.map((b) => (
+          {service.benefits.map((benefit) => (
             <div
-              key={b}
+              key={benefit}
               className="flex gap-3 border border-mist-200 bg-mist-50/60 p-6"
             >
               <Check className="mt-0.5 h-5 w-5 shrink-0 text-brass-600" />
+
               <span className="text-sm leading-relaxed text-ink-700">
-                {b}
+                {benefit}
               </span>
             </div>
           ))}
         </div>
       </section>
 
-      {/* Why students stay */}
+      {/* Learning approach */}
       <section className="border-y border-mist-200 bg-mist-50 py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
-          <h2 className="mb-10 text-center font-heading text-2xl font-semibold tracking-tight text-ink-950 sm:text-3xl">
-            Why students stay with the desk
-          </h2>
+          <div className="mx-auto max-w-2xl text-center">
+            <h2 className="font-heading text-2xl font-semibold text-ink-950 sm:text-3xl">
+              A focus on independent learning
+            </h2>
 
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {whyChooseItems.slice(0, 3).map((item) => (
+            <p className="mt-4 text-sm leading-relaxed text-ink-600">
+              Educational support should help you build knowledge and
+              confidence. Our learning approach emphasises understanding,
+              constructive feedback, and your own academic development.
+            </p>
+          </div>
+
+          <div className="mt-10 grid gap-5 md:grid-cols-3">
+            {[
+              {
+                title: 'Understand',
+                description:
+                  'Develop a clearer understanding of concepts, methods, and subject requirements.',
+              },
+              {
+                title: 'Practise',
+                description:
+                  'Build skills through independent practice, explanations, and constructive feedback.',
+              },
+              {
+                title: 'Improve',
+                description:
+                  'Apply what you learn to strengthen your own knowledge and work.',
+              },
+            ].map((item) => (
               <div
                 key={item.title}
                 className="rounded-2xl border border-mist-200 bg-white p-6"
               >
-                <div className="mb-3 flex items-baseline gap-2">
-                  <span className="font-heading text-2xl font-bold text-ink-950">
-                    {item.stat}
-                  </span>
-
-                  <span className="text-[11px] text-ink-500">
-                    {item.statLabel}
-                  </span>
-                </div>
-
-                <h3 className="font-heading text-base font-semibold text-ink-950">
+                <h3 className="font-heading text-lg font-semibold text-ink-950">
                   {item.title}
                 </h3>
 
-                <p className="mt-1.5 text-sm leading-relaxed text-ink-600">
-                  {item.body}
+                <p className="mt-2 text-sm leading-relaxed text-ink-600">
+                  {item.description}
                 </p>
               </div>
             ))}
@@ -194,23 +238,24 @@ export default function ServiceLandingPage() {
         </div>
       </section>
 
-      {/* Related + FAQ */}
+      {/* Related services and FAQ */}
       <section className="mx-auto max-w-6xl px-5 py-16 sm:px-6 sm:py-20 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
           {related.length > 0 && (
             <div>
-              <h2 className="mb-6 font-heading text-xl font-semibold tracking-tight text-ink-950">
-                Related services
+              <h2 className="mb-6 font-heading text-xl font-semibold text-ink-950">
+                Related educational services
               </h2>
 
               <div className="space-y-3">
-                {related.map((r, i) => {
-                  const photo = servicePhotos[i % servicePhotos.length]
+                {related.map((item, index) => {
+                  const photo =
+                    servicePhotos[index % servicePhotos.length]
 
                   return (
                     <Link
-                      key={r.slug}
-                      to={`/${r.slug}`}
+                      key={item.slug}
+                      to={`/${item.slug}`}
                       className="group flex items-center gap-4 rounded-2xl border border-mist-200 bg-white p-3 pr-5 transition-all hover:border-mist-300 hover:bg-mist-50"
                     >
                       <div className="relative h-16 w-20 shrink-0 overflow-hidden bg-ink-900">
@@ -224,11 +269,11 @@ export default function ServiceLandingPage() {
 
                       <div className="min-w-0 flex-1">
                         <h3 className="text-sm font-semibold text-ink-950">
-                          {r.title}
+                          {item.title}
                         </h3>
 
-                        <p className="mt-0.5 line-clamp-1 text-[13px] text-ink-600">
-                          {r.hero}
+                        <p className="mt-1 line-clamp-1 text-xs text-ink-600">
+                          {item.hero}
                         </p>
                       </div>
 
@@ -244,8 +289,8 @@ export default function ServiceLandingPage() {
           )}
 
           <div>
-            <h2 className="mb-4 font-heading text-xl font-semibold tracking-tight text-ink-950">
-              Questions about this service
+            <h2 className="mb-4 font-heading text-xl font-semibold text-ink-950">
+              Frequently asked questions
             </h2>
 
             <Accordion items={service.faqs} />
@@ -253,7 +298,26 @@ export default function ServiceLandingPage() {
         </div>
       </section>
 
-      <OrderCTA title={`Start your ${service.title.toLowerCase()} brief`} />
+      {/* Contact CTA */}
+      <section className="bg-ink-950 px-5 py-16 text-center sm:py-20">
+        <div className="mx-auto max-w-2xl">
+          <h2 className="font-heading text-2xl font-bold text-white sm:text-3xl">
+            Have questions about {service.title.toLowerCase()}?
+          </h2>
+
+          <p className="mt-4 text-sm leading-relaxed text-white/65">
+            Contact our team to discuss your learning goals and find out
+            whether suitable educational support is available.
+          </p>
+
+          <Link
+            to="/contact-us"
+            className="mt-8 inline-flex rounded-full bg-brass-400 px-7 py-3 text-sm font-semibold text-ink-950 transition-colors hover:bg-brass-300"
+          >
+            Contact our team
+          </Link>
+        </div>
+      </section>
     </>
   )
 }
