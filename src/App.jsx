@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react'
-import { Routes, Route } from 'react-router-dom'
+import { Routes, Route, Navigate } from 'react-router-dom'
 import { Toaster } from 'react-hot-toast'
 import { AuthProvider } from './context/AuthContext'
 import { CurrencyProvider } from './context/CurrencyContext'
@@ -8,7 +8,6 @@ import HomePage from './pages/Home'
 
 const ServicesPage = lazy(() => import('./pages/ServicesPage'))
 const ServiceLandingPage = lazy(() => import('./pages/ServiceLandingPage'))
-const OrderNowPage = lazy(() => import('./pages/OrderNowPage'))
 const ContactPage = lazy(() => import('./pages/ContactPage'))
 const AboutPage = lazy(() => import('./pages/AboutPage'))
 const ReviewsPage = lazy(() => import('./pages/ReviewsPage'))
@@ -46,12 +45,20 @@ export default function App() {
             },
           }}
         />
+
         <Suspense fallback={<PageFallback />}>
           <Routes>
             <Route element={<MainLayout />}>
               <Route index element={<HomePage />} />
+
               <Route path="services" element={<ServicesPage />} />
-              <Route path="order-now" element={<OrderNowPage />} />
+
+              {/* Retire the old academic ordering page */}
+              <Route
+                path="order-now"
+                element={<Navigate to="/services" replace />}
+              />
+
               <Route path="contact-us" element={<ContactPage />} />
               <Route path="about-us" element={<AboutPage />} />
               <Route path="reviews" element={<ReviewsPage />} />
@@ -59,10 +66,12 @@ export default function App() {
               <Route path="blogs/:slug" element={<BlogPostPage />} />
               <Route path="login" element={<LoginPage />} />
               <Route path="sitemap" element={<SitemapPage />} />
+
               <Route path="privacy-policy" element={<PrivacyPolicyPage />} />
               <Route path="terms-and-conditions" element={<TermsPage />} />
               <Route path="revision-policy" element={<RevisionPolicyPage />} />
               <Route path="refund-policy" element={<RefundPolicyPage />} />
+
               <Route path=":slug" element={<ServiceLandingPage />} />
               <Route path="*" element={<NotFoundPage />} />
             </Route>
