@@ -2,7 +2,6 @@ import { Link, useParams } from 'react-router-dom'
 import { ArrowLeft, ArrowUpRight } from 'lucide-react'
 import Seo from '../components/Seo'
 import PageHeader from '../components/PageHeader'
-import OrderCTA from '../components/OrderCTA'
 import { getPostBySlug, blogPosts } from '../data/blogs'
 import { formatDate } from '../utils/helpers'
 import { img } from '../data/images'
@@ -14,6 +13,18 @@ const relatedPhotos = [
   img.studentReading,
 ]
 
+function getRelatedPosts(post) {
+  const sameCategory = blogPosts.filter(
+    (item) => item.slug !== post.slug && item.category === post.category
+  )
+
+  const otherPosts = blogPosts.filter(
+    (item) => item.slug !== post.slug && item.category !== post.category
+  )
+
+  return [...sameCategory, ...otherPosts].slice(0, 2)
+}
+
 export default function BlogPostPage() {
   const { slug } = useParams()
   const post = getPostBySlug(slug)
@@ -23,7 +34,7 @@ export default function BlogPostPage() {
       <>
         <Seo
           title="Article Not Found"
-          description="The requested article could not be found. Browse the Assignment Solution blog for study tips and academic writing guidance."
+          description="This article could not be found. Explore our educational support blog for study skills, academic writing guidance and referencing advice."
           path={`/blogs/${slug || ''}`}
           noIndex={true}
         />
@@ -48,26 +59,52 @@ export default function BlogPostPage() {
     )
   }
 
-  const more = blogPosts
-    .filter((p) => p.slug !== post.slug)
-    .slice(0, 2)
+  const more = getRelatedPosts(post)
 
   const articleKeywords = [
     post.title,
     post.category,
-    'academic writing',
-    'study tips',
-    'university guidance',
-    'Assignment Solution',
+    'academic study skills',
+    'university learning',
+    'academic guidance',
   ].join(', ')
+
+  const articleSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.title,
+    description: post.excerpt,
+    datePublished: post.date,
+    dateModified: post.date,
+    author: {
+      '@type': 'Organization',
+      name: post.author,
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: 'Assignment Solution',
+      url: 'https://www.assignmentsolution.online/',
+    },
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': `https://www.assignmentsolution.online/blogs/${post.slug}`,
+    },
+  }
 
   return (
     <>
       <Seo
-        title={`${post.title} | Academic Writing Blog`}
+        title={`${post.title} | Assignment Solution`}
         description={post.excerpt}
         path={`/blogs/${post.slug}`}
         keywords={articleKeywords}
+      />
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(articleSchema).replace(/</g, '\\u003c'),
+        }}
       />
 
       <PageHeader
@@ -87,9 +124,14 @@ export default function BlogPostPage() {
           </span>
 
           <span className="text-mist-300">·</span>
-          <span className="font-medium text-ink-800">{post.author}</span>
+
+          <span className="font-medium text-ink-800">
+            {post.author}
+          </span>
+
           <span>·</span>
-          <span>{formatDate(post.date)}</span>
+          <time dateTime={post.date}>{formatDate(post.date)}</time>
+
           <span>·</span>
           <span>{post.readTime}</span>
         </div>
@@ -103,6 +145,35 @@ export default function BlogPostPage() {
               {para}
             </p>
           ))}
+        </div>
+
+        <div className="mt-12 rounded-2xl border border-mist-200 bg-mist-50 p-6 sm:p-8">
+          <h2 className="font-heading text-xl font-semibold text-ink-950">
+            Need guidance with your studies?
+          </h2>
+
+          <p className="mt-3 text-sm leading-7 text-ink-600">
+            Explore our online tutoring, academic proofreading, editing and
+            study skills support. Our services are designed to help you
+            develop your own understanding and improve your work.
+          </p>
+
+          <div className="mt-5 flex flex-wrap gap-3">
+            <Link
+              to="/services"
+              className="inline-flex items-center gap-2 rounded-full bg-ink-950 px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-ink-800"
+            >
+              Explore services
+              <ArrowUpRight size={15} />
+            </Link>
+
+            <Link
+              to="/contact-us"
+              className="inline-flex items-center gap-2 rounded-full border border-mist-300 px-5 py-3 text-sm font-medium text-ink-700 transition-colors hover:border-ink-950 hover:text-ink-950"
+            >
+              Contact us
+            </Link>
+          </div>
         </div>
 
         <div className="mt-12 border-t border-mist-200 pt-8">
@@ -120,14 +191,14 @@ export default function BlogPostPage() {
         <section className="border-t border-mist-200 bg-mist-50 py-16">
           <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
             <h2 className="mb-6 font-heading text-xl font-semibold tracking-tight text-ink-950">
-              Keep reading
+              Related articles
             </h2>
 
             <div className="grid gap-5 sm:grid-cols-2">
-              {more.map((p, i) => (
+              {more.map((item, i) => (
                 <Link
-                  key={p.slug}
-                  to={`/blogs/${p.slug}`}
+                  key={item.slug}
+                  to={`/blogs/${item.slug}`}
                   className="group overflow-hidden rounded-2xl border border-mist-200 bg-white transition-all hover:border-mist-300"
                 >
                   <div className="relative aspect-[16/9] overflow-hidden bg-ink-900">
@@ -142,11 +213,11 @@ export default function BlogPostPage() {
                   <div className="flex items-start justify-between gap-3 p-6">
                     <div>
                       <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-brass-600">
-                        {p.category}
+                        {item.category}
                       </span>
 
                       <h3 className="mt-2 font-heading text-base font-semibold leading-tight text-ink-950">
-                        {p.title}
+                        {item.title}
                       </h3>
                     </div>
 
@@ -161,8 +232,6 @@ export default function BlogPostPage() {
           </div>
         </section>
       )}
-
-      <OrderCTA />
     </>
   )
 }
