@@ -3,10 +3,12 @@ import { brand } from '../data/brand'
 
 export default function Seo({
   title,
-  description = 'Assignment Solution provides academic writing support, assignment guidance and subject-specific services for students worldwide.',
+  description = 'Explore online tutoring, academic proofreading, editing, research methodology guidance and study skills support from Assignment Solution.',
   path = '/',
-  keywords = 'academic writing, assignment help, thesis help, essay writing, assignment solution, UK, USA, Australia',
+  keywords = '',
   noIndex = false,
+  language = 'en-GB',
+  alternates = [],
 }) {
   const brandName = brand.name
   const cleanTitle = title || brand.tagline
@@ -27,6 +29,10 @@ export default function Seo({
   useEffect(() => {
     document.title = fullTitle
 
+    // Update HTML language
+    document.documentElement.lang = language
+
+    // Reusable metadata helper
     const setMeta = (name, content, property = false) => {
       const attribute = property ? 'property' : 'name'
 
@@ -45,9 +51,14 @@ export default function Seo({
 
     // Basic SEO metadata
     setMeta('description', description)
-    setMeta('keywords', keywords)
     setMeta('robots', noIndex ? 'noindex, nofollow' : 'index, follow')
     setMeta('googlebot', noIndex ? 'noindex, nofollow' : 'index, follow')
+
+    // Keep keywords for backward compatibility.
+    // Google does not use the meta keywords tag for ranking.
+    if (keywords) {
+      setMeta('keywords', keywords)
+    }
 
     // Canonical URL
     let canonical = document.head.querySelector(
@@ -68,11 +79,29 @@ export default function Seo({
     setMeta('og:type', 'website', true)
     setMeta('og:url', canonicalUrl, true)
     setMeta('og:site_name', brandName, true)
+    setMeta('og:locale', language.replace('-', '_'), true)
 
     // Twitter metadata
     setMeta('twitter:card', 'summary_large_image')
     setMeta('twitter:title', fullTitle)
     setMeta('twitter:description', description)
+
+    // Remove alternate language links from the previous page
+    document.head
+      .querySelectorAll('link[rel="alternate"][hreflang]')
+      .forEach((element) => element.remove())
+
+    // Add alternate language links when translated pages exist
+    alternates.forEach((alternate) => {
+      if (!alternate.language || !alternate.url) return
+
+      const link = document.createElement('link')
+      link.setAttribute('rel', 'alternate')
+      link.setAttribute('hreflang', alternate.language)
+      link.setAttribute('href', alternate.url)
+
+      document.head.appendChild(link)
+    })
 
   }, [
     fullTitle,
@@ -81,6 +110,8 @@ export default function Seo({
     canonicalUrl,
     brandName,
     noIndex,
+    language,
+    alternates,
   ])
 
   return null
