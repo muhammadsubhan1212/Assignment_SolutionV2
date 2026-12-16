@@ -1,16 +1,21 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { ArrowRight, Star, ShieldCheck, Clock, CheckCircle2, FileText } from 'lucide-react'
+import {
+  ArrowRight,
+  BookOpen,
+  GraduationCap,
+  ShieldCheck,
+  MessageCircle,
+  CheckCircle2,
+} from 'lucide-react'
 import { img } from '../data/images'
 
 const ease = [0.16, 1, 0.3, 1]
 
-const avatars = ['ET', 'JW', 'AK', 'SM']
-
 const highlights = [
-  { icon: ShieldCheck, label: 'Plagiarism-free' },
-  { icon: Clock, label: 'On-time, every time' },
-  { icon: CheckCircle2, label: 'Free revisions' },
+  { icon: GraduationCap, label: 'Personalised learning support' },
+  { icon: ShieldCheck, label: 'Student-focused guidance' },
+  { icon: CheckCircle2, label: 'Clear, constructive feedback' },
 ]
 
 export default function Hero() {
@@ -24,6 +29,7 @@ export default function Hero() {
             'radial-gradient(ellipse 70% 60% at 85% 20%, rgba(184,149,106,0.22), transparent 60%), radial-gradient(ellipse 60% 60% at 0% 100%, rgba(77,112,137,0.35), transparent 60%)',
         }}
       />
+
       <div
         className="pointer-events-none absolute inset-0 -z-10 opacity-[0.07]"
         style={{
@@ -44,10 +50,10 @@ export default function Hero() {
             transition={{ duration: 0.6, ease }}
             className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.06] py-1.5 pl-1.5 pr-4 text-[12.5px] font-medium text-white/80 backdrop-blur"
           >
-            <span className="flex items-center gap-1 rounded-full bg-brass-400 px-2 py-0.5 text-[11px] font-bold text-ink-950">
-              <Star size={11} fill="currentColor" /> 4.9
+            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-brass-400 text-ink-950">
+              <BookOpen size={14} />
             </span>
-            Rated excellent by 50,000+ students
+            Educational support built around your goals
           </motion.div>
 
           <motion.h1
@@ -56,14 +62,24 @@ export default function Hero() {
             transition={{ duration: 0.75, delay: 0.08, ease }}
             className="mt-6 font-heading text-[clamp(2.4rem,6.2vw,4.6rem)] font-semibold leading-[1.02] tracking-[-0.03em] text-white"
           >
-            Academic writing that earns the grade you{' '}
-            <span className="relative whitespace-nowrap italic text-brass-300">
-              studied for
-              <svg className="absolute -bottom-2 left-0 w-full text-brass-400/60" viewBox="0 0 300 12" fill="none" preserveAspectRatio="none" aria-hidden>
-                <path d="M2 9c60-6 160-8 296-3" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+            Learn with confidence.
+            <span className="relative mt-2 block italic text-brass-300">
+              Make progress with purpose.
+              <svg
+                className="absolute -bottom-2 left-0 w-full max-w-[390px] text-brass-400/60"
+                viewBox="0 0 300 12"
+                fill="none"
+                preserveAspectRatio="none"
+                aria-hidden
+              >
+                <path
+                  d="M2 9c60-6 160-8 296-3"
+                  stroke="currentColor"
+                  strokeWidth="3"
+                  strokeLinecap="round"
+                />
               </svg>
             </span>
-            .
           </motion.h1>
 
           <motion.p
@@ -72,8 +88,10 @@ export default function Hero() {
             transition={{ duration: 0.7, delay: 0.18, ease }}
             className="mt-6 max-w-xl text-[16px] leading-relaxed text-white/65 sm:text-[17px]"
           >
-            Subject-matched specialists, transparent pricing in your own currency, and drafts you can defend with
-            confidence — from first-year essays to doctoral chapters.
+            Build your academic skills with personalised tutoring,
+            proofreading, editing and research methodology guidance.
+            Get constructive feedback and practical support while keeping
+            your learning and original work at the centre.
           </motion.p>
 
           <motion.div
@@ -82,12 +100,17 @@ export default function Hero() {
             transition={{ duration: 0.7, delay: 0.26, ease }}
             className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center"
           >
-            <Link to="/order-now" className="btn btn-brass btn-lg group">
-              Get a free quote
-              <ArrowRight size={17} className="transition-transform group-hover:translate-x-0.5" />
+            <Link to="/services" className="btn btn-brass btn-lg group">
+              Explore learning support
+              <ArrowRight
+                size={17}
+                className="transition-transform group-hover:translate-x-0.5"
+              />
             </Link>
-            <Link to="/services" className="btn btn-ghost-light btn-lg">
-              Explore services
+
+            <Link to="/contact-us" className="btn btn-ghost-light btn-lg">
+              <MessageCircle size={16} />
+              Talk to our team
             </Link>
           </motion.div>
 
@@ -95,33 +118,16 @@ export default function Hero() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.4 }}
-            className="mt-10 flex flex-col gap-5 border-t border-white/10 pt-7 sm:flex-row sm:items-center sm:gap-8"
+            className="mt-10 flex flex-col gap-5 border-t border-white/10 pt-7"
           >
-            <div className="flex items-center gap-3">
-              <div className="flex -space-x-2.5">
-                {avatars.map((a, i) => (
-                  <span
-                    key={a}
-                    className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-ink-950 text-[11px] font-bold text-ink-950"
-                    style={{ background: ['#e0ccad', '#c5d3de', '#ccae7f', '#dde3df'][i] }}
-                  >
-                    {a}
-                  </span>
-                ))}
-              </div>
-              <div className="text-[12.5px] leading-tight text-white/60">
-                <div className="flex gap-0.5 text-brass-300">
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <Star key={i} size={12} fill="currentColor" />
-                  ))}
-                </div>
-                <span className="mt-1 block">Trusted in UK · USA · AU · CA</span>
-              </div>
-            </div>
-            <ul className="flex flex-wrap gap-x-5 gap-y-2">
+            <ul className="flex flex-wrap gap-x-5 gap-y-3">
               {highlights.map(({ icon: Icon, label }) => (
-                <li key={label} className="flex items-center gap-1.5 text-[13px] font-medium text-white/70">
-                  <Icon size={15} className="text-brass-300" /> {label}
+                <li
+                  key={label}
+                  className="flex items-center gap-1.5 text-[13px] font-medium text-white/70"
+                >
+                  <Icon size={15} className="text-brass-300" />
+                  {label}
                 </li>
               ))}
             </ul>
@@ -136,11 +142,16 @@ export default function Hero() {
           className="relative mx-auto w-full max-w-[520px] lg:max-w-none"
         >
           <div className="relative aspect-[4/5] overflow-hidden rounded-[28px] border border-white/10 shadow-[0_40px_100px_-30px_rgba(0,0,0,0.7)] sm:aspect-[5/5] lg:aspect-[4/5]">
-            <img src={img.hero} alt={img.heroAlt} className="img-cover ken-burns" fetchPriority="high" />
+            <img
+              src={img.hero}
+              alt="Student studying and developing academic skills"
+              className="img-cover ken-burns"
+              fetchPriority="high"
+            />
             <div className="absolute inset-0 bg-gradient-to-t from-ink-950/60 via-transparent to-transparent" />
           </div>
 
-          {/* Floating: delivery card */}
+          {/* Floating learning support card */}
           <motion.div
             initial={{ opacity: 0, x: -16 }}
             animate={{ opacity: 1, x: 0 }}
@@ -149,32 +160,42 @@ export default function Hero() {
           >
             <div className="flex items-center gap-3">
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
-                <FileText size={18} />
+                <BookOpen size={18} />
               </span>
+
               <div className="min-w-0">
-                <p className="truncate text-[13px] font-bold text-ink-950">Dissertation — Ch. 3</p>
-                <p className="text-[11.5px] text-ink-500">Delivered 6h before deadline</p>
+                <p className="truncate text-[13px] font-bold text-ink-950">
+                  Your learning journey
+                </p>
+                <p className="text-[11.5px] text-ink-500">
+                  Guidance at every step
+                </p>
               </div>
             </div>
-            <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-mist-100">
-              <motion.div
-                initial={{ width: 0 }}
-                animate={{ width: '100%' }}
-                transition={{ duration: 1.4, delay: 0.9, ease }}
-                className="h-full rounded-full bg-gradient-to-r from-brass-400 to-emerald-500"
-              />
+
+            <div className="mt-3 flex items-center gap-2">
+              <span className="h-1.5 flex-1 rounded-full bg-emerald-500" />
+              <span className="h-1.5 flex-1 rounded-full bg-emerald-500/70" />
+              <span className="h-1.5 flex-1 rounded-full bg-mist-200" />
             </div>
           </motion.div>
 
-          {/* Floating: grade card */}
+          {/* Floating feedback card */}
           <motion.div
             initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.7, ease }}
             className="absolute -right-2 top-8 rounded-2xl border border-white/10 bg-ink-900/90 px-4 py-3 text-white shadow-2xl backdrop-blur sm:-right-6"
           >
-            <p className="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-white/50">On-time rate</p>
-            <p className="mt-0.5 font-heading text-3xl font-semibold text-brass-300">98%</p>
+            <p className="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-white/50">
+              Our approach
+            </p>
+            <p className="mt-0.5 font-heading text-xl font-semibold text-brass-300">
+              Learn. Improve.
+            </p>
+            <p className="text-[11px] text-white/60">
+              Grow with confidence.
+            </p>
           </motion.div>
         </motion.div>
       </div>
