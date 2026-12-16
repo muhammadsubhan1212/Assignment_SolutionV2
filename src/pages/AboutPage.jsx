@@ -1,47 +1,65 @@
-
 import { motion } from 'framer-motion'
-import { Check } from 'lucide-react'
+import { Check, BookOpen, GraduationCap, Lightbulb, ShieldCheck } from 'lucide-react'
 import Seo from '../components/Seo'
 import PageHeader from '../components/PageHeader'
-import OrderCTA from '../components/OrderCTA'
-import { img, writerPhotos, whyPhotos } from '../data/images'
+import { Link } from 'react-router-dom'
+import { img, whyPhotos } from '../data/images'
 
 const values = [
-  'Ethical academic support that helps you learn from strong drafts',
-  'Subject-aware pairing instead of anonymous guesswork',
-  'Clear communication from first quote to final handoff',
-  'Respect for privacy, originality standards, and fair timelines',
+  'Helping students understand challenging academic concepts',
+  'Supporting independent learning and critical thinking',
+  'Providing constructive feedback on student-written work',
+  'Respecting academic integrity and student ownership',
+  'Communicating clearly and treating personal information carefully',
 ]
 
-const stats = [
-  { value: '15,000+', label: 'Projects delivered' },
-  { value: '300+', label: 'Vetted specialists' },
-  { value: '98%', label: 'On-time delivery' },
-  { value: '4.9/5', label: 'Average rating' },
+const principles = [
+  {
+    icon: BookOpen,
+    title: 'Learning comes first',
+    description:
+      'Our support is designed to strengthen understanding, develop academic skills and help students approach their studies with greater confidence.',
+  },
+  {
+    icon: GraduationCap,
+    title: 'Student ownership',
+    description:
+      'Students remain responsible for their own academic work. We provide guidance, tutoring and editorial feedback rather than completing assessed work for submission.',
+  },
+  {
+    icon: Lightbulb,
+    title: 'Practical guidance',
+    description:
+      'From research methodology to writing development, we focus on useful explanations and feedback that students can apply independently.',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Responsible support',
+    description:
+      'We aim to provide transparent communication, appropriate educational assistance and respectful handling of enquiries.',
+  },
 ]
 
 const mosaic = [
-  writerPhotos[0],
   whyPhotos[0],
-  writerPhotos[1],
+  whyPhotos[1],
   whyPhotos[2],
-  writerPhotos[2],
+  whyPhotos[3],
 ]
 
 export default function AboutPage() {
   return (
     <>
       <Seo
-        title="About Assignment Solution | Our Story & Approach"
-        description="Discover Assignment Solution, an academic writing support service connecting students with subject-aware specialists. Learn about our approach to academic support, transparent pricing, communication and student-focused service."
+        title="About Assignment Solution | Our Educational Approach"
+        description="Learn about Assignment Solution and our approach to online tutoring, academic proofreading, editing, research methodology guidance and independent student learning."
         path="/about-us"
-        keywords="about Assignment Solution, academic writing support company, academic writing services, student writing support, academic specialists, assignment guidance, academic editing support"
       />
 
       <PageHeader
         eyebrow="Who we are"
-        title="A modern academic writing studio"
-        subtitle="For students who value clarity, originality, and humane deadlines — wherever in the world they study."
+        title="Supporting learning with purpose"
+        subtitle="Educational guidance that helps students build knowledge, improve academic skills and approach their studies with confidence."
         crumbs={[{ label: 'About Us' }]}
         image={img.writers}
       />
@@ -55,26 +73,37 @@ export default function AboutPage() {
               </p>
 
               <h2 className="mt-3 font-heading text-[clamp(1.75rem,3vw,2.5rem)] font-semibold text-ink-950">
-                Coordination-first writing support
+                Making educational support more accessible
               </h2>
 
               <div className="mt-6 space-y-5 text-[15px] leading-relaxed text-ink-600">
                 <p>
-                  Assignment Solution grew from a simple observation: students rarely fail for lack of ambition — they
-                  fail when workload outpaces time. We built a coordination-first writing desk that matches each brief
-                  to a specialist, keeps quotes transparent in your local currency, and treats revisions as part of the
-                  craft.
+                  Every student has different learning goals, academic
+                  challenges and ways of understanding new concepts.
+                  Sometimes, additional explanation, constructive feedback
+                  or guidance from an experienced tutor can make the learning
+                  process clearer.
                 </p>
 
                 <p>
-                  Whether you are shaping an undergraduate essay, polishing a research proposal, or preparing a graduate
-                  thesis chapter, our writers and editors work as an extension of your planning process — not a
-                  black-box mill.
+                  Assignment Solution focuses on educational support that
+                  encourages students to develop their own knowledge and
+                  academic abilities. Our services include online tutoring,
+                  academic proofreading, editing, research methodology
+                  guidance and study skills support.
                 </p>
 
                 <p>
-                  We serve students across the UK, USA, Australia, New Zealand, Canada, Europe, South Korea, the Middle
-                  East, and beyond, adapting to referencing styles and institutional expectations wherever you are.
+                  We aim to make these services accessible to learners
+                  internationally, including students in the UK, Ireland,
+                  Germany, France, the Netherlands and other European
+                  countries.
+                </p>
+
+                <p>
+                  Our approach is straightforward: understand the student's
+                  needs, identify appropriate support and provide practical
+                  guidance that can be applied to their own academic work.
                 </p>
               </div>
 
@@ -106,25 +135,41 @@ export default function AboutPage() {
             >
               <div className="space-y-3 pt-8">
                 <div className="relative aspect-[3/4] overflow-hidden rounded-[22px]">
-                  <img src={mosaic[0]} alt="" loading="lazy" className="img-cover" />
+                  <img
+                    src={mosaic[0]}
+                    alt="Educational learning and study support"
+                    loading="lazy"
+                    className="img-cover"
+                  />
                 </div>
 
                 <div className="relative aspect-square overflow-hidden">
-                  <img src={mosaic[1]} alt="" loading="lazy" className="img-cover" />
+                  <img
+                    src={mosaic[1]}
+                    alt="Academic study environment"
+                    loading="lazy"
+                    className="img-cover"
+                  />
                 </div>
               </div>
 
               <div className="space-y-3">
                 <div className="relative aspect-square overflow-hidden">
-                  <img src={mosaic[2]} alt="" loading="lazy" className="img-cover" />
+                  <img
+                    src={mosaic[2]}
+                    alt="Student learning resources"
+                    loading="lazy"
+                    className="img-cover"
+                  />
                 </div>
 
                 <div className="relative aspect-[3/4] overflow-hidden rounded-[22px]">
-                  <img src={mosaic[3]} alt="" loading="lazy" className="img-cover" />
-                </div>
-
-                <div className="relative aspect-[4/3] overflow-hidden rounded-[22px]">
-                  <img src={mosaic[4]} alt="" loading="lazy" className="img-cover" />
+                  <img
+                    src={mosaic[3]}
+                    alt="Academic learning environment"
+                    loading="lazy"
+                    className="img-cover"
+                  />
                 </div>
               </div>
             </motion.div>
@@ -134,26 +179,39 @@ export default function AboutPage() {
 
       <section className="bg-ink-950 py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
-          <p className="mb-8 text-center text-[11px] font-semibold uppercase tracking-[0.2em] text-brass-300">
-            By the numbers
+          <p className="text-center text-[11px] font-semibold uppercase tracking-[0.2em] text-brass-300">
+            Our approach
           </p>
 
-          <div className="grid grid-cols-2 gap-px overflow-hidden border border-ink-800 bg-ink-800/60 sm:grid-cols-4">
-            {stats.map((s, i) => (
+          <h2 className="mx-auto mt-3 max-w-2xl text-center font-heading text-3xl font-semibold text-white sm:text-4xl">
+            Education built around understanding
+          </h2>
+
+          <p className="mx-auto mt-4 max-w-2xl text-center text-[14px] leading-relaxed text-white/55">
+            We believe useful academic support should help students become
+            more confident and independent learners.
+          </p>
+
+          <div className="mt-10 grid gap-5 sm:grid-cols-2">
+            {principles.map(({ icon: Icon, title, description }, index) => (
               <motion.div
-                key={s.label}
+                key={title}
                 initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.08 }}
-                className="bg-ink-950 p-8 text-center"
+                transition={{ duration: 0.5, delay: index * 0.08 }}
+                className="rounded-2xl border border-white/10 bg-white/[0.04] p-6 sm:p-8"
               >
-                <p className="font-heading text-3xl font-bold tracking-tight text-white sm:text-4xl">
-                  {s.value}
-                </p>
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brass-400 text-ink-950">
+                  <Icon size={20} />
+                </span>
 
-                <p className="mt-2 text-sm text-white/50">
-                  {s.label}
+                <h3 className="mt-5 font-heading text-xl font-semibold text-white">
+                  {title}
+                </h3>
+
+                <p className="mt-3 text-[14px] leading-relaxed text-white/60">
+                  {description}
                 </p>
               </motion.div>
             ))}
@@ -161,10 +219,30 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <OrderCTA
-        title="Build your next draft with the desk"
-        body="Share your syllabus notes and deadline — we map next steps with a writer who knows your field."
-      />
+      <section className="bg-[#fbfaf7] py-16 sm:py-20">
+        <div className="container-x text-center">
+          <p className="eyebrow">Explore our services</p>
+
+          <h2 className="mt-3 font-heading text-3xl font-semibold text-ink-950 sm:text-4xl">
+            Find the right educational support
+          </h2>
+
+          <p className="mx-auto mt-4 max-w-2xl text-[14.5px] leading-relaxed text-ink-600">
+            Explore our tutoring, proofreading, editing and research
+            guidance services, or contact us to discuss your learning goals.
+          </p>
+
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <Link to="/services" className="btn btn-primary">
+              Explore services
+            </Link>
+
+            <Link to="/contact-us" className="btn btn-secondary">
+              Contact us
+            </Link>
+          </div>
+        </div>
+      </section>
     </>
   )
 }
