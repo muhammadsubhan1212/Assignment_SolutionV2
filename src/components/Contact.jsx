@@ -1,14 +1,34 @@
 import { motion } from 'framer-motion'
-import { Mail, Phone, MessageCircle, Clock } from 'lucide-react'
+import { Mail, Phone, MessageCircle } from 'lucide-react'
 import { brand } from '../data/brand'
 import ContactForm from './ContactForm'
 import SectionHeading from './SectionHeading'
 
 export const contactChannels = [
-  { icon: MessageCircle, label: 'WhatsApp', value: 'Chat with the desk', href: `https://wa.me/${brand.whatsapp}` },
-  { icon: Phone, label: 'Call us', value: brand.phone, href: `tel:${brand.phoneTel}` },
-  { icon: Phone, label: 'Alternate line', value: brand.phone2, href: `tel:${brand.phone2Tel}` },
-  { icon: Mail, label: 'Email', value: brand.email, href: `mailto:${brand.email}` },
+  {
+    icon: MessageCircle,
+    label: 'WhatsApp',
+    value: 'Chat with our team',
+    href: `https://wa.me/${brand.whatsapp}`,
+  },
+  {
+    icon: Phone,
+    label: 'Call us',
+    value: brand.phone,
+    href: `tel:${brand.phoneTel}`,
+  },
+  {
+    icon: Phone,
+    label: 'Alternate line',
+    value: brand.phone2,
+    href: `tel:${brand.phone2Tel}`,
+  },
+  {
+    icon: Mail,
+    label: 'Email',
+    value: brand.email,
+    href: `mailto:${brand.email}`,
+  },
 ]
 
 export function ContactChannels({ dark = true }) {
@@ -21,15 +41,31 @@ export function ContactChannels({ dark = true }) {
             target={href.startsWith('http') ? '_blank' : undefined}
             rel="noreferrer"
             className={`group flex items-center gap-4 rounded-2xl border p-4 transition-colors ${
-              dark ? 'border-white/10 bg-white/[0.04] hover:border-brass-400/50' : 'border-mist-200 bg-white hover:border-brass-300'
+              dark
+                ? 'border-white/10 bg-white/[0.04] hover:border-brass-400/50'
+                : 'border-mist-200 bg-white hover:border-brass-300'
             }`}
           >
             <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brass-400 text-ink-950">
               <Icon size={18} />
             </span>
+
             <span className="min-w-0">
-              <span className={`block text-[11.5px] font-semibold uppercase tracking-[0.12em] ${dark ? 'text-white/45' : 'text-ink-400'}`}>{label}</span>
-              <span className={`block truncate text-[14.5px] font-semibold ${dark ? 'text-white' : 'text-ink-950'}`}>{value}</span>
+              <span
+                className={`block text-[11.5px] font-semibold uppercase tracking-[0.12em] ${
+                  dark ? 'text-white/45' : 'text-ink-400'
+                }`}
+              >
+                {label}
+              </span>
+
+              <span
+                className={`block truncate text-[14.5px] font-semibold ${
+                  dark ? 'text-white' : 'text-ink-950'
+                }`}
+              >
+                {value}
+              </span>
             </span>
           </a>
         </li>
@@ -52,27 +88,41 @@ export default function Contact() {
           >
             <div
               className="pointer-events-none absolute inset-0"
-              style={{ background: 'radial-gradient(ellipse 70% 50% at 0% 0%, rgba(184,149,106,0.22), transparent 60%)' }}
+              style={{
+                background:
+                  'radial-gradient(ellipse 70% 50% at 0% 0%, rgba(184,149,106,0.22), transparent 60%)',
+              }}
             />
+
             <div className="relative">
               <SectionHeading
                 dark
                 eyebrow="Get in touch"
-                title="Let's talk about your project"
-                intro="Share your requirements and we'll match you with the right expert."
+                title="Let's discuss your learning goals"
+                intro="Tell us what subject you are studying and what kind of educational support you need. Our team can help you explore the available options."
               />
+
               <div className="mt-8">
                 <ContactChannels />
               </div>
-              <p className="mt-6 flex items-center gap-2 text-[13px] text-white/55">
-                <Clock size={15} className="text-brass-300" /> Open 24/7 — including weekends
+
+              <p className="mt-6 text-[13px] leading-relaxed text-white/55">
+                Contact us to discuss availability, support arrangements and
+                the next steps.
               </p>
             </div>
           </motion.div>
 
           <div className="p-6 sm:p-10 lg:p-12">
-            <h3 className="font-heading text-2xl font-semibold text-ink-950">Send us a message</h3>
-            <p className="mb-7 mt-1.5 text-[14px] text-ink-600">Goes straight to our inbox — we'll reply by email.</p>
+            <h3 className="font-heading text-2xl font-semibold text-ink-950">
+              Send us a message
+            </h3>
+
+            <p className="mb-7 mt-1.5 text-[14px] text-ink-600">
+              Describe your learning requirements and preferred support.
+              We'll get back to you using your chosen contact details.
+            </p>
+
             <ContactForm idPrefix="home" />
           </div>
         </div>
