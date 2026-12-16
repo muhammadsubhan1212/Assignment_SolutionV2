@@ -16,79 +16,87 @@ const blogPhotos = [
   img.studentPlanning,
 ]
 
+const featuredSlug = 'how-to-structure-a-research-argument'
+
 export default function BlogsPage() {
-  const [featured, ...rest] = blogPosts
+  const featured =
+    blogPosts.find((post) => post.slug === featuredSlug) || blogPosts[0]
+
+  const rest = blogPosts.filter((post) => post.slug !== featured?.slug)
 
   return (
     <>
       <Seo
-        title="Academic Writing Blog | Study Tips & Referencing Guides"
-        description="Explore practical study tips, academic writing guidance, referencing tutorials and productivity advice from Assignment Solution. Find helpful resources for essays, research papers and university studies."
+        title="Study Skills, Academic Writing & Referencing Guides"
+        description="Explore practical university study advice, academic writing guidance, referencing tutorials and productivity strategies. Learn independently with Assignment Solution."
         path="/blogs"
-        keywords="academic writing blog, study tips, referencing guides, essay writing tips, research paper guidance, university study advice, academic productivity, assignment solution blog"
+        keywords="university study tips, academic writing guidance, academic referencing, study skills, research methodology, academic productivity, university learning"
       />
 
       <PageHeader
-        eyebrow="Insights"
-        title="The Assignment Solution blog"
-        subtitle="Practical guidance on writing, referencing, and staying calm through deadline season."
+        eyebrow="Study Resources"
+        title="The Assignment Solution learning blog"
+        subtitle="Practical guidance to strengthen your academic writing, develop study skills and approach university work with confidence."
         crumbs={[{ label: 'Blog' }]}
         image={img.studentReading}
       />
 
       <div className="bg-mist-50">
         <div className="mx-auto max-w-6xl px-5 py-16 sm:px-6 sm:py-20 lg:px-8">
-          {/* Featured */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-          >
-            <Link
-              to={`/blogs/${featured.slug}`}
-              className="group grid overflow-hidden border border-mist-200 bg-ink-950 lg:grid-cols-2"
+
+          {featured && (
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
             >
-              <div className="relative min-h-[240px] overflow-hidden">
-                <img
-                  src={blogPhotos[0]}
-                  alt=""
-                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-ink-950/55" />
-                <div className="absolute inset-x-0 bottom-0 p-8">
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-brass-300">
-                    {featured.category}
+              <Link
+                to={`/blogs/${featured.slug}`}
+                className="group grid overflow-hidden border border-mist-200 bg-ink-950 lg:grid-cols-2"
+              >
+                <div className="relative min-h-[240px] overflow-hidden">
+                  <img
+                    src={blogPhotos[0]}
+                    alt=""
+                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-ink-950/55" />
+                  <div className="absolute inset-x-0 bottom-0 p-8">
+                    <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-brass-300">
+                      {featured.category}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="flex flex-col justify-center p-8 sm:p-10">
+                  <div className="flex items-center gap-2 text-[12px] text-white/45">
+                    <time dateTime={featured.date}>
+                      {formatDate(featured.date)}
+                    </time>
+                    <span>·</span>
+                    <span>{featured.readTime}</span>
+                  </div>
+
+                  <h2 className="mt-3 font-heading text-2xl font-semibold leading-tight tracking-tight text-white sm:text-3xl">
+                    {featured.title}
+                  </h2>
+
+                  <p className="mt-3 text-[14.5px] leading-relaxed text-white/55">
+                    {featured.excerpt}
+                  </p>
+
+                  <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-brass-300">
+                    Read article
+                    <ArrowUpRight
+                      size={15}
+                      className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    />
                   </span>
                 </div>
-              </div>
+              </Link>
+            </motion.div>
+          )}
 
-              <div className="flex flex-col justify-center p-8 sm:p-10">
-                <div className="flex items-center gap-2 text-[12px] text-white/45">
-                  <span>{formatDate(featured.date)}</span>
-                  <span>·</span>
-                  <span>{featured.readTime}</span>
-                </div>
-
-                <h2 className="mt-3 font-heading text-2xl font-semibold leading-tight tracking-tight text-white sm:text-3xl">
-                  {featured.title}
-                </h2>
-
-                <p className="mt-3 text-[14.5px] leading-relaxed text-white/55">
-                  {featured.excerpt}
-                </p>
-
-                <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-brass-300">
-                  Read article
-                  <ArrowUpRight
-                    size={15}
-                    className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  />
-                </span>
-              </div>
-            </Link>
-          </motion.div>
-
-          {/* Rest */}
           {rest.length > 0 && (
             <div className="mt-8 grid gap-5 sm:grid-cols-2">
               {rest.map((post, i) => {
@@ -120,16 +128,18 @@ export default function BlogsPage() {
                           {post.category}
                         </span>
 
-                        <h3 className="mt-2 font-heading text-xl font-semibold leading-tight tracking-tight text-ink-950">
+                        <h2 className="mt-2 font-heading text-xl font-semibold leading-tight tracking-tight text-ink-950">
                           {post.title}
-                        </h3>
+                        </h2>
 
                         <p className="mt-2.5 line-clamp-2 text-[14px] leading-relaxed text-ink-600">
                           {post.excerpt}
                         </p>
 
                         <div className="mt-5 flex items-center gap-2 border-t border-mist-200 pt-4 text-[12px] text-ink-500">
-                          <span>{formatDate(post.date)}</span>
+                          <time dateTime={post.date}>
+                            {formatDate(post.date)}
+                          </time>
                           <span>·</span>
                           <span>{post.readTime}</span>
                         </div>
@@ -139,6 +149,12 @@ export default function BlogsPage() {
                 )
               })}
             </div>
+          )}
+
+          {blogPosts.length === 0 && (
+            <p className="py-12 text-center text-ink-600">
+              New learning resources will be published here soon.
+            </p>
           )}
         </div>
       </div>
