@@ -1,93 +1,105 @@
 import { motion } from 'framer-motion'
-import { Check, Layers, Timer, Globe2 } from 'lucide-react'
-import PriceCalculator from './PriceCalculator'
+import {
+  GraduationCap,
+  BookOpen,
+  MessageSquareText,
+  Lightbulb,
+  ArrowUpRight,
+} from 'lucide-react'
+import { Link } from 'react-router-dom'
 import SectionHeading from './SectionHeading'
 
-const pricingPoints = [
+const supportOptions = [
   {
-    icon: Layers,
-    title: 'Priced by level & length',
-    body: 'Undergraduate, Master and PhD each have a base rate. You only pay for the words you need.',
+    icon: GraduationCap,
+    title: 'Online tutoring',
+    body: 'Get personalised explanations and subject guidance to strengthen your understanding of challenging topics.',
   },
   {
-    icon: Timer,
-    title: 'Urgency you control',
-    body: 'From a relaxed 15 days to a 6-hour rush — the deadline you pick adjusts the rate transparently.',
+    icon: BookOpen,
+    title: 'Proofreading and editing',
+    body: 'Improve clarity, grammar, structure and academic presentation while keeping your original ideas and work.',
   },
   {
-    icon: Globe2,
-    title: 'Your currency, our maths',
-    body: 'Prices are billed in USD but shown live in your local currency using real exchange rates.',
+    icon: MessageSquareText,
+    title: 'Research guidance',
+    body: 'Understand research questions, methodology, academic sources and the process of developing your own research.',
   },
-]
-
-const included = [
-  'Plagiarism report included',
-  'Free revisions in the policy window',
-  'Subject-matched specialist',
-  'Direct coordinator updates',
-  'Formatting & referencing',
-  'Pay 50% to start',
+  {
+    icon: Lightbulb,
+    title: 'Study skills support',
+    body: 'Develop practical approaches to time management, revision planning, note-taking and independent learning.',
+  },
 ]
 
 export default function Pricing() {
   return (
-    <section id="pricing" className="section-y relative overflow-hidden bg-[#fbfaf7]">
+    <section
+      id="support-approach"
+      className="section-y relative overflow-hidden bg-[#fbfaf7]"
+    >
       <div className="container-x">
-        <div className="grid items-start gap-12 lg:grid-cols-[1fr_0.95fr] lg:gap-16">
+        <SectionHeading
+          eyebrow="Our Support Approach"
+          title="The right guidance for your learning goals"
+          intro="Every student has different learning needs. Explore our educational support options and get in touch to discuss the service that suits your requirements."
+        />
+
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {supportOptions.map(({ icon: Icon, title, body }, i) => (
+            <motion.div
+              key={title}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: i * 0.08 }}
+              className="rounded-2xl border border-mist-200 bg-white p-6"
+            >
+              <span className="icon-chip">
+                <Icon size={21} strokeWidth={1.8} />
+              </span>
+
+              <h3 className="mt-5 text-[17px] font-bold text-ink-950">
+                {title}
+              </h3>
+
+              <p className="mt-3 text-[14px] leading-relaxed text-ink-600">
+                {body}
+              </p>
+            </motion.div>
+          ))}
+        </div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.55 }}
+          className="mt-10 flex flex-col items-start justify-between gap-6 rounded-[22px] bg-ink-950 p-7 sm:flex-row sm:items-center sm:p-9"
+        >
           <div>
-            <SectionHeading
-              eyebrow="Pricing"
-              title="Transparent quotes, in your currency"
-              intro="No hidden fees and no surprise add-ons. Build your quote on the right — it updates instantly."
-            />
+            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-brass-300">
+              Personalised enquiries
+            </p>
 
-            <div className="mt-10 space-y-5">
-              {pricingPoints.map(({ icon: Icon, title, body }, i) => (
-                <motion.div
-                  key={title}
-                  initial={{ opacity: 0, x: -16 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: i * 0.08 }}
-                  className="flex gap-4"
-                >
-                  <span className="icon-chip shrink-0">
-                    <Icon size={19} strokeWidth={1.8} />
-                  </span>
-                  <div>
-                    <h3 className="text-[16px] font-bold text-ink-950">{title}</h3>
-                    <p className="mt-1 max-w-md text-[14.5px] leading-relaxed text-ink-600">{body}</p>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
+            <h3 className="mt-2 font-heading text-xl font-semibold text-white sm:text-2xl">
+              Let's discuss your learning goals.
+            </h3>
 
-            <div className="mt-10 rounded-[22px] bg-ink-950 p-6 sm:p-7">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-brass-300">Every order includes</p>
-              <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                {included.map((item) => (
-                  <div key={item} className="flex items-center gap-2.5">
-                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brass-400/15 text-brass-300">
-                      <Check size={12} strokeWidth={3} />
-                    </span>
-                    <span className="text-[14px] text-white/80">{item}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
+            <p className="mt-2 max-w-xl text-sm leading-relaxed text-white/60">
+              Tell us what you need help understanding or improving. We can
+              discuss the available support and explain the next steps.
+            </p>
           </div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, delay: 0.1 }}
-            className="lg:sticky lg:top-24"
+          <Link
+            to="/contact-us"
+            className="inline-flex shrink-0 items-center gap-2 rounded-full bg-brass-400 px-6 py-3 text-sm font-semibold text-ink-950 transition-colors hover:bg-brass-300"
           >
-            <PriceCalculator />
-          </motion.div>
-        </div>
+            Discuss your needs
+            <ArrowUpRight size={16} />
+          </Link>
+        </motion.div>
       </div>
     </section>
   )
