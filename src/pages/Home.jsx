@@ -8,8 +8,6 @@ const WhyChooseUs = lazy(() => import('../components/WhyChooseUs'))
 const HowItWorks = lazy(() => import('../components/HowItWorks'))
 const Features = lazy(() => import('../components/Features'))
 const Statistics = lazy(() => import('../components/Statistics'))
-const Writers = lazy(() => import('../components/Writers'))
-const Pricing = lazy(() => import('../components/Pricing'))
 const Testimonials = lazy(() => import('../components/Testimonials'))
 const FAQ = lazy(() => import('../components/FAQ'))
 const CTABanner = lazy(() => import('../components/CTABanner'))
@@ -23,8 +21,8 @@ export default function Home() {
   return (
     <>
       <Seo
-        title="Assignment Solution | Academic Writing Support"
-        description="Explore academic writing support, assignment guidance and subject-specific services at Assignment Solution. Get transparent pricing and reliable academic support."
+        title="Online Tutoring, Academic Editing & Study Support | Assignment Solution"
+        description="Get online tutoring, academic proofreading, editing, research methodology guidance and study skills support. Build confidence with personalised educational support."
         path="/"
       />
 
@@ -45,23 +43,11 @@ export default function Home() {
       </Suspense>
 
       <Suspense fallback={<SectionFallback />}>
-        <Statistics />
-      </Suspense>
-
-      <Suspense fallback={<SectionFallback />}>
         <Features />
       </Suspense>
 
       <Suspense fallback={<SectionFallback />}>
-        <Writers />
-      </Suspense>
-
-      <Suspense fallback={<SectionFallback />}>
         <Testimonials />
-      </Suspense>
-
-      <Suspense fallback={<SectionFallback />}>
-        <Pricing />
       </Suspense>
 
       <Suspense fallback={<SectionFallback />}>
