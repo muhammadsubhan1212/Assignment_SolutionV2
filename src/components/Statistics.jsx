@@ -1,54 +1,66 @@
-import { useEffect, useState } from 'react'
-import { useInView } from 'react-intersection-observer'
+import { motion } from 'framer-motion'
+import {
+  GraduationCap,
+  BookOpen,
+  MessageCircle,
+  Lightbulb,
+} from 'lucide-react'
 
-const stats = [
-  { value: 50000, suffix: '+', label: 'Students supported' },
-  { value: 98, suffix: '%', label: 'On-time delivery' },
-  { value: 4.9, suffix: '/5', label: 'Average rating', decimals: 1 },
-  { value: 120, suffix: '+', label: 'Universities reached' },
+const benefits = [
+  {
+    icon: GraduationCap,
+    title: 'Personalised guidance',
+    description: 'Support shaped around your learning needs.',
+  },
+  {
+    icon: BookOpen,
+    title: 'Academic development',
+    description: 'Build stronger writing and research skills.',
+  },
+  {
+    icon: MessageCircle,
+    title: 'Clear communication',
+    description: 'Understand your options and next steps.',
+  },
+  {
+    icon: Lightbulb,
+    title: 'Independent learning',
+    description: 'Develop skills you can use beyond one task.',
+  },
 ]
 
-function useCountUp(target, active, decimals = 0) {
-  const [n, setN] = useState(0)
-  useEffect(() => {
-    if (!active) return undefined
-    let frame
-    const start = performance.now()
-    const duration = 1400
-    const tick = (t) => {
-      const p = Math.min(1, (t - start) / duration)
-      const eased = 1 - (1 - p) ** 3
-      setN(Number((target * eased).toFixed(decimals)))
-      if (p < 1) frame = requestAnimationFrame(tick)
-    }
-    frame = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(frame)
-  }, [active, target, decimals])
-  return n
-}
-
-function Stat({ value, suffix, label, decimals = 0, active }) {
-  const n = useCountUp(value, active, decimals)
-  return (
-    <div className="px-2 py-6 text-center sm:py-8">
-      <p className="font-heading text-[clamp(2.2rem,4.5vw,3.25rem)] font-semibold tabular-nums leading-none text-ink-950">
-        {decimals ? n.toFixed(decimals) : Math.round(n).toLocaleString()}
-        <span className="text-brass-500">{suffix}</span>
-      </p>
-      <p className="mt-3 text-[12px] font-semibold uppercase tracking-[0.14em] text-ink-500">{label}</p>
-    </div>
-  )
-}
-
 export default function Statistics() {
-  const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.3 })
-
   return (
-    <section ref={ref} className="bg-white pb-6 pt-2 sm:pb-10">
+    <section className="bg-white pb-6 pt-2 sm:pb-10">
       <div className="container-x">
-        <div className="grid grid-cols-2 divide-mist-200 rounded-[26px] border border-mist-200 bg-gradient-to-b from-brass-50/60 to-white lg:grid-cols-4 lg:divide-x [&>*:nth-child(-n+2)]:border-b [&>*:nth-child(-n+2)]:border-mist-200 lg:[&>*:nth-child(-n+2)]:border-b-0 [&>*:nth-child(odd)]:border-r [&>*:nth-child(odd)]:border-mist-200 lg:[&>*:nth-child(odd)]:border-r-0">
-          {stats.map((s) => (
-            <Stat key={s.label} {...s} active={inView} />
+        <div className="grid grid-cols-2 overflow-hidden rounded-[26px] border border-mist-200 bg-gradient-to-b from-brass-50/60 to-white lg:grid-cols-4">
+          {benefits.map(({ icon: Icon, title, description }, i) => (
+            <motion.div
+              key={title}
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.45, delay: i * 0.07 }}
+              className={`px-5 py-7 text-center sm:px-6 sm:py-8 ${
+                i < 2 ? 'border-b border-mist-200 lg:border-b-0' : ''
+              } ${
+                i % 2 === 0 ? 'border-r border-mist-200 lg:border-r-0' : ''
+              } ${
+                i < 3 ? 'lg:border-r lg:border-mist-200' : ''
+              }`}
+            >
+              <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-brass-100 text-brass-700">
+                <Icon size={23} strokeWidth={1.8} />
+              </span>
+
+              <h3 className="mt-4 font-heading text-[16px] font-semibold text-ink-950 sm:text-lg">
+                {title}
+              </h3>
+
+              <p className="mx-auto mt-2 max-w-[220px] text-[13px] leading-relaxed text-ink-600">
+                {description}
+              </p>
+            </motion.div>
           ))}
         </div>
       </div>
