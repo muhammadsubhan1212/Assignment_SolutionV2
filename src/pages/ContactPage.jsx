@@ -1,4 +1,4 @@
-import { Clock, ShieldCheck, Zap } from 'lucide-react'
+import { Clock, ShieldCheck, MessageCircle } from 'lucide-react'
 import Seo from '../components/Seo'
 import PageHeader from '../components/PageHeader'
 import ContactForm from '../components/ContactForm'
@@ -7,25 +7,36 @@ import { socialLinks } from '../data/brand'
 import { img } from '../data/images'
 
 const promises = [
-  { icon: Zap, title: 'Fast replies', body: 'Most messages answered within 30 minutes.' },
-  { icon: Clock, title: 'Open 24/7', body: 'Weekends and holidays included.' },
-  { icon: ShieldCheck, title: 'Private', body: 'Your details are never shared.' },
+  {
+    icon: MessageCircle,
+    title: 'Personalised enquiries',
+    body: 'Tell us about your learning goals and the support you are looking for.',
+  },
+  {
+    icon: Clock,
+    title: 'Flexible communication',
+    body: 'Contact us through the channel that works best for you.',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Respect for privacy',
+    body: 'Your contact details are handled with care.',
+  },
 ]
 
 export default function ContactPage() {
   return (
     <>
       <Seo
-        title="Contact Assignment Solution | Get in Touch"
-        description="Contact Assignment Solution for information about academic support services, project enquiries, pricing and general questions. Reach our team by WhatsApp, phone or email."
+        title="Contact Us | Educational Support Enquiries"
+        description="Contact Assignment Solution to enquire about online tutoring, academic proofreading, editing, research methodology guidance and study support."
         path="/contact-us"
-        keywords="contact Assignment Solution, academic support enquiries, assignment help contact, academic writing service contact, assignment pricing, student support"
       />
 
       <PageHeader
         eyebrow="Get in touch"
-        title="Let's talk about your project"
-        subtitle="Share your requirements and we'll match you with the perfect expert for your assignment."
+        title="Let's discuss your learning goals"
+        subtitle="Tell us what you are working towards and what kind of educational support would be helpful."
         crumbs={[{ label: 'Contact Us' }]}
         image={img.consultantOnline2}
       />
@@ -37,7 +48,8 @@ export default function ContactPage() {
               <div
                 className="pointer-events-none absolute inset-0"
                 style={{
-                  background: 'radial-gradient(ellipse 70% 50% at 0% 0%, rgba(184,149,106,0.22), transparent 60%)',
+                  background:
+                    'radial-gradient(ellipse 70% 50% at 0% 0%, rgba(184,149,106,0.22), transparent 60%)',
                 }}
               />
 
@@ -45,25 +57,26 @@ export default function ContactPage() {
                 <p className="eyebrow eyebrow-light">Direct channels</p>
 
                 <h2 className="mt-3 font-heading text-3xl font-semibold text-white">
-                  Reach the desk
+                  Talk to our team
                 </h2>
 
                 <p className="mb-7 mt-3 text-[14.5px] leading-relaxed text-white/60">
-                  Phone, WhatsApp or email — whichever suits you.
+                  Contact us by phone, WhatsApp or email to discuss your
+                  educational support needs.
                 </p>
 
                 <ContactChannels />
 
                 <div className="mt-7 flex flex-wrap gap-2 border-t border-white/10 pt-6">
-                  {socialLinks.map((s) => (
+                  {socialLinks.map((social) => (
                     <a
-                      key={s.label}
-                      href={s.href}
+                      key={social.label}
+                      href={social.href}
                       target="_blank"
                       rel="noreferrer"
                       className="rounded-full border border-white/15 px-3.5 py-1.5 text-[12px] font-semibold text-white/70 transition-colors hover:border-brass-400 hover:text-brass-300"
                     >
-                      {s.label}
+                      {social.label}
                     </a>
                   ))}
                 </div>
@@ -92,14 +105,15 @@ export default function ContactPage() {
           </aside>
 
           <div className="card p-6 sm:p-10">
-            <p className="eyebrow">Message us</p>
+            <p className="eyebrow">Send an enquiry</p>
 
             <h2 className="mt-3 font-heading text-3xl font-semibold text-ink-950">
-              Send a message
+              How can we support you?
             </h2>
 
             <p className="mb-8 mt-2 text-[14.5px] text-ink-600">
-              Tell us the subject and what you need next — it lands straight in our inbox.
+              Share your learning goals or describe the educational service
+              you are interested in. Our team will review your enquiry.
             </p>
 
             <ContactForm idPrefix="page" />
