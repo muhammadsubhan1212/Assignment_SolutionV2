@@ -1,160 +1,209 @@
-
-import { Link } from 'react-router-dom'
-import { motion } from 'framer-motion'
-import {
-  ArrowUpRight,
-  ArrowRight,
-  BookOpen,
-  PenLine,
-  GraduationCap,
-  FileSearch,
-  Lightbulb,
-  Languages,
-} from 'lucide-react'
-import { allServiceEntries } from '../data/servicesContent'
-import { servicePhotos, img } from '../data/images'
-import SectionHeading from './SectionHeading'
-
-const icons = [
-  GraduationCap,
-  FileSearch,
-  PenLine,
-  BookOpen,
-  Lightbulb,
-  Languages,
+const baseFaqs = (label) => [
+  {
+    q: `What does your ${label.toLowerCase()} service include?`,
+    a: `Our ${label.toLowerCase()} support focuses on helping learners develop their own knowledge, improve their work, and understand relevant academic skills.`,
+  },
+  {
+    q: 'Can I receive support online?',
+    a: 'Yes. Contact our team to discuss available online support, scheduling, and the learning requirements you have.',
+  },
+  {
+    q: 'Will someone complete my assessed work for me?',
+    a: 'No. Our educational support is designed to help you learn and improve your own work. We do not complete assessed assignments, examinations, or dissertations for submission.',
+  },
+  {
+    q: 'Can I request feedback on my own writing?',
+    a: 'Yes. Where proofreading or editing support is offered, feedback is intended to improve clarity, grammar, structure, and presentation while preserving your own ideas.',
+  },
+  {
+    q: 'How can I get started?',
+    a: 'Contact our team with your learning goals and requirements so we can confirm whether the appropriate support is available.',
+  },
 ]
 
-export default function Services() {
-  const services = allServiceEntries.slice(0, 5)
-  const [lead, ...rest] = services
+function makeService({
+  slug,
+  title,
+  hero,
+  intro,
+  benefits,
+  category,
+}) {
+  const seoTitle = `${title} | Educational Support`
 
-  return (
-    <section id="services" className="section-y relative bg-[#fbfaf7]">
-      <div className="container-x">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <SectionHeading
-            eyebrow="Educational Support"
-            title="Practical support for your academic journey"
-            intro="From personalised tutoring to academic proofreading and research guidance, develop your skills with support focused on your learning goals."
-          />
+  const seoDescription = `${hero}. Explore educational guidance, practical feedback, and learning support from Assignment Solution.`
 
-          <Link
-            to="/services"
-            className="btn btn-outline shrink-0 self-start lg:self-auto"
-          >
-            Explore all 11 services <ArrowRight size={15} />
-          </Link>
-        </div>
-
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:grid-rows-2 lg:gap-5">
-          {/* Featured service */}
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-40px' }}
-            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="sm:col-span-2 lg:col-span-1 lg:row-span-2"
-          >
-            <Link
-              to={`/${lead.slug}`}
-              className="group relative flex h-full min-h-[340px] flex-col justify-end overflow-hidden rounded-[22px] bg-ink-950 p-7"
-            >
-              <img
-                src={img.studentWriting}
-                alt="Student studying and developing academic skills"
-                loading="lazy"
-                className="absolute inset-0 img-cover transition-transform duration-700 group-hover:scale-105"
-              />
-
-              <div className="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/55 to-ink-950/10" />
-
-              <div className="relative">
-                <span className="inline-flex rounded-full bg-brass-400 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-ink-950">
-                  Personalised Support
-                </span>
-
-                <h3 className="mt-4 font-heading text-3xl font-semibold text-white">
-                  {lead.title}
-                </h3>
-
-                <p className="mt-3 max-w-sm text-[14.5px] leading-relaxed text-white/70">
-                  {lead.intro}
-                </p>
-
-                <div className="mt-5 flex flex-wrap gap-2">
-                  {lead.benefits.slice(0, 3).map((benefit) => (
-                    <span
-                      key={benefit}
-                      className="rounded-full border border-white/20 px-3 py-1 text-[11.5px] font-medium text-white/80"
-                    >
-                      {benefit}
-                    </span>
-                  ))}
-                </div>
-
-                <span className="mt-6 inline-flex items-center gap-1.5 text-[14px] font-semibold text-brass-300">
-                  Explore service
-                  <ArrowUpRight
-                    size={16}
-                    className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                  />
-                </span>
-              </div>
-            </Link>
-          </motion.div>
-
-          {/* Other featured services */}
-          {rest.map((service, i) => {
-            const Icon = icons[(i + 1) % icons.length]
-
-            return (
-              <motion.div
-                key={service.slug}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-40px' }}
-                transition={{
-                  duration: 0.6,
-                  delay: 0.06 * (i + 1),
-                  ease: [0.16, 1, 0.3, 1],
-                }}
-              >
-                <Link
-                  to={`/${service.slug}`}
-                  className="card card-hover group flex h-full flex-col p-6 sm:p-7"
-                >
-                  <div className="flex items-start justify-between">
-                    <span className="icon-chip">
-                      <Icon size={20} strokeWidth={1.8} />
-                    </span>
-
-                    <span className="flex h-9 w-9 items-center justify-center rounded-full border border-mist-200 text-ink-400 transition-all group-hover:border-ink-950 group-hover:bg-ink-950 group-hover:text-white">
-                      <ArrowUpRight size={16} />
-                    </span>
-                  </div>
-
-                  <span className="mt-5 text-[11px] font-semibold uppercase tracking-wider text-brass-600">
-                    {service.category}
-                  </span>
-
-                  <h3 className="mt-2 font-heading text-[22px] font-semibold text-ink-950">
-                    {service.title}
-                  </h3>
-
-                  <p className="mt-2 text-[14.5px] leading-relaxed text-ink-600">
-                    {service.intro}
-                  </p>
-
-                  <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-[13px] font-semibold text-ink-700">
-                    Learn more
-                    <ArrowRight size={14} />
-                  </span>
-                </Link>
-              </motion.div>
-            )
-          })}
-        </div>
-      </div>
-    </section>
-  )
+  return {
+    slug,
+    title,
+    category,
+    seoTitle,
+    seoDescription,
+    hero,
+    intro,
+    benefits,
+    faqs: baseFaqs(title),
+  }
 }
+
+export const servicesContent = {
+  'online-tutoring': makeService({
+    slug: 'online-tutoring',
+    title: 'Online Tutoring',
+    category: 'Tutoring',
+    hero: 'Personalised online tutoring to help you understand challenging subjects',
+    intro:
+      'Develop your subject knowledge through guided explanations, interactive learning sessions, practice questions, and feedback tailored to your learning goals.',
+    benefits: [
+      'Subject-focused learning support',
+      'Guided practice and explanations',
+      'Flexible online learning arrangements',
+    ],
+  }),
+
+  'academic-proofreading': makeService({
+    slug: 'academic-proofreading',
+    title: 'Academic Proofreading',
+    category: 'Proofreading & Editing',
+    hero: 'Clearer academic writing through careful proofreading',
+    intro:
+      'Get feedback on grammar, spelling, punctuation, consistency, and readability while retaining ownership of your ideas and arguments.',
+    benefits: [
+      'Grammar and spelling checks',
+      'Punctuation and consistency review',
+      'Clear feedback while preserving your voice',
+    ],
+  }),
+
+  'academic-editing': makeService({
+    slug: 'academic-editing',
+    title: 'Academic Editing',
+    category: 'Proofreading & Editing',
+    hero: 'Improve the clarity and presentation of your academic writing',
+    intro:
+      'Receive editorial feedback on your own writing, including sentence clarity, organisation, transitions, and academic language.',
+    benefits: [
+      'Sentence-level clarity improvements',
+      'Structure and coherence feedback',
+      'Academic language and style review',
+    ],
+  }),
+
+  'thesis-editing': makeService({
+    slug: 'thesis-editing',
+    title: 'Thesis Editing & Proofreading',
+    category: 'Research Support',
+    hero: 'Make your own thesis clearer, more consistent, and easier to follow',
+    intro:
+      'Get language, formatting, consistency, and presentation feedback on thesis chapters you have written yourself.',
+    benefits: [
+      'Grammar and language proofreading',
+      'Formatting and reference consistency checks',
+      'Feedback on clarity and organisation',
+    ],
+  }),
+
+  'dissertation-editing': makeService({
+    slug: 'dissertation-editing',
+    title: 'Dissertation Editing',
+    category: 'Research Support',
+    hero: 'Editorial feedback for your independently written dissertation',
+    intro:
+      'Improve the presentation of your dissertation through proofreading, language feedback, formatting checks, and clarity reviews.',
+    benefits: [
+      'Chapter consistency checks',
+      'Language and readability feedback',
+      'Formatting and presentation review',
+    ],
+  }),
+
+  'research-methodology-guidance': makeService({
+    slug: 'research-methodology-guidance',
+    title: 'Research Methodology Guidance',
+    category: 'Research Support',
+    hero: 'Understand research methods and make informed methodological choices',
+    intro:
+      'Learn about research questions, qualitative and quantitative approaches, sampling, data collection, and research design through educational guidance.',
+    benefits: [
+      'Research design explanations',
+      'Qualitative and quantitative methods guidance',
+      'Sampling and data collection concepts',
+    ],
+  }),
+
+  'academic-writing-coaching': makeService({
+    slug: 'academic-writing-coaching',
+    title: 'Academic Writing Coaching',
+    category: 'Learning Support',
+    hero: 'Build stronger academic writing skills with practical guidance',
+    intro:
+      'Develop your own writing skills through support with planning, paragraph structure, argument development, source evaluation, and academic style.',
+    benefits: [
+      'Essay planning and outlining techniques',
+      'Argument and paragraph development',
+      'Academic writing skills practice',
+    ],
+  }),
+
+  'study-skills-support': makeService({
+    slug: 'study-skills-support',
+    title: 'Study Skills Support',
+    category: 'Learning Support',
+    hero: 'Develop better study habits and more effective learning strategies',
+    intro:
+      'Build practical skills in time management, revision planning, note-taking, reading strategies, and independent learning.',
+    benefits: [
+      'Study planning and time management',
+      'Effective revision techniques',
+      'Note-taking and reading strategies',
+    ],
+  }),
+
+  'english-language-tutoring': makeService({
+    slug: 'english-language-tutoring',
+    title: 'English Language Tutoring',
+    category: 'Tutoring',
+    hero: 'Improve your English through structured language learning',
+    intro:
+      'Develop English grammar, vocabulary, reading comprehension, and writing confidence through guided learning and practice.',
+    benefits: [
+      'Grammar and vocabulary practice',
+      'Reading and writing development',
+      'Structured language learning support',
+    ],
+  }),
+
+  'personal-statement-editing': makeService({
+    slug: 'personal-statement-editing',
+    title: 'Personal Statement Editing',
+    category: 'Proofreading & Editing',
+    hero: 'Present your own experience clearly and confidently',
+    intro:
+      'Receive feedback on the clarity, grammar, structure, and readability of a personal statement you have written yourself.',
+    benefits: [
+      'Grammar and language review',
+      'Structure and clarity feedback',
+      'Preservation of your authentic voice',
+    ],
+  }),
+
+  'cv-editing': makeService({
+    slug: 'cv-editing',
+    title: 'CV Editing',
+    category: 'Career Support',
+    hero: 'Make your CV clearer, more consistent, and professional',
+    intro:
+      'Improve the presentation of your own CV with feedback on formatting, readability, grammar, and the organisation of your experience.',
+    benefits: [
+      'CV layout and formatting feedback',
+      'Grammar and consistency checks',
+      'Clear presentation of skills and experience',
+    ],
+  }),
+}
+
+export function getServiceBySlug(slug) {
+  return servicesContent[slug] || null
+}
+
+export const allServiceEntries = Object.values(servicesContent)
