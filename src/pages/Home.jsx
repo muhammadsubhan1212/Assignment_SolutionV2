@@ -7,7 +7,6 @@ const Services = lazy(() => import('../components/Services'))
 const WhyChooseUs = lazy(() => import('../components/WhyChooseUs'))
 const HowItWorks = lazy(() => import('../components/HowItWorks'))
 const Features = lazy(() => import('../components/Features'))
-const Statistics = lazy(() => import('../components/Statistics'))
 const Testimonials = lazy(() => import('../components/Testimonials'))
 const FAQ = lazy(() => import('../components/FAQ'))
 const CTABanner = lazy(() => import('../components/CTABanner'))
@@ -21,8 +20,8 @@ export default function Home() {
   return (
     <>
       <Seo
-        title="Online Tutoring, Academic Editing & Study Support | Assignment Solution"
-        description="Get online tutoring, academic proofreading, editing, research methodology guidance and study skills support. Build confidence with personalised educational support."
+        title="Assignment Help & Academic Services | Assignment Solution"
+        description="Explore assignment, essay, coursework, case study, research paper and dissertation support, alongside academic proofreading, editing, referencing and subject-specific academic services."
         path="/"
       />
 
