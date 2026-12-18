@@ -1,160 +1,160 @@
 export const whyChooseItems = [
   {
-    title: 'Subject-matched writers',
-    body: 'Every brief is paired with a writer who knows your discipline — not a random generalist queue.',
-    stat: '300+',
-    statLabel: 'vetted specialists',
+    title: 'Subject-specific support',
+    body: 'Explore academic services across a range of disciplines, with attention to your subject and project requirements.',
+    stat: '',
+    statLabel: 'Multiple subject areas',
   },
   {
-    title: 'Original, AI-checked drafts',
-    body: 'We produce work from primary research and citation standards, then run originality checks before handoff.',
-    stat: '0%',
-    statLabel: 'plagiarism rate',
+    title: 'Careful document review',
+    body: 'Our approach focuses on academic structure, clarity, referencing consistency and editorial quality.',
+    stat: '',
+    statLabel: 'Quality-focused approach',
   },
   {
-    title: 'Deadlines you can trust',
-    body: 'Milestones are tracked from kickoff to QA so urgent and standard timelines stay predictable.',
-    stat: '98%',
-    statLabel: 'on-time delivery',
+    title: 'Clear project timelines',
+    body: 'Discuss your deadline and agree on realistic timelines before confirming a service.',
+    stat: '',
+    statLabel: 'Agreed expectations',
   },
   {
-    title: 'Round-the-clock coordination',
-    body: 'Chat with our desk anytime. Get status updates without waiting for business hours.',
-    stat: '<2hr',
-    statLabel: 'avg response time',
+    title: 'Responsive communication',
+    body: 'Contact our team to discuss enquiries, service availability and project updates.',
+    stat: '',
+    statLabel: 'Customer communication',
   },
   {
-    title: 'Unlimited polishing rounds',
-    body: 'If feedback arrives within the revision window, we refine until the brief is met — free of extra fees.',
-    stat: '∞',
-    statLabel: 'revisions in window',
+    title: 'Transparent revision policy',
+    body: 'Review the agreed revision arrangements and request changes in accordance with the applicable policy.',
+    stat: '',
+    statLabel: 'Clear revision terms',
   },
-];
+]
 
 export const premiumServices = [
   {
     title: 'Research Papers',
     path: '/research-paper-writing',
-    body: 'Argument-driven papers with clean methodology notes and credible sources.',
+    body: 'Research planning, methodology guidance, literature review support, referencing and academic editing.',
     tags: ['APA', 'MLA', 'Harvard'],
   },
   {
     title: 'Essays',
     path: '/essay-writing',
-    body: 'Sharp introductions, coherent paragraphs, and conclusions that earn marks.',
+    body: 'Essay planning, argument development, academic structure, referencing and editorial feedback.',
     tags: ['Argumentative', 'Reflective', 'Analytical'],
   },
   {
     title: 'Thesis Support',
     path: '/thesis-writing-service',
-    body: 'Chapter planning, literature synthesis, and prose that survives committee review.',
-    tags: ['Masters', 'PhD', 'Lit Review'],
+    body: 'Research planning, chapter organisation, literature review guidance and academic editing.',
+    tags: ['Masters', 'PhD', 'Literature Review'],
   },
   {
     title: 'Dissertations',
     path: '/dissertation-writing',
-    body: 'Doctoral-level structure with milestone calendars and specialist matching.',
-    tags: ['Doctoral', 'Methods', 'Analysis'],
+    body: 'Research methodology guidance, dissertation structure, literature organisation and proofreading.',
+    tags: ['Research', 'Methods', 'Analysis'],
   },
   {
     title: 'Case Studies',
     path: '/case-study-writing',
-    body: 'Evidence-first narratives with clear problem, analysis, and recommendation arcs.',
+    body: 'Case study interpretation, analytical frameworks, evidence evaluation and feedback.',
     tags: ['Business', 'Health', 'Frameworks'],
   },
   {
     title: 'Copywriting',
     path: '/copywriting',
-    body: 'Persuasive brand copy that still reads human and on-brief.',
+    body: 'Professional website copy, marketing content, brand messaging and business communications.',
     tags: ['Brand', 'Campaigns', 'Email'],
   },
   {
     title: 'Web Content',
     path: '/web-content-writing',
-    body: 'Structured pages built for skimmers, SEO clarity, and conversion.',
-    tags: ['SEO', 'Landing', 'Blog'],
+    body: 'Structured website pages, SEO-focused content, landing page copy and blog content.',
+    tags: ['SEO', 'Landing Pages', 'Blogs'],
   },
   {
     title: 'Ghost Writing',
     path: '/ghost-writing',
-    body: 'Confidential drafting that mirrors your tone and stays under your name.',
-    tags: ['NDA', 'Voice-matched', 'Private'],
+    body: 'Confidential professional writing and editorial support for suitable business and personal projects.',
+    tags: ['Confidential', 'Voice', 'Editing'],
   },
-];
+]
 
 export const processSteps = [
   {
     step: '01',
-    title: 'Share your brief',
-    body: 'Send requirements, files, referencing style, and deadline through Order Now or live chat.',
-    detail: 'Average briefing time: 3 minutes',
+    title: 'Share your requirements',
+    body: 'Provide your project details, subject, required service, instructions, files and preferred deadline.',
+    detail: 'Submit your enquiry',
   },
   {
     step: '02',
-    title: 'We match an expert',
-    body: 'We pair you with a verified specialist who holds credentials in your exact field, then confirm a transparent quote in your local currency.',
-    detail: 'Matching within 15 minutes',
+    title: 'Discuss available services',
+    body: 'Our team reviews your requirements, discusses suitable services and confirms availability.',
+    detail: 'Understand your options',
   },
   {
     step: '03',
-    title: 'Writing & live updates',
-    body: 'Your matched writer drafts while coordinators keep you informed. Review drafts as work progresses.',
-    detail: 'Real-time progress updates',
+    title: 'Review your quotation',
+    body: 'Review the proposed service scope, deliverables, pricing, timeline and applicable terms before confirming.',
+    detail: 'Agree on project arrangements',
   },
   {
     step: '04',
-    title: 'QA, review & delivery',
-    body: 'Editors review structure, citations, and originality, then deliver with room for revisions.',
-    detail: 'Free revisions in window',
+    title: 'Receive the agreed service',
+    body: 'Receive the confirmed academic guidance, research assistance, feedback, proofreading or editorial support.',
+    detail: 'Receive your agreed support',
   },
-];
+]
 
-// Each entry is paired with the photo at the same index in writerPhotos (data/images.js),
-// so the role describes what is actually shown in that photo.
+// Writer profiles: original profile roles, subject areas and biographies retained.
+// Numerical performance claims are omitted unless independently substantiated.
 export const writers = [
   {
     role: 'Editorial Review Panel',
-    rate: '99%',
-    projects: '8,400+',
+    rate: '',
+    projects: '',
     focus: ['Business', 'Strategy', 'Marketing', 'Case Studies'],
-    bio: 'Our senior writers and editors review complex briefs together, so every argument is checked by more than one specialist.',
+    bio: 'Our senior writers and editors review complex briefs together, focusing on argument clarity, structure and consistency.',
   },
   {
     role: 'Senior Academic Editor',
-    rate: '98%',
-    projects: '7,900+',
+    rate: '',
+    projects: '',
     focus: ['Humanities', 'Literature', 'Critical Essays', 'Final Proofing'],
-    bio: 'Two decades of editing theses and essays — structure, tone and referencing polished until the draft reads as submission-ready.',
+    bio: 'Specialises in reviewing academic documents, with attention to structure, tone, language and referencing.',
   },
   {
     role: 'Business & Management Writer',
-    rate: '97%',
-    projects: '7,200+',
+    rate: '',
+    projects: '',
     focus: ['Management', 'Operations', 'Reports', 'Market Analysis'],
-    bio: 'Turns case packs into boardroom-ready analyses with crisp recommendations and defensible financial logic.',
+    bio: 'Focuses on business and management content, including case analysis, reports and market research.',
   },
   {
     role: 'Research & Dissertation Specialist',
-    rate: '98%',
-    projects: '6,800+',
+    rate: '',
+    projects: '',
     focus: ['Dissertations', 'Literature Reviews', 'Methodology', 'Statistics'],
-    bio: 'Builds evidence-led chapters from the ground up — clean methodology notes, credible sources and a clear line of argument.',
+    bio: 'Supports research organisation, literature review development, methodology guidance and academic structure.',
   },
   {
     role: 'Proofreader & Citation Checker',
-    rate: '96%',
-    projects: '6,100+',
+    rate: '',
+    projects: '',
     focus: ['APA', 'Harvard', 'MLA', 'Formatting'],
-    bio: 'Line-by-line checks for grammar, flow and citation accuracy, so small details never cost you marks.',
+    bio: 'Focuses on grammar, readability, citation consistency, referencing styles and document formatting.',
   },
   {
     role: 'Online Consultation Lead',
-    rate: '97%',
-    projects: '5,900+',
+    rate: '',
+    projects: '',
     focus: ['Brief Planning', 'Live Feedback', 'Revisions', 'Student Support'],
-    bio: 'Meets students over video to clarify the brief, agree milestones and walk through feedback before the next draft.',
+    bio: 'Helps clarify project requirements, discuss milestones and explain feedback and next steps.',
   },
-];
+]
 
 export const samples = [
   {
@@ -181,7 +181,7 @@ export const samples = [
     format: 'APA 7th',
     file: '/samples/sample-critical-thinking.docx',
   },
-];
+]
 
 export const subjects = [
   'Health & Social Care',
@@ -196,7 +196,7 @@ export const subjects = [
   'Media & Communication',
   'Tourism',
   'Supply Chain & Logistics',
-];
+]
 
 export const reviews = [
   {
@@ -247,39 +247,39 @@ export const reviews = [
     quote:
       'Chat responses were quick even at midnight. I always knew who owned the next step on my order.',
   },
-];
+]
 
 export const faqs = [
   {
     q: 'What kind of support does Assignment Solution provide?',
-    a: 'We offer academic writing assistance, editing, and structuring help for essays, research papers, theses, and related coursework so students can learn from strong examples.',
+    a: 'We offer assignment and coursework guidance, essay planning, research assistance, proofreading, academic editing, referencing and document formatting services.',
   },
   {
-    q: 'Who can place an order?',
-    a: 'University and college students who need subject-aware drafting, editing, or presentation support can use our services.',
+    q: 'Who can use Assignment Solution?',
+    a: 'University and college students, researchers and other customers can contact us to discuss available academic and professional writing services.',
   },
   {
     q: 'How is Assignment Solution different?',
-    a: 'We emphasize writer matching, transparent quotes in your local currency, milestone updates, and revision-friendly QA rather than anonymous one-shot delivery.',
+    a: 'We focus on understanding individual requirements, discussing service options, providing clear quotations and agreeing on project expectations before work begins.',
   },
   {
     q: 'Which subjects do you cover?',
-    a: 'Business, health, law, technology, education, humanities, and more — if a subject is niche, tell us in the brief and we will confirm fit before work begins.',
+    a: 'Our subject areas include business, health, law, technology, education, humanities, finance, engineering and other disciplines. Contact us to confirm availability for a specialised subject.',
   },
   {
-    q: 'Can you handle tight deadlines?',
-    a: 'Yes. Choose urgency options down to six hours when capacity allows. Faster timelines increase per-page rates accordingly.',
+    q: 'Can you accommodate urgent enquiries?',
+    a: 'Deadlines are considered when reviewing each enquiry. Availability depends on the requested service, project scope and time required. Contact us to discuss your deadline.',
   },
   {
-    q: 'How do I start?',
-    a: 'Use the price calculator or Order Now form, share files and instructions, confirm the quote, and we assign a writer after payment confirmation.',
+    q: 'How do I get started?',
+    a: 'Contact our team or visit the Services page. Share your requirements, project details and deadline. We will review your enquiry and discuss the quotation and next steps.',
   },
   {
     q: 'Are revisions included?',
-    a: 'Yes, within the revision policy window when requests align with the original brief.',
+    a: 'Revision arrangements depend on the service and agreed terms. Please review our Revision Policy or ask our team about the applicable conditions before confirming.',
   },
   {
     q: 'Is my information private?',
-    a: 'We treat personal details and order files as confidential under our privacy policy and do not sell student data.',
+    a: 'We aim to handle personal details and project information responsibly. Please review our Privacy Policy for information about data collection, use and protection.',
   },
-];
+]
