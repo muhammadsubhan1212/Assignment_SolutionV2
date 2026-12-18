@@ -37,17 +37,18 @@ export default function CTABanner() {
               <p className="eyebrow eyebrow-light">{brand.name}</p>
 
               <h2 className="mt-4 font-heading text-[clamp(2.1rem,5vw,3.75rem)] font-semibold leading-[1.04] tracking-[-0.03em] text-white">
-                Looking for academic support?
+                Need academic or assignment support?
                 <span className="block italic text-brass-300">
-                  Let's discuss your requirements.
+                  Let's discuss your project.
                 </span>
               </h2>
 
               <p className="mt-5 max-w-lg text-[16px] leading-relaxed text-white/65">
-                Explore assignment and coursework support, essay and research
-                guidance, dissertation assistance, proofreading, editing
-                and subject-specific academic services. Contact our team
-                to discuss your project and receive a suitable quotation.
+                Explore assignment and coursework guidance, essay and case
+                study support, research assistance, dissertation guidance,
+                proofreading, editing and referencing services. Share your
+                requirements with our team to discuss available services
+                and receive a tailored quotation.
               </p>
             </div>
 
