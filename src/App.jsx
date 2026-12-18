@@ -7,6 +7,7 @@ import MainLayout from './layouts/MainLayout'
 import HomePage from './pages/Home'
 
 const ServicesPage = lazy(() => import('./pages/ServicesPage'))
+const SubjectsPage = lazy(() => import('./pages/SubjectsPage'))
 const ServiceLandingPage = lazy(() => import('./pages/ServiceLandingPage'))
 const ContactPage = lazy(() => import('./pages/ContactPage'))
 const AboutPage = lazy(() => import('./pages/AboutPage'))
@@ -52,8 +53,8 @@ export default function App() {
               <Route index element={<HomePage />} />
 
               <Route path="services" element={<ServicesPage />} />
+              <Route path="subjects" element={<SubjectsPage />} />
 
-              {/* Retire the old academic ordering page */}
               <Route
                 path="order-now"
                 element={<Navigate to="/services" replace />}
@@ -62,8 +63,10 @@ export default function App() {
               <Route path="contact-us" element={<ContactPage />} />
               <Route path="about-us" element={<AboutPage />} />
               <Route path="reviews" element={<ReviewsPage />} />
+
               <Route path="blogs" element={<BlogsPage />} />
               <Route path="blogs/:slug" element={<BlogPostPage />} />
+
               <Route path="login" element={<LoginPage />} />
               <Route path="sitemap" element={<SitemapPage />} />
 
@@ -73,6 +76,7 @@ export default function App() {
               <Route path="refund-policy" element={<RefundPolicyPage />} />
 
               <Route path=":slug" element={<ServiceLandingPage />} />
+
               <Route path="*" element={<NotFoundPage />} />
             </Route>
           </Routes>
