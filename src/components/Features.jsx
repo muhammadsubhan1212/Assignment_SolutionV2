@@ -11,24 +11,24 @@ const features = [
   {
     n: '01',
     icon: GraduationCap,
-    title: 'Comprehensive academic services',
-    body: 'Explore assignment and coursework support, essay and case study guidance, research papers, dissertations, proofreading, editing and referencing.',
+    title: 'Assignment & Coursework Services',
+    body: 'Explore support for assignments, coursework, essays and case studies, with attention to project instructions, subject requirements and academic structure.',
     image: img.studentConsulting,
     alt: 'Academic consultation and project discussion',
   },
   {
     n: '02',
     icon: BookOpen,
-    title: 'Research and subject expertise',
-    body: 'Access subject-specific academic support across business, finance, computing, engineering, healthcare, law, social sciences and other disciplines.',
+    title: 'Research & Dissertation Support',
+    body: 'Explore research paper, research proposal, thesis and dissertation guidance, including research organisation, literature reviews and academic referencing.',
     image: img.researcherAnalyzing2,
     alt: 'Research materials and academic analysis',
   },
   {
     n: '03',
     icon: MessageSquareText,
-    title: 'Quality-focused project support',
-    body: 'Get assistance with understanding requirements, research organisation, academic structure, referencing, proofreading and editorial improvements.',
+    title: 'Proofreading & Editorial Services',
+    body: 'Improve the clarity, consistency and presentation of academic documents through proofreading, editing, formatting and referencing support.',
     image: img.editorManuscript,
     alt: 'Academic manuscript undergoing editorial review',
   },
@@ -40,9 +40,9 @@ export default function Features() {
       <div className="container-x">
         <SectionHeading
           align="center"
-          eyebrow="What we offer"
-          title="Academic support for different subjects and project requirements"
-          intro="From written assignments and research projects to dissertation guidance and academic editing, explore services designed around different academic needs."
+          eyebrow="Our Service Areas"
+          title="Academic services for every stage of your project"
+          intro="Whether you are preparing coursework, developing a research project or polishing an academic document, explore services covering a wide range of subjects and requirements."
         />
 
         <div className="mt-14 grid gap-5 md:grid-cols-3">
