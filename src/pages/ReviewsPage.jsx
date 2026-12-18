@@ -40,7 +40,7 @@ const principles = [
     icon: ShieldCheck,
     title: 'Academic responsibility',
     description:
-      'Our approach respects academic integrity. We do not complete assessed assignments, examinations or dissertations for submission on a student's behalf.',
+      "Our approach respects academic integrity. We do not complete assessed assignments, examinations or dissertations for submission on a student's behalf.",
   },
 ]
 
