@@ -3,28 +3,37 @@ import { motion } from 'framer-motion'
 import {
   ArrowUpRight,
   ArrowRight,
-  BookOpen,
-  PenLine,
   GraduationCap,
   FileSearch,
+  PenLine,
+  BookOpen,
   Lightbulb,
-  Languages,
 } from 'lucide-react'
-import { allServiceEntries } from '../data/servicesContent'
+import { getServiceBySlug, allServiceEntries } from '../data/servicesContent'
 import { img } from '../data/images'
 import SectionHeading from './SectionHeading'
 
+const featuredServiceSlugs = [
+  'assignment-help',
+  'essay-guidance',
+  'coursework-guidance',
+  'research-paper-guidance',
+  'thesis-dissertation-guidance',
+]
+
 const icons = [
   GraduationCap,
-  FileSearch,
   PenLine,
   BookOpen,
+  FileSearch,
   Lightbulb,
-  Languages,
 ]
 
 export default function Services() {
-  const services = allServiceEntries.slice(0, 5)
+  const services = featuredServiceSlugs
+    .map((slug) => getServiceBySlug(slug))
+    .filter(Boolean)
+
   const [lead, ...rest] = services
 
   if (!lead) return null
@@ -34,16 +43,17 @@ export default function Services() {
       <div className="container-x">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading
-            eyebrow="Our Academic Services"
-            title="Comprehensive academic support for every stage"
-            intro="Explore assignment and coursework guidance, essay and case study support, research paper and dissertation assistance, proofreading, editing and referencing services across multiple academic disciplines."
+            eyebrow="Assignment & Academic Services"
+            title="Assignment and Academic Writing Services"
+            intro="Explore assignment and coursework guidance, essay support, case studies, research papers, thesis and dissertation assistance, proofreading, editing and referencing across multiple academic disciplines."
           />
 
           <Link
             to="/services"
             className="btn btn-outline shrink-0 self-start lg:self-auto"
           >
-            Explore all {allServiceEntries.length} services <ArrowRight size={15} />
+            Explore all {allServiceEntries.length} services
+            <ArrowRight size={15} />
           </Link>
         </div>
 
@@ -62,7 +72,7 @@ export default function Services() {
             >
               <img
                 src={img.studentWriting}
-                alt="Student working on academic coursework and written research"
+                alt="Academic writing and research study materials"
                 loading="lazy"
                 className="absolute inset-0 img-cover transition-transform duration-700 group-hover:scale-105"
               />
@@ -71,7 +81,7 @@ export default function Services() {
 
               <div className="relative">
                 <span className="inline-flex rounded-full bg-brass-400 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-ink-950">
-                  Featured Academic Service
+                  Featured Service
                 </span>
 
                 <h3 className="mt-4 font-heading text-3xl font-semibold text-white">
