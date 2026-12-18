@@ -11,26 +11,26 @@ const features = [
   {
     n: '01',
     icon: GraduationCap,
-    title: 'Personalised learning',
-    body: 'Get educational guidance shaped around your subject, current understanding and individual learning goals.',
+    title: 'Comprehensive academic services',
+    body: 'Explore assignment and coursework support, essay and case study guidance, research papers, dissertations, proofreading, editing and referencing.',
     image: img.studentConsulting,
-    alt: 'Student receiving academic learning guidance',
+    alt: 'Academic consultation and project discussion',
   },
   {
     n: '02',
     icon: BookOpen,
-    title: 'Practical research guidance',
-    body: 'Understand research questions, methodology, source evaluation and academic referencing through guided explanations.',
+    title: 'Research and subject expertise',
+    body: 'Access subject-specific academic support across business, finance, computing, engineering, healthcare, law, social sciences and other disciplines.',
     image: img.researcherAnalyzing2,
-    alt: 'Research materials being reviewed',
+    alt: 'Research materials and academic analysis',
   },
   {
     n: '03',
     icon: MessageSquareText,
-    title: 'Constructive editorial feedback',
-    body: 'Improve your own writing with feedback on grammar, clarity, structure, consistency and academic presentation.',
+    title: 'Quality-focused project support',
+    body: 'Get assistance with understanding requirements, research organisation, academic structure, referencing, proofreading and editorial improvements.',
     image: img.editorManuscript,
-    alt: 'Academic manuscript being reviewed',
+    alt: 'Academic manuscript undergoing editorial review',
   },
 ]
 
@@ -40,9 +40,9 @@ export default function Features() {
       <div className="container-x">
         <SectionHeading
           align="center"
-          eyebrow="Our approach"
-          title="Three principles behind our educational support"
-          intro="We focus on helping students understand, develop and improve their own academic work."
+          eyebrow="What we offer"
+          title="Academic support for different subjects and project requirements"
+          intro="From written assignments and research projects to dissertation guidance and academic editing, explore services designed around different academic needs."
         />
 
         <div className="mt-14 grid gap-5 md:grid-cols-3">
