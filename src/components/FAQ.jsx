@@ -7,59 +7,59 @@ import SectionHeading from './SectionHeading'
 
 const faqs = [
   {
-    question: 'What services does Assignment Solution provide?',
+    question: 'What academic services does Assignment Solution offer?',
     answer:
-      'Assignment Solution offers a range of academic services, including assignment and coursework guidance, essay support, case study assistance, research paper and dissertation guidance, proofreading, academic editing, referencing, formatting and subject-specific academic support.',
+      'Assignment Solution offers a range of academic services, including assignment and coursework guidance, essay and case study support, research paper assistance, thesis and dissertation guidance, proofreading, academic editing, referencing, formatting and subject-specific academic support.',
   },
   {
-    question: 'Which subjects do you cover?',
+    question: 'Which academic subjects and disciplines do you cover?',
     answer:
-      'We cover a wide range of academic disciplines, including business management, accounting and finance, computer science, information technology, engineering, nursing, healthcare, law, marketing, economics, psychology, education, data science, statistics and mathematics.',
+      'Our subject areas include business management, accounting and finance, computer science, information technology, engineering, nursing, healthcare, law, marketing, economics, psychology, education, data science, statistics and mathematics. Contact us to discuss your specific subject requirements.',
   },
   {
-    question: 'Do you provide assignment and coursework support?',
+    question: 'What kind of assignment and coursework support is available?',
     answer:
-      'Yes. We provide academic assistance tailored to assignment briefs, coursework requirements and subject areas. Our support can include understanding requirements, planning, research guidance, feedback and improving your own academic work.',
+      'We offer support with understanding assignment briefs, interpreting requirements, planning, research guidance, academic structure, referencing and feedback to help you develop your own work.',
   },
   {
-    question: 'Can you help with essays and case studies?',
+    question: 'Can you provide essay and case study guidance?',
     answer:
-      'Yes. We offer support with essay planning, academic structure, research approaches, case study analysis, argument development, referencing and editorial feedback.',
+      'Yes. Available support includes essay planning, academic structure, research approaches, case study analysis, argument development, referencing and editorial feedback.',
   },
   {
-    question: 'Do you provide research paper and dissertation support?',
+    question: 'Do you offer research paper, thesis and dissertation support?',
     answer:
       'Yes. Our research-related services include research question development, methodology guidance, literature review support, research organisation, dissertation structure, proofreading and academic editing.',
   },
   {
-    question: 'Do you offer proofreading and academic editing?',
+    question: 'What is the difference between proofreading and academic editing?',
     answer:
-      'Yes. Proofreading focuses on spelling, grammar, punctuation, consistency and readability. Academic editing can also address clarity, organisation, coherence, academic style and presentation while preserving your original ideas.',
+      'Proofreading focuses on spelling, grammar, punctuation, consistency and readability. Academic editing can also address clarity, organisation, coherence, academic style and presentation while preserving your original ideas.',
   },
   {
-    question: 'Can you help me prepare for quizzes and examinations?',
+    question: 'Can you help me prepare for online quizzes and examinations?',
     answer:
-      'Yes. We can provide exam preparation, subject explanations, revision assistance, practice questions and mock quizzes to help you strengthen your understanding and prepare for assessments.',
+      'We offer exam preparation, subject explanations, revision assistance, practice questions and mock quizzes to help you strengthen your subject knowledge and prepare for assessments.',
   },
   {
-    question: 'Do you provide support to international students?',
+    question: 'Do you support international students?',
     answer:
-      'Yes. Students can contact us from the UK, Ireland, Australia, Germany, France, the Netherlands, UAE, Saudi Arabia, Qatar and other locations to discuss service availability and their requirements.',
+      'Yes. Customers can contact us from the UK, Ireland, Australia, Germany, France, the Netherlands, Spain, Italy, Sweden, Denmark, Belgium, UAE, Saudi Arabia, Qatar, Kuwait, Bahrain, Oman and other locations to discuss service availability.',
   },
   {
-    question: 'How much do your academic services cost?',
+    question: 'How much does assignment or academic support cost?',
     answer:
-      'Pricing depends on the service, subject, project complexity, length, requirements and deadline. Contact our team with your project details to discuss a suitable quotation.',
+      'Pricing depends on the service, subject, project complexity, length, requirements and deadline. Share your project details with our team to receive a quotation based on your requirements.',
   },
   {
-    question: 'How do I request a service?',
+    question: 'How can I request a quotation?',
     answer:
-      'Visit our Services page or contact our team. Share your subject, service requirements, project details and deadline. We will review your enquiry and explain the available options and next steps.',
+      'Visit our Services page or contact our team. Share your subject, required service, project instructions, expected scope and deadline. We will review your enquiry and explain the available options, quotation and next steps.',
   },
   {
-    question: 'How do you handle my personal information?',
+    question: 'How do you protect customer information?',
     answer:
-      'We aim to handle enquiries and personal information responsibly. Please review our Privacy Policy for further information about how your information is collected, used and protected.',
+      'We aim to handle customer enquiries and personal information responsibly. Please review our Privacy Policy for details about how information is collected, used and protected.',
   },
 ]
 
@@ -71,19 +71,19 @@ export default function FAQ() {
       <div className="container-x grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <SectionHeading
-            eyebrow="Frequently asked questions"
-            title="Everything you need to know about our academic services"
-            intro="Find answers about our assignment support, research services, proofreading, editing, subject coverage, exam preparation and pricing."
+            eyebrow="Frequently Asked Questions"
+            title="Answers to your academic service questions"
+            intro="Learn more about our assignment and coursework support, research services, proofreading, editing, subject coverage, exam preparation and pricing."
           />
 
           <div className="mt-8 rounded-[22px] border border-mist-200 bg-[#fbfaf7] p-6">
             <p className="text-[15px] font-bold text-ink-950">
-              Need help choosing a service?
+              Not sure which service you need?
             </p>
 
             <p className="mt-1.5 text-[14px] leading-relaxed text-ink-600">
-              Contact our team to discuss your requirements and receive
-              information about available services.
+              Tell us about your academic requirements and our team can explain
+              the available services and quotation process.
             </p>
 
             <div className="mt-5 flex flex-wrap gap-2.5">
