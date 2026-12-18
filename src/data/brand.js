@@ -1,15 +1,13 @@
 export const brand = {
   name: 'Assignment Solution',
   shortName: 'AS',
-  tagline: 'Learn better. Write with confidence.',
+  tagline: 'Academic Support Across Every Field of Study',
   email: 'info@assignmentsolution.online',
   phone: '+92 312 2264055',
   phoneTel: '+923122264055',
   phone2: '+92 319 6869553',
   phone2Tel: '+923196869553',
   whatsapp: '923122264055',
-  rating: '4.9',
-  ratingLabel: 'Excellent',
   copyrightYears: `2024–${new Date().getFullYear()}`,
   domain: 'www.assignmentsolution.online',
 }
@@ -17,6 +15,7 @@ export const brand = {
 export const navLinks = [
   { label: 'Home', path: '/' },
   { label: 'Services', path: '/services', hasMega: true },
+  { label: 'Subjects', path: '/subjects' },
   { label: 'About', path: '/about-us' },
   { label: 'Reviews', path: '/reviews' },
   { label: 'Blog', path: '/blogs' },
@@ -25,72 +24,82 @@ export const navLinks = [
 
 export const serviceNavGroups = [
   {
-    title: 'Tutoring & Learning',
+    title: 'Assignment & Writing Support',
     items: [
       {
-        label: 'Online Tutoring',
-        path: '/online-tutoring',
-        blurb: 'Personalised online subject tutoring',
+        label: 'Assignment Help',
+        path: '/assignment-help',
+        blurb: 'Academic guidance across different subjects',
       },
       {
-        label: 'English Language Tutoring',
-        path: '/english-language-tutoring',
-        blurb: 'Improve English language skills',
+        label: 'Essay Writing Guidance',
+        path: '/essay-guidance',
+        blurb: 'Essay planning and academic writing support',
       },
       {
-        label: 'Study Skills Support',
-        path: '/study-skills-support',
-        blurb: 'Develop effective study habits',
+        label: 'Coursework Guidance',
+        path: '/coursework-guidance',
+        blurb: 'Understand coursework requirements',
       },
       {
-        label: 'Academic Writing Coaching',
-        path: '/academic-writing-coaching',
-        blurb: 'Build independent writing skills',
+        label: 'Case Study Guidance',
+        path: '/case-study-guidance',
+        blurb: 'Develop analytical and critical thinking skills',
       },
     ],
   },
   {
-    title: 'Proofreading & Editing',
+    title: 'Research & Dissertation Support',
+    items: [
+      {
+        label: 'Research Paper Guidance',
+        path: '/research-paper-guidance',
+        blurb: 'Research planning and academic guidance',
+      },
+      {
+        label: 'Thesis & Dissertation Guidance',
+        path: '/thesis-dissertation-guidance',
+        blurb: 'Research and dissertation guidance',
+      },
+      {
+        label: 'Research Proposal Guidance',
+        path: '/research-proposal-guidance',
+        blurb: 'Research questions and methodology planning',
+      },
+    ],
+  },
+  {
+    title: 'Proofreading & Academic Support',
     items: [
       {
         label: 'Academic Proofreading',
         path: '/academic-proofreading',
-        blurb: 'Improve grammar and readability',
+        blurb: 'Grammar, spelling and consistency review',
       },
       {
         label: 'Academic Editing',
         path: '/academic-editing',
-        blurb: 'Improve clarity and structure',
+        blurb: 'Academic language and structure feedback',
       },
       {
-        label: 'Thesis Editing',
-        path: '/thesis-editing',
-        blurb: 'Editorial feedback on your thesis',
+        label: 'Referencing & Formatting',
+        path: '/referencing-formatting',
+        blurb: 'Referencing styles and document formatting',
       },
       {
-        label: 'Dissertation Editing',
-        path: '/dissertation-editing',
-        blurb: 'Improve dissertation presentation',
-      },
-      {
-        label: 'Personal Statement Editing',
-        path: '/personal-statement-editing',
-        blurb: 'Refine your own application statement',
-      },
-      {
-        label: 'CV Editing',
-        path: '/cv-editing',
-        blurb: 'Improve your CV presentation',
+        label: 'Online Tutoring',
+        path: '/online-tutoring',
+        blurb: 'Subject-focused academic learning support',
       },
     ],
   },
   {
-    title: 'Research Support',
+    title: 'Career & Application Support',
     items: [
       {
-        label: 'Research Methodology Guidance',
-        path: '/research-methodology-guidance',
-        blurb: 'Understand research methods',
+        label: 'Personal Statement & CV Editing',
+        path: '/personal-statement-cv-editing',
+        blurb: 'Improve application document presentation',
       },
     ],
   },
@@ -102,7 +111,8 @@ export const allServices = serviceNavGroups.flatMap(
 
 export const footerPolicyLinks = [
   { label: 'About Us', path: '/about-us' },
-  { label: 'Services', path: '/services' },
+  { label: 'All Services', path: '/services' },
+  { label: 'Academic Subjects', path: '/subjects' },
   { label: 'Reviews', path: '/reviews' },
   { label: 'Blog', path: '/blogs' },
   { label: 'Contact Us', path: '/contact-us' },
