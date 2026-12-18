@@ -12,23 +12,23 @@ import SectionHeading from './SectionHeading'
 const items = [
   {
     icon: GraduationCap,
-    title: 'Wide subject coverage',
-    body: 'Access academic support across business, finance, computing, engineering, healthcare, law, social sciences and other disciplines.',
+    title: 'Multiple subject areas',
+    body: 'Explore services across business, accounting, finance, computing, engineering, healthcare, law, social sciences and more.',
   },
   {
     icon: BookOpen,
-    title: 'Comprehensive academic services',
-    body: 'From assignment and coursework guidance to essays, research papers, dissertations, proofreading and editing.',
+    title: 'A broad range of services',
+    body: 'Find support for assignments, essays, coursework, case studies, research papers, dissertations, proofreading and editing.',
   },
   {
     icon: MessageSquareText,
     title: 'Clear communication',
-    body: 'Discuss your requirements, share project details and stay informed throughout the service process.',
+    body: 'Discuss your requirements, share project instructions and receive updates throughout the agreed service process.',
   },
   {
     icon: Lightbulb,
-    title: 'Quality-focused approach',
-    body: 'Receive structured support, careful attention to requirements and constructive feedback tailored to your academic needs.',
+    title: 'Attention to requirements',
+    body: 'Our approach focuses on understanding your instructions, agreed scope, formatting preferences and project expectations.',
   },
 ]
 
@@ -86,7 +86,7 @@ export default function WhyChooseUs() {
                 Your requirements matter
               </p>
               <p className="mt-1 text-[12.5px] text-ink-500">
-                Support tailored to your project needs
+                Services aligned with your project needs
               </p>
             </div>
           </div>
@@ -95,9 +95,9 @@ export default function WhyChooseUs() {
         {/* Copy */}
         <div className="order-1 lg:order-2">
           <SectionHeading
-            eyebrow="Why choose Assignment Solution"
-            title="Academic services designed around your requirements"
-            intro="Every academic project has different requirements. We offer a broad range of academic support services, subject-specific assistance and clear communication to help you approach your work with confidence."
+            eyebrow="Why Choose Assignment Solution"
+            title="Academic services built around your requirements"
+            intro="From assignment and coursework guidance to research assistance, proofreading and editing, explore a range of academic services supported by clear communication and attention to your project requirements."
           />
 
           <div className="mt-10 grid gap-4 sm:grid-cols-2">
