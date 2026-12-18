@@ -11,7 +11,7 @@ import {
   Languages,
 } from 'lucide-react'
 import { allServiceEntries } from '../data/servicesContent'
-import { servicePhotos, img } from '../data/images'
+import { img } from '../data/images'
 import SectionHeading from './SectionHeading'
 
 const icons = [
@@ -27,21 +27,23 @@ export default function Services() {
   const services = allServiceEntries.slice(0, 5)
   const [lead, ...rest] = services
 
+  if (!lead) return null
+
   return (
     <section id="services" className="section-y relative bg-[#fbfaf7]">
       <div className="container-x">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading
-            eyebrow="Educational Support"
-            title="Practical support for your academic journey"
-            intro="From personalised tutoring to academic proofreading and research guidance, develop your skills with support focused on your learning goals."
+            eyebrow="Our Academic Services"
+            title="Comprehensive academic support for every stage"
+            intro="Explore assignment and coursework guidance, essay and case study support, research paper and dissertation assistance, proofreading, editing and referencing services across multiple academic disciplines."
           />
 
           <Link
             to="/services"
             className="btn btn-outline shrink-0 self-start lg:self-auto"
           >
-            Explore all 11 services <ArrowRight size={15} />
+            Explore all {allServiceEntries.length} services <ArrowRight size={15} />
           </Link>
         </div>
 
@@ -60,7 +62,7 @@ export default function Services() {
             >
               <img
                 src={img.studentWriting}
-                alt="Student studying and developing academic skills"
+                alt="Student working on academic coursework and written research"
                 loading="lazy"
                 className="absolute inset-0 img-cover transition-transform duration-700 group-hover:scale-105"
               />
@@ -69,7 +71,7 @@ export default function Services() {
 
               <div className="relative">
                 <span className="inline-flex rounded-full bg-brass-400 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-ink-950">
-                  Personalised Support
+                  Featured Academic Service
                 </span>
 
                 <h3 className="mt-4 font-heading text-3xl font-semibold text-white">
