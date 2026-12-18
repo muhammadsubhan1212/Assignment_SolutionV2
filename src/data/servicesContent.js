@@ -1,368 +1,331 @@
-const baseFaqs = (label) => [
-  {
-    q: `What does your ${label.toLowerCase()} support include?`,
-    a: `Our ${label.toLowerCase()} service provides academic guidance, subject explanations, feedback and support relevant to your requirements. The exact support depends on your subject and academic level.`,
-  },
-  {
-    q: 'Do you support different academic subjects?',
-    a: 'Yes. We cover a wide range of academic disciplines, including business, accounting, finance, computer science, engineering, nursing, healthcare, law, psychology, marketing, economics and more.',
-  },
-  {
-    q: 'Can I get help with my assignment requirements?',
-    a: 'Yes. We can help you understand assignment instructions, clarify concepts, plan your approach, review your own work and provide appropriate academic guidance.',
-  },
-  {
-    q: 'Can I receive proofreading and feedback?',
-    a: 'Yes. Depending on the service, support may include proofreading, language improvements, referencing checks, formatting feedback and suggestions to improve clarity.',
-  },
-  {
-    q: 'How do I request support?',
-    a: 'Contact our team with your subject, academic level, requirements and deadline. We will review your enquiry and explain the available support.',
-  },
-]
+import { Link, useParams } from 'react-router-dom'
+import { motion } from 'framer-motion'
+import { Check, ArrowUpRight } from 'lucide-react'
 
-function makeService({
-  slug,
-  title,
-  category,
-  hero,
-  intro,
-  benefits,
-  keywords = [],
-}) {
-  return {
-    slug,
-    title,
-    category,
-    seoTitle: `${title} | Assignment Solution`,
-    seoDescription: `${hero}. Get subject-focused academic guidance and assignment support from Assignment Solution.`,
-    hero,
-    intro,
-    benefits,
-    keywords,
-    faqs: baseFaqs(title),
+import Seo from '../components/Seo'
+import Accordion from '../components/Accordion'
+import { getServiceBySlug, allServiceEntries } from '../data/servicesContent'
+import { img, servicePhotos } from '../data/images'
+
+export default function ServiceLandingPage() {
+  const { slug } = useParams()
+  const service = getServiceBySlug(slug)
+
+  if (!service) {
+    return (
+      <>
+        <Seo
+          title="Service Not Found | Assignment Solution"
+          description="Explore our academic assignment support, research guidance, proofreading and editing services."
+          path={`/${slug || ''}`}
+          noIndex={true}
+        />
+
+        <section className="mx-auto max-w-6xl px-5 pb-32 pt-44 text-center sm:px-6 lg:px-8">
+          <p className="text-sm font-bold uppercase tracking-wider text-brass-600">
+            Not found
+          </p>
+
+          <h1 className="mt-2 font-heading text-3xl font-extrabold text-ink-950">
+            This service doesn't exist
+          </h1>
+
+          <p className="mx-auto mt-4 max-w-xl text-ink-600">
+            Browse our academic support services to find guidance relevant
+            to your subject and requirements.
+          </p>
+
+          <Link
+            to="/services"
+            className="mt-7 inline-flex rounded-full bg-ink-950 px-6 py-3 text-sm font-medium text-white hover:bg-ink-800"
+          >
+            Explore our services
+          </Link>
+        </section>
+      </>
+    )
   }
+
+  const related = allServiceEntries
+    .filter(
+      (item) =>
+        item.category === service.category &&
+        item.slug !== service.slug
+    )
+    .slice(0, 3)
+
+  // Use the individual keywords defined for each service.
+  const serviceKeywords = [
+    ...(service.keywords || []),
+    service.title,
+    service.category,
+  ].join(', ')
+
+  return (
+    <>
+      <Seo
+        title={service.seoTitle}
+        description={service.seoDescription}
+        path={`/${service.slug}`}
+        keywords={serviceKeywords}
+      />
+
+      {/* Hero */}
+      <section className="border-b border-mist-200">
+        <div className="grid lg:grid-cols-2">
+          <div className="relative overflow-hidden bg-ink-950">
+            <img
+              src={img.studentWriting}
+              alt=""
+              className="absolute inset-0 h-full w-full object-cover opacity-30"
+            />
+
+            <div className="absolute inset-0 bg-gradient-to-br from-ink-950 via-ink-950/90 to-ink-900/70" />
+
+            <div className="relative px-5 pb-16 pt-32 sm:px-8 sm:pt-36 md:px-10 lg:pb-20">
+              <p className="mb-4 text-xs font-medium text-white/50">
+                <Link to="/services" className="hover:text-white">
+                  Academic Support Services
+                </Link>
+
+                <span className="mx-2">/</span>
+
+                <span className="text-white/80">{service.title}</span>
+              </p>
+
+              <motion.h1
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: 0.6,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+                className="max-w-[16ch] font-heading text-[2.1rem] font-extrabold leading-tight tracking-tight text-white md:text-[2.6rem]"
+              >
+                {service.hero}
+              </motion.h1>
+
+              <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-white/70">
+                {service.intro}
+              </p>
+
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Link
+                  to="/contact-us"
+                  className="inline-flex items-center rounded-full bg-brass-400 px-6 py-3 text-sm font-semibold text-ink-950 transition-colors hover:bg-brass-300"
+                >
+                  Discuss your requirements
+                </Link>
+
+                <Link
+                  to="/subjects"
+                  className="inline-flex items-center rounded-lg border border-white/20 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+                >
+                  Explore subjects
+                </Link>
+              </div>
+            </div>
+          </div>
+
+          <div className="flex items-center bg-mist-50 px-6 py-14 sm:px-10 lg:px-12">
+            <div className="mx-auto max-w-md">
+              <span className="text-xs font-bold uppercase tracking-widest text-brass-600">
+                Academic support
+              </span>
+
+              <h2 className="mt-4 font-heading text-2xl font-bold text-ink-950">
+                Guidance for your academic requirements
+              </h2>
+
+              <p className="mt-4 text-sm leading-relaxed text-ink-600">
+                Academic tasks require subject knowledge, careful research,
+                clear structure and accurate referencing. Explore the support
+                available and discuss the requirements of your work with our
+                team.
+              </p>
+
+              <ul className="mt-7 space-y-4">
+                {service.benefits.slice(0, 3).map((benefit) => (
+                  <li key={benefit} className="flex gap-3">
+                    <Check className="h-5 w-5 shrink-0 text-brass-600" />
+                    <span className="text-sm text-ink-700">
+                      {benefit}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Service benefits */}
+      <section className="mx-auto max-w-6xl px-5 py-16 sm:px-6 sm:py-20 lg:px-8">
+        <div className="max-w-2xl">
+          <p className="text-xs font-bold uppercase tracking-widest text-brass-600">
+            What this service covers
+          </p>
+
+          <h2 className="mt-3 font-heading text-2xl font-semibold tracking-tight text-ink-950 sm:text-3xl">
+            Academic support for {service.title.toLowerCase()}
+          </h2>
+
+          <p className="mt-3 text-[15px] leading-relaxed text-ink-600">
+            Get guidance relevant to your subject, academic requirements
+            and learning objectives. Our support focuses on research,
+            understanding, constructive feedback and improving your
+            independent academic skills.
+          </p>
+        </div>
+
+        <div className="mt-8 grid gap-4 md:grid-cols-3">
+          {service.benefits.map((benefit) => (
+            <div
+              key={benefit}
+              className="flex gap-3 border border-mist-200 bg-mist-50/60 p-6"
+            >
+              <Check className="mt-0.5 h-5 w-5 shrink-0 text-brass-600" />
+
+              <span className="text-sm leading-relaxed text-ink-700">
+                {benefit}
+              </span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Academic support approach */}
+      <section className="border-y border-mist-200 bg-mist-50 py-16 sm:py-20">
+        <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-2xl text-center">
+            <h2 className="font-heading text-2xl font-semibold text-ink-950 sm:text-3xl">
+              A structured approach to academic support
+            </h2>
+
+            <p className="mt-4 text-sm leading-relaxed text-ink-600">
+              Different academic tasks require different approaches.
+              We focus on understanding your requirements and providing
+              relevant guidance to help you develop your own knowledge
+              and work.
+            </p>
+          </div>
+
+          <div className="mt-10 grid gap-5 md:grid-cols-3">
+            {[
+              {
+                title: 'Understand',
+                description:
+                  'Review your subject, instructions and academic requirements to identify the areas where guidance is needed.',
+              },
+              {
+                title: 'Research',
+                description:
+                  'Develop your understanding of relevant concepts, research methods, sources and academic conventions.',
+              },
+              {
+                title: 'Improve',
+                description:
+                  'Use explanations and constructive feedback to strengthen your own work and academic skills.',
+              },
+            ].map((item) => (
+              <div
+                key={item.title}
+                className="rounded-2xl border border-mist-200 bg-white p-6"
+              >
+                <h3 className="font-heading text-lg font-semibold text-ink-950">
+                  {item.title}
+                </h3>
+
+                <p className="mt-2 text-sm leading-relaxed text-ink-600">
+                  {item.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Related services and FAQ */}
+      <section className="mx-auto max-w-6xl px-5 py-16 sm:px-6 sm:py-20 lg:px-8">
+        <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+          {related.length > 0 && (
+            <div>
+              <h2 className="mb-6 font-heading text-xl font-semibold text-ink-950">
+                Related academic services
+              </h2>
+
+              <div className="space-y-3">
+                {related.map((item, index) => {
+                  const photo =
+                    servicePhotos[index % servicePhotos.length]
+
+                  return (
+                    <Link
+                      key={item.slug}
+                      to={`/${item.slug}`}
+                      className="group flex items-center gap-4 rounded-2xl border border-mist-200 bg-white p-3 pr-5 transition-all hover:border-mist-300 hover:bg-mist-50"
+                    >
+                      <div className="relative h-16 w-20 shrink-0 overflow-hidden bg-ink-900">
+                        <img
+                          src={photo.src}
+                          alt=""
+                          loading="lazy"
+                          className="img-cover"
+                        />
+                      </div>
+
+                      <div className="min-w-0 flex-1">
+                        <h3 className="text-sm font-semibold text-ink-950">
+                          {item.title}
+                        </h3>
+
+                        <p className="mt-1 line-clamp-1 text-xs text-ink-600">
+                          {item.hero}
+                        </p>
+                      </div>
+
+                      <ArrowUpRight
+                        size={16}
+                        className="shrink-0 text-ink-300 transition-colors group-hover:text-brass-600"
+                      />
+                    </Link>
+                  )
+                })}
+              </div>
+            </div>
+          )}
+
+          <div>
+            <h2 className="mb-4 font-heading text-xl font-semibold text-ink-950">
+              Frequently asked questions
+            </h2>
+
+            <Accordion items={service.faqs} />
+          </div>
+        </div>
+      </section>
+
+      {/* Contact CTA */}
+      <section className="bg-ink-950 px-5 py-16 text-center sm:py-20">
+        <div className="mx-auto max-w-2xl">
+          <h2 className="font-heading text-2xl font-bold text-white sm:text-3xl">
+            Need academic support with {service.title.toLowerCase()}?
+          </h2>
+
+          <p className="mt-4 text-sm leading-relaxed text-white/65">
+            Tell us about your subject and academic requirements.
+            Our team can discuss the available guidance and support
+            relevant to your needs.
+          </p>
+
+          <Link
+            to="/contact-us"
+            className="mt-8 inline-flex rounded-full bg-brass-400 px-7 py-3 text-sm font-semibold text-ink-950 transition-colors hover:bg-brass-300"
+          >
+            Contact our team
+          </Link>
+        </div>
+      </section>
+    </>
+  )
 }
-
-export const servicesContent = {
-  'assignment-help': makeService({
-    slug: 'assignment-help',
-    title: 'Assignment Help',
-    category: 'Assignment Support',
-    hero: 'Academic assignment guidance across a wide range of subjects and disciplines',
-    intro:
-      'Get support understanding assignment requirements, exploring academic concepts, planning your approach and improving your own work across different subjects and study levels.',
-    benefits: [
-      'Guidance with assignment instructions and requirements',
-      'Subject-specific explanations and academic concepts',
-      'Feedback on your own assignment drafts',
-      'Support across undergraduate and postgraduate study',
-    ],
-    keywords: [
-      'assignment help',
-      'academic assignment support',
-      'university assignment guidance',
-    ],
-  }),
-
-  'essay-guidance': makeService({
-    slug: 'essay-guidance',
-    title: 'Essay Writing Guidance',
-    category: 'Writing Support',
-    hero: 'Develop clearer academic essays with structured writing guidance',
-    intro:
-      'Understand essay questions, develop a logical argument, organise paragraphs, evaluate sources and improve the clarity of your own academic writing.',
-    benefits: [
-      'Essay question interpretation',
-      'Planning and outlining guidance',
-      'Argument and paragraph development',
-      'Academic writing feedback',
-    ],
-    keywords: [
-      'essay writing guidance',
-      'academic essay help',
-      'essay planning support',
-    ],
-  }),
-
-  'coursework-guidance': makeService({
-    slug: 'coursework-guidance',
-    title: 'Coursework Guidance',
-    category: 'Assignment Support',
-    hero: 'Understand coursework requirements and approach academic tasks with confidence',
-    intro:
-      'Receive guidance with coursework instructions, subject concepts, research planning and reviewing your own work before submission.',
-    benefits: [
-      'Coursework brief interpretation',
-      'Subject and topic explanations',
-      'Planning and research guidance',
-      'Feedback on your own work',
-    ],
-    keywords: [
-      'coursework help',
-      'coursework guidance',
-      'university coursework support',
-    ],
-  }),
-
-  'case-study-guidance': makeService({
-    slug: 'case-study-guidance',
-    title: 'Case Study Guidance',
-    category: 'Assignment Support',
-    hero: 'Understand case studies and develop stronger analytical approaches',
-    intro:
-      'Learn how to interpret case scenarios, identify relevant issues, apply academic theories and organise your own analysis.',
-    benefits: [
-      'Case scenario interpretation',
-      'Relevant theory and concept explanations',
-      'Critical thinking and analysis guidance',
-      'Recommendations and conclusion planning',
-    ],
-    keywords: [
-      'case study help',
-      'case study guidance',
-      'case analysis support',
-    ],
-  }),
-
-  'research-paper-guidance': makeService({
-    slug: 'research-paper-guidance',
-    title: 'Research Paper Guidance',
-    category: 'Research Support',
-    hero: 'Build a stronger understanding of academic research and paper structure',
-    intro:
-      'Get guidance with research questions, source evaluation, literature reviews, argument development and the organisation of your own research paper.',
-    benefits: [
-      'Research question development',
-      'Academic source evaluation',
-      'Literature review guidance',
-      'Research structure and organisation',
-    ],
-    keywords: [
-      'research paper guidance',
-      'academic research support',
-      'research paper help',
-    ],
-  }),
-
-  'thesis-dissertation-guidance': makeService({
-    slug: 'thesis-dissertation-guidance',
-    title: 'Thesis and Dissertation Guidance',
-    category: 'Research Support',
-    hero: 'Get structured guidance throughout your thesis or dissertation journey',
-    intro:
-      'Understand research planning, chapter organisation, methodology, academic referencing and ways to improve your independently developed thesis or dissertation.',
-    benefits: [
-      'Thesis and dissertation structure guidance',
-      'Research methodology explanations',
-      'Chapter organisation and clarity feedback',
-      'Referencing and formatting guidance',
-    ],
-    keywords: [
-      'thesis guidance',
-      'dissertation support',
-      'thesis and dissertation help',
-    ],
-  }),
-
-  'research-proposal-guidance': makeService({
-    slug: 'research-proposal-guidance',
-    title: 'Research Proposal Guidance',
-    category: 'Research Support',
-    hero: 'Understand how to develop a clear and focused research proposal',
-    intro:
-      'Get guidance on research topics, problem statements, research aims, objectives, questions and methodology planning.',
-    benefits: [
-      'Research topic development',
-      'Problem statement guidance',
-      'Research aims and objectives',
-      'Methodology planning',
-    ],
-    keywords: [
-      'research proposal help',
-      'research proposal guidance',
-      'research proposal support',
-    ],
-  }),
-
-  'academic-proofreading': makeService({
-    slug: 'academic-proofreading',
-    title: 'Academic Proofreading',
-    category: 'Proofreading and Editing',
-    hero: 'Improve grammar, spelling and consistency in your academic writing',
-    intro:
-      'Get proofreading feedback on your own academic documents to improve grammar, punctuation, spelling, readability and consistency.',
-    benefits: [
-      'Grammar and spelling checks',
-      'Punctuation and consistency review',
-      'Readability improvements',
-      'Preservation of your original ideas',
-    ],
-    keywords: [
-      'academic proofreading',
-      'university proofreading',
-      'proofreading services',
-    ],
-  }),
-
-  'academic-editing': makeService({
-    slug: 'academic-editing',
-    title: 'Academic Editing',
-    category: 'Proofreading and Editing',
-    hero: 'Improve the clarity, structure and presentation of your academic work',
-    intro:
-      'Receive editorial feedback on your own writing, including sentence clarity, academic language, organisation and consistency.',
-    benefits: [
-      'Sentence clarity and language feedback',
-      'Structure and coherence review',
-      'Academic style improvements',
-      'Formatting and consistency feedback',
-    ],
-    keywords: [
-      'academic editing',
-      'academic editing support',
-      'university document editing',
-    ],
-  }),
-
-  'referencing-formatting': makeService({
-    slug: 'referencing-formatting',
-    title: 'Referencing and Formatting',
-    category: 'Academic Support',
-    hero: 'Understand academic referencing styles and improve document formatting',
-    intro:
-      'Get guidance on APA, Harvard, MLA, Chicago and other referencing conventions, together with feedback on document layout and formatting.',
-    benefits: [
-      'Referencing style guidance',
-      'Citation consistency checks',
-      'Reference list formatting feedback',
-      'Academic document presentation',
-    ],
-    keywords: [
-      'academic referencing help',
-      'Harvard referencing guidance',
-      'APA formatting support',
-    ],
-  }),
-
-  'online-tutoring': makeService({
-    slug: 'online-tutoring',
-    title: 'Online Tutoring',
-    category: 'Subject Support',
-    hero: 'Understand challenging academic subjects through personalised online guidance',
-    intro:
-      'Build your understanding of difficult topics through guided explanations, practice questions and subject-focused learning sessions.',
-    benefits: [
-      'Subject-focused explanations',
-      'Guided practice',
-      'Flexible online learning',
-      'Support across academic disciplines',
-    ],
-    keywords: [
-      'online tutoring',
-      'university subject tutoring',
-      'academic tutoring',
-    ],
-  }),
-
-  'personal-statement-cv-editing': makeService({
-    slug: 'personal-statement-cv-editing',
-    title: 'Personal Statement and CV Editing',
-    category: 'Career Support',
-    hero: 'Improve the clarity and professional presentation of your application documents',
-    intro:
-      'Get feedback on your own personal statement or CV, including language, structure, readability and presentation.',
-    benefits: [
-      'Personal statement proofreading',
-      'CV structure and formatting feedback',
-      'Grammar and language improvements',
-      'Clear presentation of your own experience',
-    ],
-    keywords: [
-      'personal statement editing',
-      'CV editing',
-      'university application support',
-    ],
-  }),
-}
-
-export const subjectAreas = [
-  {
-    slug: 'business-management',
-    name: 'Business and Management',
-    description:
-      'Academic guidance covering business studies, management principles, organisational behaviour and business strategy.',
-  },
-  {
-    slug: 'accounting-finance',
-    name: 'Accounting and Finance',
-    description:
-      'Support with accounting concepts, financial reporting, budgeting, auditing and financial analysis.',
-  },
-  {
-    slug: 'computer-science-it',
-    name: 'Computer Science and IT',
-    description:
-      'Guidance covering programming concepts, databases, software engineering, networking and information technology.',
-  },
-  {
-    slug: 'engineering',
-    name: 'Engineering',
-    description:
-      'Subject-focused guidance across engineering principles, technical concepts, calculations and engineering analysis.',
-  },
-  {
-    slug: 'nursing-healthcare',
-    name: 'Nursing and Healthcare',
-    description:
-      'Academic guidance covering healthcare concepts, nursing theory, evidence-based practice and healthcare research.',
-  },
-  {
-    slug: 'law',
-    name: 'Law and Legal Studies',
-    description:
-      'Guidance with legal concepts, case analysis, legal research and understanding academic legal arguments.',
-  },
-  {
-    slug: 'marketing',
-    name: 'Marketing and Human Resources',
-    description:
-      'Support with marketing principles, consumer behaviour, strategic marketing and human resource management.',
-  },
-  {
-    slug: 'economics',
-    name: 'Economics',
-    description:
-      'Guidance covering economic principles, microeconomics, macroeconomics and economic analysis.',
-  },
-  {
-    slug: 'psychology-social-sciences',
-    name: 'Psychology and Social Sciences',
-    description:
-      'Academic support covering psychological theories, social research, human behaviour and social science concepts.',
-  },
-  {
-    slug: 'education',
-    name: 'Education',
-    description:
-      'Guidance with educational theories, teaching practices, learning approaches and education research.',
-  },
-  {
-    slug: 'data-science-statistics',
-    name: 'Data Science and Statistics',
-    description:
-      'Support with statistical concepts, data interpretation, research analysis and data science fundamentals.',
-  },
-  {
-    slug: 'science-mathematics',
-    name: 'Science and Mathematics',
-    description:
-      'Guidance with scientific concepts, mathematical principles, calculations and problem-solving approaches.',
-  },
-]
-
-export function getServiceBySlug(slug) {
-  return servicesContent[slug] || null
-}
-
-export const allServiceEntries = Object.values(servicesContent)
