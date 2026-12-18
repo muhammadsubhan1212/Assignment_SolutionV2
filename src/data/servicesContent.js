@@ -1,206 +1,365 @@
 const baseFaqs = (label) => [
   {
-    q: `What does your ${label.toLowerCase()} service include?`,
-    a: `Our ${label.toLowerCase()} support focuses on helping learners develop their own knowledge, improve their work, and understand relevant academic skills.`,
+    q: `What does your ${label.toLowerCase()} support include?`,
+    a: `Our ${label.toLowerCase()} service provides academic guidance, subject explanations, feedback and support relevant to your requirements. The exact support depends on your subject and academic level.`,
   },
   {
-    q: 'Can I receive support online?',
-    a: 'Yes. Contact our team to discuss available online support, scheduling, and the learning requirements you have.',
+    q: 'Do you support different academic subjects?',
+    a: 'Yes. We cover a wide range of academic disciplines, including business, accounting, finance, computer science, engineering, nursing, healthcare, law, psychology, marketing, economics and more.',
   },
   {
-    q: 'Will someone complete my assessed work for me?',
-    a: 'No. Our educational support is designed to help you learn and improve your own work. We do not complete assessed assignments, examinations, or dissertations for submission.',
+    q: 'Can I get help with my assignment requirements?',
+    a: 'Yes. We can help you understand assignment instructions, clarify concepts, plan your approach, review your own work and provide appropriate academic guidance.',
   },
   {
-    q: 'Can I request feedback on my own writing?',
-    a: 'Yes. Where proofreading or editing support is offered, feedback is intended to improve clarity, grammar, structure, and presentation while preserving your own ideas.',
+    q: 'Can I receive proofreading and feedback?',
+    a: 'Yes. Depending on the service, support may include proofreading, language improvements, referencing checks, formatting feedback and suggestions to improve clarity.',
   },
   {
-    q: 'How can I get started?',
-    a: 'Contact our team with your learning goals and requirements so we can confirm whether the appropriate support is available.',
+    q: 'How do I request support?',
+    a: 'Contact our team with your subject, academic level, requirements and deadline. We will review your enquiry and explain the available support.',
   },
 ]
 
 function makeService({
   slug,
   title,
+  category,
   hero,
   intro,
   benefits,
-  category,
+  keywords = [],
 }) {
-  const seoTitle = `${title} | Educational Support`
-
-  const seoDescription = `${hero}. Explore educational guidance, practical feedback, and learning support from Assignment Solution.`
-
   return {
     slug,
     title,
     category,
-    seoTitle,
-    seoDescription,
+    seoTitle: `${title} | Assignment Solution`,
+    seoDescription: `${hero}. Get subject-focused academic guidance and assignment support from Assignment Solution.`,
     hero,
     intro,
     benefits,
+    keywords,
     faqs: baseFaqs(title),
   }
 }
 
 export const servicesContent = {
-  'online-tutoring': makeService({
-    slug: 'online-tutoring',
-    title: 'Online Tutoring',
-    category: 'Tutoring',
-    hero: 'Personalised online tutoring to help you understand challenging subjects',
+  'assignment-help': makeService({
+    slug: 'assignment-help',
+    title: 'Assignment Help',
+    category: 'Assignment Support',
+    hero: 'Academic assignment guidance across a wide range of subjects and disciplines',
     intro:
-      'Develop your subject knowledge through guided explanations, interactive learning sessions, practice questions, and feedback tailored to your learning goals.',
+      'Get support understanding assignment requirements, exploring academic concepts, planning your approach and improving your own work across different subjects and study levels.',
     benefits: [
-      'Subject-focused learning support',
-      'Guided practice and explanations',
-      'Flexible online learning arrangements',
+      'Guidance with assignment instructions and requirements',
+      'Subject-specific explanations and academic concepts',
+      'Feedback on your own assignment drafts',
+      'Support across undergraduate and postgraduate study',
+    ],
+    keywords: [
+      'assignment help',
+      'academic assignment support',
+      'university assignment guidance',
+    ],
+  }),
+
+  'essay-guidance': makeService({
+    slug: 'essay-guidance',
+    title: 'Essay Writing Guidance',
+    category: 'Writing Support',
+    hero: 'Develop clearer academic essays with structured writing guidance',
+    intro:
+      'Understand essay questions, develop a logical argument, organise paragraphs, evaluate sources and improve the clarity of your own academic writing.',
+    benefits: [
+      'Essay question interpretation',
+      'Planning and outlining guidance',
+      'Argument and paragraph development',
+      'Academic writing feedback',
+    ],
+    keywords: [
+      'essay writing guidance',
+      'academic essay help',
+      'essay planning support',
+    ],
+  }),
+
+  'coursework-guidance': makeService({
+    slug: 'coursework-guidance',
+    title: 'Coursework Guidance',
+    category: 'Assignment Support',
+    hero: 'Understand coursework requirements and approach academic tasks with confidence',
+    intro:
+      'Receive guidance with coursework instructions, subject concepts, research planning and reviewing your own work before submission.',
+    benefits: [
+      'Coursework brief interpretation',
+      'Subject and topic explanations',
+      'Planning and research guidance',
+      'Feedback on your own work',
+    ],
+    keywords: [
+      'coursework help',
+      'coursework guidance',
+      'university coursework support',
+    ],
+  }),
+
+  'case-study-guidance': makeService({
+    slug: 'case-study-guidance',
+    title: 'Case Study Guidance',
+    category: 'Assignment Support',
+    hero: 'Understand case studies and develop stronger analytical approaches',
+    intro:
+      'Learn how to interpret case scenarios, identify relevant issues, apply academic theories and organise your own analysis.',
+    benefits: [
+      'Case scenario interpretation',
+      'Relevant theory and concept explanations',
+      'Critical thinking and analysis guidance',
+      'Recommendations and conclusion planning',
+    ],
+    keywords: [
+      'case study help',
+      'case study guidance',
+      'case analysis support',
+    ],
+  }),
+
+  'research-paper-guidance': makeService({
+    slug: 'research-paper-guidance',
+    title: 'Research Paper Guidance',
+    category: 'Research Support',
+    hero: 'Build a stronger understanding of academic research and paper structure',
+    intro:
+      'Get guidance with research questions, source evaluation, literature reviews, argument development and the organisation of your own research paper.',
+    benefits: [
+      'Research question development',
+      'Academic source evaluation',
+      'Literature review guidance',
+      'Research structure and organisation',
+    ],
+    keywords: [
+      'research paper guidance',
+      'academic research support',
+      'research paper help',
+    ],
+  }),
+
+  'thesis-dissertation-guidance': makeService({
+    slug: 'thesis-dissertation-guidance',
+    title: 'Thesis and Dissertation Guidance',
+    category: 'Research Support',
+    hero: 'Get structured guidance throughout your thesis or dissertation journey',
+    intro:
+      'Understand research planning, chapter organisation, methodology, academic referencing and ways to improve your independently developed thesis or dissertation.',
+    benefits: [
+      'Thesis and dissertation structure guidance',
+      'Research methodology explanations',
+      'Chapter organisation and clarity feedback',
+      'Referencing and formatting guidance',
+    ],
+    keywords: [
+      'thesis guidance',
+      'dissertation support',
+      'thesis and dissertation help',
+    ],
+  }),
+
+  'research-proposal-guidance': makeService({
+    slug: 'research-proposal-guidance',
+    title: 'Research Proposal Guidance',
+    category: 'Research Support',
+    hero: 'Understand how to develop a clear and focused research proposal',
+    intro:
+      'Get guidance on research topics, problem statements, research aims, objectives, questions and methodology planning.',
+    benefits: [
+      'Research topic development',
+      'Problem statement guidance',
+      'Research aims and objectives',
+      'Methodology planning',
+    ],
+    keywords: [
+      'research proposal help',
+      'research proposal guidance',
+      'research proposal support',
     ],
   }),
 
   'academic-proofreading': makeService({
     slug: 'academic-proofreading',
     title: 'Academic Proofreading',
-    category: 'Proofreading & Editing',
-    hero: 'Clearer academic writing through careful proofreading',
+    category: 'Proofreading and Editing',
+    hero: 'Improve grammar, spelling and consistency in your academic writing',
     intro:
-      'Get feedback on grammar, spelling, punctuation, consistency, and readability while retaining ownership of your ideas and arguments.',
+      'Get proofreading feedback on your own academic documents to improve grammar, punctuation, spelling, readability and consistency.',
     benefits: [
       'Grammar and spelling checks',
       'Punctuation and consistency review',
-      'Clear feedback while preserving your voice',
+      'Readability improvements',
+      'Preservation of your original ideas',
+    ],
+    keywords: [
+      'academic proofreading',
+      'university proofreading',
+      'proofreading services',
     ],
   }),
 
   'academic-editing': makeService({
     slug: 'academic-editing',
     title: 'Academic Editing',
-    category: 'Proofreading & Editing',
-    hero: 'Improve the clarity and presentation of your academic writing',
+    category: 'Proofreading and Editing',
+    hero: 'Improve the clarity, structure and presentation of your academic work',
     intro:
-      'Receive editorial feedback on your own writing, including sentence clarity, organisation, transitions, and academic language.',
+      'Receive editorial feedback on your own writing, including sentence clarity, academic language, organisation and consistency.',
     benefits: [
-      'Sentence-level clarity improvements',
-      'Structure and coherence feedback',
-      'Academic language and style review',
+      'Sentence clarity and language feedback',
+      'Structure and coherence review',
+      'Academic style improvements',
+      'Formatting and consistency feedback',
+    ],
+    keywords: [
+      'academic editing',
+      'academic editing support',
+      'university document editing',
     ],
   }),
 
-  'thesis-editing': makeService({
-    slug: 'thesis-editing',
-    title: 'Thesis Editing & Proofreading',
-    category: 'Research Support',
-    hero: 'Make your own thesis clearer, more consistent, and easier to follow',
+  'referencing-formatting': makeService({
+    slug: 'referencing-formatting',
+    title: 'Referencing and Formatting',
+    category: 'Academic Support',
+    hero: 'Understand academic referencing styles and improve document formatting',
     intro:
-      'Get language, formatting, consistency, and presentation feedback on thesis chapters you have written yourself.',
+      'Get guidance on APA, Harvard, MLA, Chicago and other referencing conventions, together with feedback on document layout and formatting.',
     benefits: [
-      'Grammar and language proofreading',
-      'Formatting and reference consistency checks',
-      'Feedback on clarity and organisation',
+      'Referencing style guidance',
+      'Citation consistency checks',
+      'Reference list formatting feedback',
+      'Academic document presentation',
+    ],
+    keywords: [
+      'academic referencing help',
+      'Harvard referencing guidance',
+      'APA formatting support',
     ],
   }),
 
-  'dissertation-editing': makeService({
-    slug: 'dissertation-editing',
-    title: 'Dissertation Editing',
-    category: 'Research Support',
-    hero: 'Editorial feedback for your independently written dissertation',
+  'online-tutoring': makeService({
+    slug: 'online-tutoring',
+    title: 'Online Tutoring',
+    category: 'Subject Support',
+    hero: 'Understand challenging academic subjects through personalised online guidance',
     intro:
-      'Improve the presentation of your dissertation through proofreading, language feedback, formatting checks, and clarity reviews.',
+      'Build your understanding of difficult topics through guided explanations, practice questions and subject-focused learning sessions.',
     benefits: [
-      'Chapter consistency checks',
-      'Language and readability feedback',
-      'Formatting and presentation review',
+      'Subject-focused explanations',
+      'Guided practice',
+      'Flexible online learning',
+      'Support across academic disciplines',
+    ],
+    keywords: [
+      'online tutoring',
+      'university subject tutoring',
+      'academic tutoring',
     ],
   }),
 
-  'research-methodology-guidance': makeService({
-    slug: 'research-methodology-guidance',
-    title: 'Research Methodology Guidance',
-    category: 'Research Support',
-    hero: 'Understand research methods and make informed methodological choices',
-    intro:
-      'Learn about research questions, qualitative and quantitative approaches, sampling, data collection, and research design through educational guidance.',
-    benefits: [
-      'Research design explanations',
-      'Qualitative and quantitative methods guidance',
-      'Sampling and data collection concepts',
-    ],
-  }),
-
-  'academic-writing-coaching': makeService({
-    slug: 'academic-writing-coaching',
-    title: 'Academic Writing Coaching',
-    category: 'Learning Support',
-    hero: 'Build stronger academic writing skills with practical guidance',
-    intro:
-      'Develop your own writing skills through support with planning, paragraph structure, argument development, source evaluation, and academic style.',
-    benefits: [
-      'Essay planning and outlining techniques',
-      'Argument and paragraph development',
-      'Academic writing skills practice',
-    ],
-  }),
-
-  'study-skills-support': makeService({
-    slug: 'study-skills-support',
-    title: 'Study Skills Support',
-    category: 'Learning Support',
-    hero: 'Develop better study habits and more effective learning strategies',
-    intro:
-      'Build practical skills in time management, revision planning, note-taking, reading strategies, and independent learning.',
-    benefits: [
-      'Study planning and time management',
-      'Effective revision techniques',
-      'Note-taking and reading strategies',
-    ],
-  }),
-
-  'english-language-tutoring': makeService({
-    slug: 'english-language-tutoring',
-    title: 'English Language Tutoring',
-    category: 'Tutoring',
-    hero: 'Improve your English through structured language learning',
-    intro:
-      'Develop English grammar, vocabulary, reading comprehension, and writing confidence through guided learning and practice.',
-    benefits: [
-      'Grammar and vocabulary practice',
-      'Reading and writing development',
-      'Structured language learning support',
-    ],
-  }),
-
-  'personal-statement-editing': makeService({
-    slug: 'personal-statement-editing',
-    title: 'Personal Statement Editing',
-    category: 'Proofreading & Editing',
-    hero: 'Present your own experience clearly and confidently',
-    intro:
-      'Receive feedback on the clarity, grammar, structure, and readability of a personal statement you have written yourself.',
-    benefits: [
-      'Grammar and language review',
-      'Structure and clarity feedback',
-      'Preservation of your authentic voice',
-    ],
-  }),
-
-  'cv-editing': makeService({
-    slug: 'cv-editing',
-    title: 'CV Editing',
+  'personal-statement-cv-editing': makeService({
+    slug: 'personal-statement-cv-editing',
+    title: 'Personal Statement and CV Editing',
     category: 'Career Support',
-    hero: 'Make your CV clearer, more consistent, and professional',
+    hero: 'Improve the clarity and professional presentation of your application documents',
     intro:
-      'Improve the presentation of your own CV with feedback on formatting, readability, grammar, and the organisation of your experience.',
+      'Get feedback on your own personal statement or CV, including language, structure, readability and presentation.',
     benefits: [
-      'CV layout and formatting feedback',
-      'Grammar and consistency checks',
-      'Clear presentation of skills and experience',
+      'Personal statement proofreading',
+      'CV structure and formatting feedback',
+      'Grammar and language improvements',
+      'Clear presentation of your own experience',
+    ],
+    keywords: [
+      'personal statement editing',
+      'CV editing',
+      'university application support',
     ],
   }),
 }
+
+export const subjectAreas = [
+  {
+    slug: 'business-management',
+    name: 'Business and Management',
+    description:
+      'Academic guidance covering business studies, management principles, organisational behaviour and business strategy.',
+  },
+  {
+    slug: 'accounting-finance',
+    name: 'Accounting and Finance',
+    description:
+      'Support with accounting concepts, financial reporting, budgeting, auditing and financial analysis.',
+  },
+  {
+    slug: 'computer-science-it',
+    name: 'Computer Science and IT',
+    description:
+      'Guidance covering programming concepts, databases, software engineering, networking and information technology.',
+  },
+  {
+    slug: 'engineering',
+    name: 'Engineering',
+    description:
+      'Subject-focused guidance across engineering principles, technical concepts, calculations and engineering analysis.',
+  },
+  {
+    slug: 'nursing-healthcare',
+    name: 'Nursing and Healthcare',
+    description:
+      'Academic guidance covering healthcare concepts, nursing theory, evidence-based practice and healthcare research.',
+  },
+  {
+    slug: 'law',
+    name: 'Law and Legal Studies',
+    description:
+      'Guidance with legal concepts, case analysis, legal research and understanding academic legal arguments.',
+  },
+  {
+    slug: 'marketing',
+    name: 'Marketing and Human Resources',
+    description:
+      'Support with marketing principles, consumer behaviour, strategic marketing and human resource management.',
+  },
+  {
+    slug: 'economics',
+    name: 'Economics',
+    description:
+      'Guidance covering economic principles, microeconomics, macroeconomics and economic analysis.',
+  },
+  {
+    slug: 'psychology-social-sciences',
+    name: 'Psychology and Social Sciences',
+    description:
+      'Academic support covering psychological theories, social research, human behaviour and social science concepts.',
+  },
+  {
+    slug: 'education',
+    name: 'Education',
+    description:
+      'Guidance with educational theories, teaching practices, learning approaches and education research.',
+  },
+  {
+    slug: 'data-science-statistics',
+    name: 'Data Science and Statistics',
+    description:
+      'Support with statistical concepts, data interpretation, research analysis and data science fundamentals.',
+  },
+  {
+    slug: 'science-mathematics',
+    name: 'Science and Mathematics',
+    description:
+      'Guidance with scientific concepts, mathematical principles, calculations and problem-solving approaches.',
+  },
+]
 
 export function getServiceBySlug(slug) {
   return servicesContent[slug] || null
