@@ -20,8 +20,8 @@ export default function Home() {
   return (
     <>
       <Seo
-        title="Assignment Help & Academic Services | Assignment Solution"
-        description="Explore assignment, essay, coursework, case study, research paper and dissertation support, alongside academic proofreading, editing, referencing and subject-specific academic services."
+        title="Assignment & Academic Writing Services | Assignment Solution"
+        description="Explore assignment and coursework support, essay and research guidance, dissertation assistance, proofreading, editing and referencing services across multiple academic subjects."
         path="/"
       />
 
