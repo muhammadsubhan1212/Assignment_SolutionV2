@@ -1,7 +1,7 @@
-
 import { Link, useParams } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { Check, ArrowUpRight } from 'lucide-react'
+
 import Seo from '../components/Seo'
 import Accordion from '../components/Accordion'
 import { getServiceBySlug, allServiceEntries } from '../data/servicesContent'
@@ -15,8 +15,8 @@ export default function ServiceLandingPage() {
     return (
       <>
         <Seo
-          title="Service Not Found"
-          description="Explore our educational guidance, tutoring, proofreading and editing resources."
+          title="Service Not Found | Assignment Solution"
+          description="Explore our academic assignment support, research guidance, proofreading and editing services."
           path={`/${slug || ''}`}
           noIndex={true}
         />
@@ -30,11 +30,16 @@ export default function ServiceLandingPage() {
             This service doesn't exist
           </h1>
 
+          <p className="mx-auto mt-4 max-w-xl text-ink-600">
+            Browse our academic support services to find guidance relevant
+            to your subject and requirements.
+          </p>
+
           <Link
             to="/services"
             className="mt-7 inline-flex rounded-full bg-ink-950 px-6 py-3 text-sm font-medium text-white hover:bg-ink-800"
           >
-            Explore educational services
+            Explore our services
           </Link>
         </section>
       </>
@@ -52,10 +57,12 @@ export default function ServiceLandingPage() {
   const serviceKeywords = [
     service.title,
     service.category,
-    'educational support',
-    'online learning',
+    'assignment support',
     'academic guidance',
-    'student learning support',
+    'coursework support',
+    'academic writing support',
+    'research guidance',
+    'student academic support',
   ].join(', ')
 
   return (
@@ -82,7 +89,7 @@ export default function ServiceLandingPage() {
             <div className="relative px-5 pb-16 pt-32 sm:px-8 sm:pt-36 md:px-10 lg:pb-20">
               <p className="mb-4 text-xs font-medium text-white/50">
                 <Link to="/services" className="hover:text-white">
-                  Educational Services
+                  Academic Support Services
                 </Link>
 
                 <span className="mx-2">/</span>
@@ -111,14 +118,14 @@ export default function ServiceLandingPage() {
                   to="/contact-us"
                   className="inline-flex items-center rounded-full bg-brass-400 px-6 py-3 text-sm font-semibold text-ink-950 transition-colors hover:bg-brass-300"
                 >
-                  Ask about this service
+                  Discuss your requirements
                 </Link>
 
                 <Link
-                  to="/services"
+                  to="/subjects"
                   className="inline-flex items-center rounded-lg border border-white/20 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
                 >
-                  Explore services
+                  Explore subjects
                 </Link>
               </div>
             </div>
@@ -127,17 +134,18 @@ export default function ServiceLandingPage() {
           <div className="flex items-center bg-mist-50 px-6 py-14 sm:px-10 lg:px-12">
             <div className="mx-auto max-w-md">
               <span className="text-xs font-bold uppercase tracking-widest text-brass-600">
-                Learning and development
+                Academic support
               </span>
 
               <h2 className="mt-4 font-heading text-2xl font-bold text-ink-950">
-                Develop your skills with the right guidance
+                Guidance for your academic requirements
               </h2>
 
               <p className="mt-4 text-sm leading-relaxed text-ink-600">
-                Every learner has different goals. Explore the available
-                support, understand the process, and choose the learning
-                guidance that suits your needs.
+                Academic tasks require subject knowledge, careful research,
+                clear structure and accurate referencing. Explore the support
+                available and discuss the requirements of your work with our
+                team.
               </p>
 
               <ul className="mt-7 space-y-4">
@@ -159,16 +167,18 @@ export default function ServiceLandingPage() {
       <section className="mx-auto max-w-6xl px-5 py-16 sm:px-6 sm:py-20 lg:px-8">
         <div className="max-w-2xl">
           <p className="text-xs font-bold uppercase tracking-widest text-brass-600">
-            How we support learning
+            What this service covers
           </p>
 
           <h2 className="mt-3 font-heading text-2xl font-semibold tracking-tight text-ink-950 sm:text-3xl">
-            Support designed around {service.title.toLowerCase()}
+            Academic support for {service.title.toLowerCase()}
           </h2>
 
           <p className="mt-3 text-[15px] leading-relaxed text-ink-600">
-            Our approach focuses on helping learners understand concepts,
-            develop independent skills, and improve their own work.
+            Get guidance relevant to your subject, academic requirements
+            and learning objectives. Our support focuses on research,
+            understanding, constructive feedback and improving your
+            independent academic skills.
           </p>
         </div>
 
@@ -188,18 +198,19 @@ export default function ServiceLandingPage() {
         </div>
       </section>
 
-      {/* Learning approach */}
+      {/* Academic support approach */}
       <section className="border-y border-mist-200 bg-mist-50 py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="font-heading text-2xl font-semibold text-ink-950 sm:text-3xl">
-              A focus on independent learning
+              A structured approach to academic support
             </h2>
 
             <p className="mt-4 text-sm leading-relaxed text-ink-600">
-              Educational support should help you build knowledge and
-              confidence. Our learning approach emphasises understanding,
-              constructive feedback, and your own academic development.
+              Different academic tasks require different approaches.
+              We focus on understanding your requirements and providing
+              relevant guidance to help you develop your own knowledge
+              and work.
             </p>
           </div>
 
@@ -208,17 +219,17 @@ export default function ServiceLandingPage() {
               {
                 title: 'Understand',
                 description:
-                  'Develop a clearer understanding of concepts, methods, and subject requirements.',
+                  'Review your subject, instructions and academic requirements to identify the areas where guidance is needed.',
               },
               {
-                title: 'Practise',
+                title: 'Research',
                 description:
-                  'Build skills through independent practice, explanations, and constructive feedback.',
+                  'Develop your understanding of relevant concepts, research methods, sources and academic conventions.',
               },
               {
                 title: 'Improve',
                 description:
-                  'Apply what you learn to strengthen your own knowledge and work.',
+                  'Use explanations and constructive feedback to strengthen your own work and academic skills.',
               },
             ].map((item) => (
               <div
@@ -244,7 +255,7 @@ export default function ServiceLandingPage() {
           {related.length > 0 && (
             <div>
               <h2 className="mb-6 font-heading text-xl font-semibold text-ink-950">
-                Related educational services
+                Related academic services
               </h2>
 
               <div className="space-y-3">
@@ -302,12 +313,13 @@ export default function ServiceLandingPage() {
       <section className="bg-ink-950 px-5 py-16 text-center sm:py-20">
         <div className="mx-auto max-w-2xl">
           <h2 className="font-heading text-2xl font-bold text-white sm:text-3xl">
-            Have questions about {service.title.toLowerCase()}?
+            Need academic support with {service.title.toLowerCase()}?
           </h2>
 
           <p className="mt-4 text-sm leading-relaxed text-white/65">
-            Contact our team to discuss your learning goals and find out
-            whether suitable educational support is available.
+            Tell us about your subject and academic requirements.
+            Our team can discuss the available guidance and support
+            relevant to your needs.
           </p>
 
           <Link
