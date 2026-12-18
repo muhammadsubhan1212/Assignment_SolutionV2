@@ -8,45 +8,56 @@ import { img, servicePhotos } from '../data/images'
 
 const serviceGroups = [
   {
-    title: 'Tutoring and Learning',
-    description: 'Build subject knowledge and independent learning skills.',
+    title: 'Assignment & Writing Support',
+    description:
+      'Explore academic guidance for assignments, essays, coursework, case studies and written university tasks.',
     slugs: [
-      'online-tutoring',
-      'english-language-tutoring',
-      'study-skills-support',
-      'academic-writing-coaching',
+      'assignment-help',
+      'essay-guidance',
+      'coursework-guidance',
+      'case-study-guidance',
     ],
   },
   {
-    title: 'Proofreading and Editing',
-    description: 'Improve the clarity, grammar and presentation of your own writing.',
+    title: 'Research & Dissertation Support',
+    description:
+      'Find guidance for research papers, proposals, thesis development, dissertation structure and research methods.',
+    slugs: [
+      'research-paper-guidance',
+      'thesis-dissertation-guidance',
+      'research-proposal-guidance',
+    ],
+  },
+  {
+    title: 'Proofreading & Academic Support',
+    description:
+      'Improve academic writing clarity, referencing, formatting and understanding across different subjects.',
     slugs: [
       'academic-proofreading',
       'academic-editing',
-      'thesis-editing',
-      'dissertation-editing',
-      'personal-statement-editing',
-      'cv-editing',
+      'referencing-formatting',
+      'online-tutoring',
     ],
   },
   {
-    title: 'Research Guidance',
-    description: 'Understand research methods and develop your research skills.',
+    title: 'Career & Application Support',
+    description:
+      'Improve the clarity and presentation of your university and professional application documents.',
     slugs: [
-      'research-methodology-guidance',
+      'personal-statement-cv-editing',
     ],
   },
 ]
 
 const tilePhotos = [
   ...servicePhotos,
-  { src: img.studentPlanning, alt: 'Student planning a learning session' },
-  { src: img.editorDocs, alt: 'Document proofreading and editing' },
-  { src: img.consultantDesk, alt: 'Professional consultation workspace' },
+  { src: img.studentPlanning, alt: 'Student planning academic work' },
+  { src: img.editorDocs, alt: 'Academic document editing' },
+  { src: img.consultantDesk, alt: 'Academic consultation workspace' },
   { src: img.workspace2, alt: 'Study workspace with notes' },
-  { src: img.resumeReview, alt: 'Professional CV review' },
-  { src: img.officeDesk, alt: 'Professional office workspace' },
-  { src: img.studentReading, alt: 'Student reading learning materials' },
+  { src: img.resumeReview, alt: 'CV and application document review' },
+  { src: img.officeDesk, alt: 'Professional workspace' },
+  { src: img.studentReading, alt: 'Student reading study materials' },
 ]
 
 export default function ServicesPage() {
@@ -55,16 +66,16 @@ export default function ServicesPage() {
   return (
     <>
       <Seo
-        title="Educational Support Services | Tutoring, Editing & Proofreading"
-        description="Explore online tutoring, academic proofreading, editing, research methodology guidance and study skills support. Find educational services designed to develop independent learning."
+        title="Academic Assignment Support & Services | Assignment Solution"
+        description="Explore assignment guidance, essay and coursework support, research assistance, thesis guidance, academic proofreading and editing across a wide range of academic subjects."
         path="/services"
-        keywords="online tutoring, academic proofreading, academic editing, study skills support, research methodology guidance, English language tutoring"
+        keywords="academic assignment support, assignment help, essay guidance, coursework support, research paper guidance, thesis support, academic proofreading, academic editing"
       />
 
       <PageHeader
-        eyebrow="Educational support"
-        title="Learn, improve and develop your skills"
-        subtitle="Explore tutoring, proofreading, editing and educational guidance designed to help you become a more confident and independent learner."
+        eyebrow="Our Academic Services"
+        title="Academic support across different fields of study"
+        subtitle="Explore assignment-related guidance, research support, academic editing and subject-focused assistance for your university studies."
         crumbs={[{ label: 'Services' }]}
         image={img.bookLaptop}
       />
@@ -83,7 +94,7 @@ export default function ServicesPage() {
               <section key={group.title}>
                 <div className="mb-8">
                   <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-brass-600">
-                    0{groupIndex + 1} · Educational services
+                    0{groupIndex + 1} · Service category
                   </p>
 
                   <h2 className="mt-2 font-heading text-2xl font-semibold tracking-tight text-ink-950 sm:text-3xl">
@@ -97,7 +108,9 @@ export default function ServicesPage() {
 
                 <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                   {availableServices.map((service, index) => {
-                    const photo = tilePhotos[photoIndex % tilePhotos.length]
+                    const photo =
+                      tilePhotos[photoIndex % tilePhotos.length]
+
                     photoIndex += 1
 
                     return (
@@ -150,18 +163,38 @@ export default function ServicesPage() {
               </section>
             )
           })}
+
+          <section className="rounded-2xl border border-mist-200 bg-white p-7 sm:p-9">
+            <h2 className="font-heading text-2xl font-semibold text-ink-950">
+              Academic support across different subjects
+            </h2>
+
+            <p className="mt-3 max-w-3xl text-sm leading-relaxed text-ink-600">
+              Our academic support covers a broad range of disciplines,
+              including business, accounting, finance, computer science,
+              engineering, nursing, law, psychology, economics and more.
+            </p>
+
+            <Link
+              to="/subjects"
+              className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-ink-950 transition-colors hover:text-brass-600"
+            >
+              Explore academic subjects
+              <ArrowUpRight size={16} />
+            </Link>
+          </section>
         </div>
       </div>
 
       <section className="bg-ink-950 px-5 py-16 text-center sm:py-20">
         <div className="mx-auto max-w-2xl">
           <h2 className="font-heading text-2xl font-bold text-white sm:text-3xl">
-            Need help choosing the right support?
+            Not sure which service you need?
           </h2>
 
           <p className="mt-4 text-sm leading-relaxed text-white/65">
-            Tell us about your learning goals and our team can explain
-            the available educational support.
+            Share your subject, academic level and requirements.
+            Our team can help you understand the available support.
           </p>
 
           <Link
