@@ -98,8 +98,8 @@ export default function Contact() {
               <SectionHeading
                 dark
                 eyebrow="Contact Assignment Solution"
-                title="Tell us about your academic requirements"
-                intro="Whether you need assignment and coursework support, essay guidance, research assistance, dissertation support, proofreading or academic editing, our team is ready to discuss your requirements."
+                title="Let's discuss your project requirements"
+                intro="Tell us about the academic service you need. Whether it involves assignment guidance, coursework, essays, research projects, dissertations, proofreading or editing, our team can discuss the available options."
               />
 
               <div className="mt-8">
@@ -107,21 +107,21 @@ export default function Contact() {
               </div>
 
               <p className="mt-6 text-[13px] leading-relaxed text-white/55">
-                Contact us to discuss service availability, project
-                requirements, quotations and the next steps.
+                Contact us to discuss service availability, project scope,
+                quotations and the next steps.
               </p>
             </div>
           </motion.div>
 
           <div className="p-6 sm:p-10 lg:p-12">
             <h3 className="font-heading text-2xl font-semibold text-ink-950">
-              Request a service quotation
+              Request a quotation
             </h3>
 
             <p className="mb-7 mt-1.5 text-[14px] text-ink-600">
-              Share your subject, required service, project details and
-              deadline. Our team will review your enquiry and respond
-              using your preferred contact details.
+              Share your subject, required service, project instructions,
+              expected scope and deadline. Our team will review your enquiry
+              and respond using your preferred contact details.
             </p>
 
             <ContactForm idPrefix="home" />
