@@ -97,9 +97,9 @@ export default function Contact() {
             <div className="relative">
               <SectionHeading
                 dark
-                eyebrow="Get in touch"
-                title="Let's discuss your learning goals"
-                intro="Tell us what subject you are studying and what kind of educational support you need. Our team can help you explore the available options."
+                eyebrow="Contact Assignment Solution"
+                title="Tell us about your academic requirements"
+                intro="Whether you need assignment and coursework support, essay guidance, research assistance, dissertation support, proofreading or academic editing, our team is ready to discuss your requirements."
               />
 
               <div className="mt-8">
@@ -107,20 +107,21 @@ export default function Contact() {
               </div>
 
               <p className="mt-6 text-[13px] leading-relaxed text-white/55">
-                Contact us to discuss availability, support arrangements and
-                the next steps.
+                Contact us to discuss service availability, project
+                requirements, quotations and the next steps.
               </p>
             </div>
           </motion.div>
 
           <div className="p-6 sm:p-10 lg:p-12">
             <h3 className="font-heading text-2xl font-semibold text-ink-950">
-              Send us a message
+              Request a service quotation
             </h3>
 
             <p className="mb-7 mt-1.5 text-[14px] text-ink-600">
-              Describe your learning requirements and preferred support.
-              We'll get back to you using your chosen contact details.
+              Share your subject, required service, project details and
+              deadline. Our team will review your enquiry and respond
+              using your preferred contact details.
             </p>
 
             <ContactForm idPrefix="home" />
