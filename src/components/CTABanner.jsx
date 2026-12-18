@@ -17,7 +17,7 @@ export default function CTABanner() {
         >
           <img
             src={img.studentRelaxing}
-            alt="Student studying with confidence"
+            alt="Student reviewing academic materials"
             className="absolute inset-0 -z-10 img-cover opacity-30"
             loading="lazy"
           />
@@ -37,16 +37,17 @@ export default function CTABanner() {
               <p className="eyebrow eyebrow-light">{brand.name}</p>
 
               <h2 className="mt-4 font-heading text-[clamp(2.1rem,5vw,3.75rem)] font-semibold leading-[1.04] tracking-[-0.03em] text-white">
-                Your learning journey.
+                Looking for academic support?
                 <span className="block italic text-brass-300">
-                  Your progress.
+                  Let's discuss your requirements.
                 </span>
               </h2>
 
               <p className="mt-5 max-w-lg text-[16px] leading-relaxed text-white/65">
-                Whether you need tutoring, academic proofreading, editing or
-                research guidance, start with a conversation about your
-                learning goals.
+                Explore assignment and coursework support, essay and research
+                guidance, dissertation assistance, proofreading, editing
+                and subject-specific academic services. Contact our team
+                to discuss your project and receive a suitable quotation.
               </p>
             </div>
 
