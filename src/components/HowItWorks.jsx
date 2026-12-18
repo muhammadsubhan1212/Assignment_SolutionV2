@@ -14,30 +14,30 @@ const steps = [
   {
     step: '01',
     icon: MessageSquare,
-    title: 'Tell us your goals',
-    body: 'Share the subject, learning challenges and type of educational support you are looking for.',
-    detail: 'Understand your requirements',
+    title: 'Share your requirements',
+    body: 'Tell us about your subject, academic project, required service, instructions and deadline.',
+    detail: 'Submit your project details',
   },
   {
     step: '02',
     icon: Target,
-    title: 'Identify the right support',
-    body: 'We discuss suitable tutoring, proofreading, editing or research guidance options.',
-    detail: 'Choose an appropriate service',
+    title: 'Discuss your service',
+    body: 'Our team reviews your requirements and discusses suitable academic support and available options.',
+    detail: 'Understand your options',
   },
   {
     step: '03',
     icon: BookOpen,
-    title: 'Work on your skills',
-    body: 'Receive explanations, constructive feedback and practical guidance to develop your own understanding.',
-    detail: 'Learn through guided support',
+    title: 'Confirm your request',
+    body: 'Review the proposed scope, quotation, delivery expectations and next steps before proceeding.',
+    detail: 'Agree on the project scope',
   },
   {
     step: '04',
     icon: Lightbulb,
-    title: 'Apply what you learn',
-    body: 'Use the knowledge and feedback to improve your independent work and build academic confidence.',
-    detail: 'Make progress independently',
+    title: 'Receive your support',
+    body: 'Receive the agreed academic assistance, feedback or editorial services according to your requirements.',
+    detail: 'Move forward with confidence',
   },
 ]
 
@@ -59,16 +59,16 @@ export default function HowItWorks() {
         <div className="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
           <SectionHeading
             dark
-            eyebrow="How it works"
-            title="A simple approach to better learning"
-            intro="From understanding your goals to applying new skills, our process keeps your learning and independent work at the centre."
+            eyebrow="Our process"
+            title="From your enquiry to the right academic support"
+            intro="A straightforward process helps us understand your requirements, discuss suitable services and agree on the next steps."
           />
 
           <Link
             to="/contact-us"
             className="btn btn-brass self-start lg:self-auto"
           >
-            Discuss your goals <ArrowRight size={15} />
+            Discuss your requirements <ArrowRight size={15} />
           </Link>
         </div>
 
@@ -117,7 +117,7 @@ export default function HowItWorks() {
           })}
         </ol>
 
-        {/* Educational support message */}
+        {/* Academic services message */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -127,7 +127,7 @@ export default function HowItWorks() {
         >
           <img
             src={img.studentConsulting}
-            alt="Student working on their academic development"
+            alt="Academic project consultation and discussion"
             loading="lazy"
             className="h-56 w-full object-cover sm:h-72 lg:h-80"
           />
@@ -137,12 +137,12 @@ export default function HowItWorks() {
           <div className="absolute inset-0 flex items-center p-6 sm:p-10">
             <div className="max-w-md">
               <p className="font-heading text-2xl font-semibold leading-snug text-white sm:text-3xl">
-                “The goal is not just to improve your work. It is to help you
-                understand how to improve it yourself.”
+                Every academic project has different requirements. We start
+                by understanding yours.
               </p>
 
               <p className="mt-4 text-[13px] font-medium text-white/60">
-                — Our educational support approach
+                — The Assignment Solution approach
               </p>
             </div>
           </div>
