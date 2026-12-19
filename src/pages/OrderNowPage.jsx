@@ -23,9 +23,9 @@ import {
 import { img } from '../data/images'
 
 const trustItems = [
-  { icon: ShieldCheck, text: 'Plagiarism report included' },
-  { icon: RefreshCw, text: 'Free revisions in window' },
-  { icon: Clock, text: 'On-time delivery, always' },
+  { icon: ShieldCheck, text: 'Confidential customer enquiries' },
+  { icon: RefreshCw, text: 'Revision support within agreed terms' },
+  { icon: Clock, text: 'Deadline-focused service' },
 ]
 
 export default function OrderNowPage() {
@@ -106,16 +106,16 @@ export default function OrderNowPage() {
   return (
     <>
       <Seo
-        title="Request Academic Support | Get a Project Quote"
-        description="Submit your project details to Assignment Solution and receive an estimated price based on your subject, academic level, word count and deadline. Contact our team with your requirements."
+        title="Order Academic Services | Assignment Solution"
+        description="Request assignment and coursework guidance, essay support, research assistance, dissertation editing, proofreading and academic services. Get an estimated price based on your requirements."
         path="/order-now"
-        keywords="request academic support, academic project enquiry, assignment price calculator, academic support quote, project submission form, Assignment Solution"
+        keywords="assignment help, coursework guidance, essay support, research paper guidance, dissertation support, academic proofreading, academic editing, academic services, Assignment Solution"
       />
 
       <PageHeader
-        eyebrow="Place an order"
-        title="Tell us about your project"
-        subtitle="Fill in the brief and watch your quote update live. You only pay 50% to begin — the balance when your draft is ready."
+        eyebrow="Our academic services"
+        title="Tell us about your requirements"
+        subtitle="Select your service, subject, academic level and deadline. Your estimated price updates automatically. The initial payment is 50%, with the remaining balance due according to the agreed service terms."
         crumbs={[{ label: 'Order Now' }]}
         image={img.orderLaptop2}
       />
@@ -127,7 +127,6 @@ export default function OrderNowPage() {
             className="grid gap-8 lg:grid-cols-[1.6fr_1fr] lg:items-start lg:gap-10"
             noValidate
           >
-            {/* Form */}
             <div className="space-y-6">
               <div
                 aria-hidden
@@ -142,12 +141,12 @@ export default function OrderNowPage() {
 
               <fieldset className="card p-5 sm:p-8">
                 <legend className="float-left mb-2 w-full font-heading text-xl font-semibold text-ink-950">
-                  Assignment details
+                  Service details
                 </legend>
 
                 <div className="clear-both grid gap-5 pt-2">
                   <div className="grid gap-5 sm:grid-cols-2">
-                    <Field label="Paper type" htmlFor="paperType">
+                    <Field label="Service type" htmlFor="paperType">
                       <Select id="paperType" {...register('paperType')}>
                         {paperTypes.map((t) => (
                           <option key={t} value={t}>
@@ -242,13 +241,13 @@ export default function OrderNowPage() {
 
                   <Field
                     label="Instructions"
-                    hint="Add rubric notes, sources, or formatting requirements."
+                    hint="Add your requirements, research questions, sources, rubric notes or formatting preferences."
                     htmlFor="instructions"
                   >
                     <Textarea
                       id="instructions"
                       rows={5}
-                      placeholder="Share everything the writer should know…"
+                      placeholder="Describe the service and support you require..."
                       {...register('instructions')}
                     />
                   </Field>
@@ -325,25 +324,24 @@ export default function OrderNowPage() {
               </fieldset>
             </div>
 
-            {/* Sticky summary */}
             <aside className="lg:sticky lg:top-24">
               <div className="overflow-hidden rounded-[24px] bg-ink-950 shadow-[0_30px_70px_-24px_rgba(21,37,54,0.55)]">
                 <div className="border-b border-white/10 px-6 py-5">
                   <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-brass-300">
-                    Quote
+                    Price estimate
                   </p>
 
                   <h2 className="mt-1 font-heading text-lg font-bold tracking-tight text-white">
-                    Order summary
+                    Service summary
                   </h2>
 
                   <p className="mt-1 text-[13px] text-white/50">
-                    Live estimate as you build your brief.
+                    Live price estimate based on your selected requirements.
                   </p>
                 </div>
 
                 <div className="space-y-3 px-6 py-5 text-sm">
-                  <Row label="Type" value={paperType} />
+                  <Row label="Service" value={paperType} />
 
                   <Row
                     label="Length"
@@ -365,7 +363,7 @@ export default function OrderNowPage() {
                   <div className="my-1 border-t border-white/10" />
 
                   <Row
-                    label={`Writing (${formatPrice(quote.ratePer100)}/100 words)`}
+                    label={`Service (${formatPrice(quote.ratePer100)}/100 words)`}
                     value={loading ? '…' : formatPrice(writingGross)}
                   />
 
@@ -416,7 +414,7 @@ export default function OrderNowPage() {
                     disabled={submitting}
                     className="btn btn-brass btn-lg group w-full disabled:opacity-60"
                   >
-                    {submitting ? 'Placing order…' : 'Place order'}
+                    {submitting ? 'Submitting request…' : 'Submit order request'}
 
                     {!submitting && (
                       <ArrowRight
