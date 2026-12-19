@@ -13,9 +13,9 @@ import { img } from '../data/images'
 const ease = [0.16, 1, 0.3, 1]
 
 const highlights = [
-  { icon: GraduationCap, label: 'Personalised learning support' },
-  { icon: ShieldCheck, label: 'Student-focused guidance' },
-  { icon: CheckCircle2, label: 'Clear, constructive feedback' },
+  { icon: GraduationCap, label: 'Multiple academic disciplines' },
+  { icon: ShieldCheck, label: 'Confidential client support' },
+  { icon: CheckCircle2, label: 'Quality-focused academic services' },
 ]
 
 export default function Hero() {
@@ -53,7 +53,7 @@ export default function Hero() {
             <span className="flex h-7 w-7 items-center justify-center rounded-full bg-brass-400 text-ink-950">
               <BookOpen size={14} />
             </span>
-            Educational support built around your goals
+            Your partner for assignment and academic support
           </motion.div>
 
           <motion.h1
@@ -62,9 +62,9 @@ export default function Hero() {
             transition={{ duration: 0.75, delay: 0.08, ease }}
             className="mt-6 font-heading text-[clamp(2.4rem,6.2vw,4.6rem)] font-semibold leading-[1.02] tracking-[-0.03em] text-white"
           >
-            Learn with confidence.
+            Assignment & Academic Support.
             <span className="relative mt-2 block italic text-brass-300">
-              Make progress with purpose.
+              For every stage of your work.
               <svg
                 className="absolute -bottom-2 left-0 w-full max-w-[390px] text-brass-400/60"
                 viewBox="0 0 300 12"
@@ -88,10 +88,10 @@ export default function Hero() {
             transition={{ duration: 0.7, delay: 0.18, ease }}
             className="mt-6 max-w-xl text-[16px] leading-relaxed text-white/65 sm:text-[17px]"
           >
-            Build your academic skills with personalised tutoring,
-            proofreading, editing and research methodology guidance.
-            Get constructive feedback and practical support while keeping
-            your learning and original work at the centre.
+            Explore assignment and coursework support, essay and case study
+            guidance, research paper and dissertation assistance, academic
+            proofreading, editing and referencing services across a wide
+            range of subjects and disciplines.
           </motion.p>
 
           <motion.div
@@ -101,7 +101,7 @@ export default function Hero() {
             className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center"
           >
             <Link to="/services" className="btn btn-brass btn-lg group">
-              Explore learning support
+              Explore our services
               <ArrowRight
                 size={17}
                 className="transition-transform group-hover:translate-x-0.5"
@@ -110,7 +110,7 @@ export default function Hero() {
 
             <Link to="/contact-us" className="btn btn-ghost-light btn-lg">
               <MessageCircle size={16} />
-              Talk to our team
+              Discuss your requirements
             </Link>
           </motion.div>
 
@@ -144,14 +144,14 @@ export default function Hero() {
           <div className="relative aspect-[4/5] overflow-hidden rounded-[28px] border border-white/10 shadow-[0_40px_100px_-30px_rgba(0,0,0,0.7)] sm:aspect-[5/5] lg:aspect-[4/5]">
             <img
               src={img.hero}
-              alt="Student studying and developing academic skills"
+              alt="Academic study materials and research workspace"
               className="img-cover ken-burns"
               fetchPriority="high"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-ink-950/60 via-transparent to-transparent" />
           </div>
 
-          {/* Floating learning support card */}
+          {/* Floating academic services card */}
           <motion.div
             initial={{ opacity: 0, x: -16 }}
             animate={{ opacity: 1, x: 0 }}
@@ -165,10 +165,10 @@ export default function Hero() {
 
               <div className="min-w-0">
                 <p className="truncate text-[13px] font-bold text-ink-950">
-                  Your learning journey
+                  Assignment Solution
                 </p>
                 <p className="text-[11.5px] text-ink-500">
-                  Guidance at every step
+                  Support across academic disciplines
                 </p>
               </div>
             </div>
@@ -180,7 +180,7 @@ export default function Hero() {
             </div>
           </motion.div>
 
-          {/* Floating feedback card */}
+          {/* Floating quality card */}
           <motion.div
             initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
@@ -191,10 +191,10 @@ export default function Hero() {
               Our approach
             </p>
             <p className="mt-0.5 font-heading text-xl font-semibold text-brass-300">
-              Learn. Improve.
+              Quality. Clarity.
             </p>
             <p className="text-[11px] text-white/60">
-              Grow with confidence.
+              Support you can rely on.
             </p>
           </motion.div>
         </motion.div>

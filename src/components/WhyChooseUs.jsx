@@ -12,23 +12,23 @@ import SectionHeading from './SectionHeading'
 const items = [
   {
     icon: GraduationCap,
-    title: 'Learning-focused support',
-    body: 'Get guidance designed to strengthen your understanding and help you develop your own academic skills.',
+    title: 'Multiple subject areas',
+    body: 'Explore services across business, accounting, finance, computing, engineering, healthcare, law, social sciences and more.',
   },
   {
     icon: BookOpen,
-    title: 'Subject-specific guidance',
-    body: 'Explore challenging topics through structured explanations, practical examples and guided learning.',
+    title: 'A broad range of services',
+    body: 'Find support for assignments, essays, coursework, case studies, research papers, dissertations, proofreading and editing.',
   },
   {
     icon: MessageSquareText,
-    title: 'Constructive feedback',
-    body: 'Understand where your writing can improve with clear feedback on grammar, clarity and organisation.',
+    title: 'Clear communication',
+    body: 'Discuss your requirements, share project instructions and receive updates throughout the agreed service process.',
   },
   {
     icon: Lightbulb,
-    title: 'Practical learning strategies',
-    body: 'Develop better approaches to research, revision, time management and independent study.',
+    title: 'Attention to requirements',
+    body: 'Our approach focuses on understanding your instructions, agreed scope, formatting preferences and project expectations.',
   },
 ]
 
@@ -48,7 +48,7 @@ export default function WhyChooseUs() {
             <div className="col-span-3 overflow-hidden rounded-[22px]">
               <img
                 src={whyPhotos[0] || img.studentConsulting}
-                alt="Student developing academic skills"
+                alt="Academic study and research materials"
                 loading="lazy"
                 className="aspect-[3/4] img-cover"
               />
@@ -58,7 +58,7 @@ export default function WhyChooseUs() {
               <div className="overflow-hidden rounded-[22px]">
                 <img
                   src={whyPhotos[2] || img.editorDocs}
-                  alt="Academic notes and study materials"
+                  alt="Academic documents and editing materials"
                   loading="lazy"
                   className="aspect-square img-cover"
                 />
@@ -67,7 +67,7 @@ export default function WhyChooseUs() {
               <div className="overflow-hidden rounded-[22px]">
                 <img
                   src={img.studentConsulting2}
-                  alt="Student receiving educational guidance"
+                  alt="Academic consultation and project discussion"
                   loading="lazy"
                   className="aspect-[4/5] img-cover"
                 />
@@ -75,7 +75,7 @@ export default function WhyChooseUs() {
             </div>
           </div>
 
-          {/* Learning approach card */}
+          {/* Service approach card */}
           <div className="absolute -bottom-6 left-4 right-4 mx-auto flex max-w-sm items-center gap-4 rounded-2xl border border-mist-200 bg-white p-4 shadow-[var(--shadow-lift)] sm:left-8 sm:right-auto">
             <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-ink-950 text-brass-300">
               <Target size={23} />
@@ -83,10 +83,10 @@ export default function WhyChooseUs() {
 
             <div>
               <p className="font-heading text-lg font-semibold text-ink-950">
-                Your goals come first
+                Your requirements matter
               </p>
               <p className="mt-1 text-[12.5px] text-ink-500">
-                Support focused on your learning progress
+                Services aligned with your project needs
               </p>
             </div>
           </div>
@@ -95,9 +95,9 @@ export default function WhyChooseUs() {
         {/* Copy */}
         <div className="order-1 lg:order-2">
           <SectionHeading
-            eyebrow="Why choose us"
-            title="Support that helps you become a more confident learner"
-            intro="Academic progress takes understanding, practice and constructive feedback. Our educational support focuses on helping you build the skills to work independently."
+            eyebrow="Why Choose Assignment Solution"
+            title="Academic services built around your requirements"
+            intro="From assignment and coursework guidance to research assistance, proofreading and editing, explore a range of academic services supported by clear communication and attention to your project requirements."
           />
 
           <div className="mt-10 grid gap-4 sm:grid-cols-2">

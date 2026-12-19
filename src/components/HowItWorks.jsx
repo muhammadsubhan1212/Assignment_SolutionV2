@@ -14,30 +14,30 @@ const steps = [
   {
     step: '01',
     icon: MessageSquare,
-    title: 'Tell us your goals',
-    body: 'Share the subject, learning challenges and type of educational support you are looking for.',
-    detail: 'Understand your requirements',
+    title: 'Submit your requirements',
+    body: 'Share your subject, project type, instructions, preferred service and required deadline so we can understand your needs.',
+    detail: 'Tell us what you need',
   },
   {
     step: '02',
     icon: Target,
-    title: 'Identify the right support',
-    body: 'We discuss suitable tutoring, proofreading, editing or research guidance options.',
-    detail: 'Choose an appropriate service',
+    title: 'Receive a tailored quotation',
+    body: 'We review your requirements, discuss the available services and provide a quotation based on the agreed project scope.',
+    detail: 'Discuss scope and pricing',
   },
   {
     step: '03',
     icon: BookOpen,
-    title: 'Work on your skills',
-    body: 'Receive explanations, constructive feedback and practical guidance to develop your own understanding.',
-    detail: 'Learn through guided support',
+    title: 'Confirm your request',
+    body: 'Review the agreed services, deliverables, timeline, pricing and other project details before confirming your request.',
+    detail: 'Confirm the arrangements',
   },
   {
     step: '04',
     icon: Lightbulb,
-    title: 'Apply what you learn',
-    body: 'Use the knowledge and feedback to improve your independent work and build academic confidence.',
-    detail: 'Make progress independently',
+    title: 'Receive your agreed support',
+    body: 'Receive the confirmed academic guidance, research support, feedback, proofreading or editing services according to the agreed scope.',
+    detail: 'Get the support you requested',
   },
 ]
 
@@ -59,16 +59,16 @@ export default function HowItWorks() {
         <div className="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
           <SectionHeading
             dark
-            eyebrow="How it works"
-            title="A simple approach to better learning"
-            intro="From understanding your goals to applying new skills, our process keeps your learning and independent work at the centre."
+            eyebrow="How It Works"
+            title="A simple process from enquiry to delivery"
+            intro="Whether you need assignment guidance, research assistance, academic editing or proofreading, our process starts with understanding your requirements and agreeing on the right service."
           />
 
           <Link
             to="/contact-us"
             className="btn btn-brass self-start lg:self-auto"
           >
-            Discuss your goals <ArrowRight size={15} />
+            Request a quotation <ArrowRight size={15} />
           </Link>
         </div>
 
@@ -117,7 +117,7 @@ export default function HowItWorks() {
           })}
         </ol>
 
-        {/* Educational support message */}
+        {/* Assignment Solution approach */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -127,7 +127,7 @@ export default function HowItWorks() {
         >
           <img
             src={img.studentConsulting}
-            alt="Student working on their academic development"
+            alt="Academic project consultation and discussion"
             loading="lazy"
             className="h-56 w-full object-cover sm:h-72 lg:h-80"
           />
@@ -137,12 +137,13 @@ export default function HowItWorks() {
           <div className="absolute inset-0 flex items-center p-6 sm:p-10">
             <div className="max-w-md">
               <p className="font-heading text-2xl font-semibold leading-snug text-white sm:text-3xl">
-                “The goal is not just to improve your work. It is to help you
-                understand how to improve it yourself.”
+                Every academic project is different. We take the time to
+                understand your requirements before agreeing on the right
+                support.
               </p>
 
               <p className="mt-4 text-[13px] font-medium text-white/60">
-                — Our educational support approach
+                — The Assignment Solution approach
               </p>
             </div>
           </div>

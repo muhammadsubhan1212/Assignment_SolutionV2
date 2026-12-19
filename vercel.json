@@ -3,6 +3,68 @@
   "cleanUrls": true,
   "installCommand": "dnf install -y nss nspr atk at-spi2-atk at-spi2-core cups-libs dbus-libs libdrm mesa-libgbm glib2 pango cairo alsa-lib libX11 libxcb libXcomposite libXdamage libXext libXfixes libXrandr libxkbcommon fontconfig dejavu-sans-fonts && npm install",
   "buildCommand": "npm run build",
+  "redirects": [
+    {
+      "source": "/academic-writing",
+      "destination": "/academic-writing-coaching",
+      "permanent": true
+    },
+    {
+      "source": "/essay-writing",
+      "destination": "/essay-guidance",
+      "permanent": true
+    },
+    {
+      "source": "/research-paper-writing",
+      "destination": "/research-paper-guidance",
+      "permanent": true
+    },
+    {
+      "source": "/term-paper-writing",
+      "destination": "/assignment-help",
+      "permanent": true
+    },
+    {
+      "source": "/coursework-writing",
+      "destination": "/coursework-guidance",
+      "permanent": true
+    },
+    {
+      "source": "/case-study-writing",
+      "destination": "/case-study-guidance",
+      "permanent": true
+    },
+    {
+      "source": "/thesis-writing-service",
+      "destination": "/thesis-dissertation-guidance",
+      "permanent": true
+    },
+    {
+      "source": "/dissertation-writing",
+      "destination": "/thesis-dissertation-guidance",
+      "permanent": true
+    },
+    {
+      "source": "/research-proposal-writing",
+      "destination": "/research-proposal-guidance",
+      "permanent": true
+    },
+    {
+      "source": "/personal-statement",
+      "destination": "/personal-statement-editing",
+      "permanent": true
+    },
+    {
+      "source": "/sop-writing",
+      "destination": "/personal-statement-editing",
+      "permanent": true
+    },
+    {
+      "source": "/cv-writing",
+      "destination": "/cv-editing",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/((?!api/).*)",

@@ -50,33 +50,101 @@ export default function App() {
         <Suspense fallback={<PageFallback />}>
           <Routes>
             <Route element={<MainLayout />}>
+              {/* Main pages */}
               <Route index element={<HomePage />} />
 
               <Route path="services" element={<ServicesPage />} />
               <Route path="subjects" element={<SubjectsPage />} />
 
+              <Route path="contact-us" element={<ContactPage />} />
+              <Route path="about-us" element={<AboutPage />} />
+              <Route path="reviews" element={<ReviewsPage />} />
+
+              {/* Existing order route */}
               <Route
                 path="order-now"
                 element={<Navigate to="/services" replace />}
               />
 
-              <Route path="contact-us" element={<ContactPage />} />
-              <Route path="about-us" element={<AboutPage />} />
-              <Route path="reviews" element={<ReviewsPage />} />
-
+              {/* Blog pages */}
               <Route path="blogs" element={<BlogsPage />} />
               <Route path="blogs/:slug" element={<BlogPostPage />} />
 
+              {/* Account and sitemap */}
               <Route path="login" element={<LoginPage />} />
               <Route path="sitemap" element={<SitemapPage />} />
 
+              {/* Legal pages */}
               <Route path="privacy-policy" element={<PrivacyPolicyPage />} />
               <Route path="terms-and-conditions" element={<TermsPage />} />
               <Route path="revision-policy" element={<RevisionPolicyPage />} />
               <Route path="refund-policy" element={<RefundPolicyPage />} />
 
+              {/* Legacy service URL mappings */}
+              <Route
+                path="academic-writing"
+                element={<Navigate to="/academic-writing-coaching" replace />}
+              />
+
+              <Route
+                path="essay-writing"
+                element={<Navigate to="/essay-guidance" replace />}
+              />
+
+              <Route
+                path="research-paper-writing"
+                element={<Navigate to="/research-paper-guidance" replace />}
+              />
+
+              <Route
+                path="term-paper-writing"
+                element={<Navigate to="/assignment-help" replace />}
+              />
+
+              <Route
+                path="coursework-writing"
+                element={<Navigate to="/coursework-guidance" replace />}
+              />
+
+              <Route
+                path="case-study-writing"
+                element={<Navigate to="/case-study-guidance" replace />}
+              />
+
+              <Route
+                path="thesis-writing-service"
+                element={<Navigate to="/thesis-dissertation-guidance" replace />}
+              />
+
+              <Route
+                path="dissertation-writing"
+                element={<Navigate to="/thesis-dissertation-guidance" replace />}
+              />
+
+              <Route
+                path="research-proposal-writing"
+                element={<Navigate to="/research-proposal-guidance" replace />}
+              />
+
+              <Route
+                path="personal-statement"
+                element={<Navigate to="/personal-statement-editing" replace />}
+              />
+
+              <Route
+                path="sop-writing"
+                element={<Navigate to="/personal-statement-editing" replace />}
+              />
+
+              <Route
+                path="cv-writing"
+                element={<Navigate to="/cv-editing" replace />}
+              />
+
+              {/* Current service pages */}
               <Route path=":slug" element={<ServiceLandingPage />} />
 
+              {/* 404 */}
               <Route path="*" element={<NotFoundPage />} />
             </Route>
           </Routes>

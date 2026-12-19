@@ -3,7 +3,7 @@ import { brand } from '../data/brand'
 
 export default function Seo({
   title,
-  description = 'Explore online tutoring, academic proofreading, editing, research methodology guidance and study skills support from Assignment Solution.',
+  description = 'Explore assignment and coursework support, essay and research guidance, dissertation assistance, proofreading, editing and academic services from Assignment Solution.',
   path = '/',
   keywords = '',
   noIndex = false,
@@ -21,18 +21,15 @@ export default function Seo({
 
   const domain = `https://${String(brand.domain)
     .replace(/^https?:\/\//, '')
-    .replace(/\/$/, '')}`
+    .replace(/\/+$/, '')}`
 
-  const cleanPath = path.startsWith('/') ? path : `/${path}`
-  const canonicalUrl = `${domain}${cleanPath}`
+  const cleanPath = `/${String(path).replace(/^\/+|\/+$/g, '')}`
+  const canonicalUrl = cleanPath === '/' ? `${domain}/` : `${domain}${cleanPath}`
 
   useEffect(() => {
     document.title = fullTitle
-
-    // Update HTML language
     document.documentElement.lang = language
 
-    // Reusable metadata helper
     const setMeta = (name, content, property = false) => {
       const attribute = property ? 'property' : 'name'
 
@@ -54,10 +51,13 @@ export default function Seo({
     setMeta('robots', noIndex ? 'noindex, nofollow' : 'index, follow')
     setMeta('googlebot', noIndex ? 'noindex, nofollow' : 'index, follow')
 
-    // Keep keywords for backward compatibility.
-    // Google does not use the meta keywords tag for ranking.
+    // Remove stale keywords from previous pages
     if (keywords) {
       setMeta('keywords', keywords)
+    } else {
+      document.head
+        .querySelectorAll('meta[name="keywords"]')
+        .forEach((element) => element.remove())
     }
 
     // Canonical URL
@@ -86,23 +86,30 @@ export default function Seo({
     setMeta('twitter:title', fullTitle)
     setMeta('twitter:description', description)
 
-    // Remove alternate language links from the previous page
+    // Remove previous language alternatives
     document.head
       .querySelectorAll('link[rel="alternate"][hreflang]')
       .forEach((element) => element.remove())
 
-    // Add alternate language links when translated pages exist
+    // Add valid language alternatives
     alternates.forEach((alternate) => {
       if (!alternate.language || !alternate.url) return
 
-      const link = document.createElement('link')
-      link.setAttribute('rel', 'alternate')
-      link.setAttribute('hreflang', alternate.language)
-      link.setAttribute('href', alternate.url)
+      try {
+        const url = new URL(alternate.url)
 
-      document.head.appendChild(link)
+        if (!['http:', 'https:'].includes(url.protocol)) return
+
+        const link = document.createElement('link')
+        link.setAttribute('rel', 'alternate')
+        link.setAttribute('hreflang', alternate.language)
+        link.setAttribute('href', url.href)
+
+        document.head.appendChild(link)
+      } catch {
+        // Ignore invalid alternate URLs
+      }
     })
-
   }, [
     fullTitle,
     description,
