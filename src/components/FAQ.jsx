@@ -7,54 +7,64 @@ import SectionHeading from './SectionHeading'
 
 const faqs = [
   {
-    question: 'What educational support does Assignment Solution provide?',
+    question: 'What academic services does Assignment Solution provide?',
     answer:
-      'We provide online tutoring, academic proofreading, academic editing, thesis and dissertation editing, research methodology guidance, academic writing coaching, study skills support, English language tutoring, personal statement editing and CV editing.',
+      'We provide a wide range of paid academic support services, including assignment and coursework guidance, essay support, case study guidance, research paper and proposal guidance, thesis and dissertation support, proofreading, editing, formatting, referencing and subject-specific academic assistance.',
   },
   {
-    question: 'Can you complete my university assignment or examination?',
+    question: 'Can you help with university assignments and coursework?',
     answer:
-      'No. We do not complete assessed assignments, examinations, dissertations or other academic work for students to submit as their own. Our services focus on learning, guidance and feedback that help you develop your own skills.',
+      'Yes. We provide assignment and coursework support tailored to your subject and requirements. This can include understanding the assignment brief, research direction, planning, structuring, academic guidance and feedback on your own work.',
   },
   {
-    question: 'How does online tutoring work?',
+    question: 'Do you provide essay, research paper and dissertation support?',
     answer:
-      'You can contact our team with your subject and learning goals. We can discuss available tutoring arrangements, suitable topics and scheduling before confirming whether support is available.',
+      'Yes. We support students with essay planning, research direction, literature review guidance, research proposals, methodology guidance, thesis and dissertation editing, and academic feedback.',
   },
   {
-    question: 'Can you proofread my own academic writing?',
+    question: 'Do you offer proofreading, editing and formatting?',
     answer:
-      'Yes. Academic proofreading focuses on grammar, spelling, punctuation, consistency and readability while preserving your original ideas and arguments.',
+      'Yes. Our editorial services include grammar and spelling checks, sentence clarity, academic style, structure, consistency, formatting and referencing. We aim to preserve your original ideas and academic voice.',
   },
   {
-    question: 'What is the difference between proofreading and editing?',
+    question: 'Can you help with different subjects and academic levels?',
     answer:
-      'Proofreading focuses mainly on language accuracy and presentation. Editing can also provide feedback on sentence clarity, organisation, coherence, academic style and structure.',
+      'We support a range of academic subjects and learning requirements. Share your subject, academic level and specific requirements with our team so we can discuss the appropriate support available.',
   },
   {
-    question: 'Do you provide thesis and dissertation support?',
+    question: 'Do you provide help with quizzes and examinations?',
     answer:
-      'We offer educational guidance and editorial feedback on work you have written yourself. This may include language, formatting, consistency and clarity reviews. We do not write thesis or dissertation content for submission.',
+      'We offer exam preparation, practice questions, revision support and explanations of difficult topics. We do not take live examinations or complete graded assessments on behalf of students.',
   },
   {
-    question: 'Can you help me understand research methodology?',
+    question: 'How much do your academic services cost?',
     answer:
-      'Yes. Research methodology guidance can help you understand research questions, qualitative and quantitative approaches, sampling, data collection and research design.',
+      'Pricing depends on the service, subject, scope of work, academic level, requirements and deadline. Contact us with your details to receive a quotation before proceeding.',
   },
   {
-    question: 'Can international students use your services?',
+    question: 'How can I place an order?',
     answer:
-      'You can contact us from the UK, Ireland, Germany, France, the Netherlands and other locations to discuss available online support and communication arrangements.',
+      'Contact our team through WhatsApp or the website contact form. Share your requirements, subject, instructions and deadline. We will review your enquiry, discuss the available service and provide the next steps.',
   },
   {
-    question: 'How do I get started?',
+    question: 'Do you accept international clients?',
     answer:
-      'Contact our team and explain your subject, learning goals and the type of support you need. We will discuss the available options and next steps.',
+      'Yes. We welcome enquiries from students in the UK, Ireland, Europe, Australia, the UAE, Saudi Arabia, Qatar and other international locations. Contact us to discuss your requirements and available online support.',
   },
   {
-    question: 'How do you handle my personal information?',
+    question: 'Can you work with specific university guidelines and referencing styles?',
     answer:
-      'We aim to handle enquiries and information responsibly. Please review our Privacy Policy for details about how personal information is collected, used and protected.',
+      'Yes. You can share your university guidelines, assignment brief and preferred referencing style, such as APA, Harvard, MLA, Chicago or IEEE. We will review the requirements when discussing your service.',
+  },
+  {
+    question: 'How do you handle deadlines and urgent requests?',
+    answer:
+      'Please provide your deadline when contacting us. We review the scope and timeframe before confirming availability. Urgent requests are subject to availability.',
+  },
+  {
+    question: 'How do you protect my personal information?',
+    answer:
+      'We aim to handle customer enquiries and shared information responsibly. Please read our Privacy Policy to understand how personal information is collected, used and protected.',
   },
 ]
 
@@ -67,17 +77,18 @@ export default function FAQ() {
         <div className="lg:sticky lg:top-28 lg:self-start">
           <SectionHeading
             eyebrow="Frequently asked questions"
-            title="Questions about our educational support"
-            intro="Learn more about our tutoring, proofreading, editing and academic guidance services."
+            title="Everything you need to know about our academic services"
+            intro="Explore our assignment, coursework, essay, research, dissertation, proofreading and editing services. Find out how to get started, request a quotation and discuss your requirements."
           />
 
           <div className="mt-8 rounded-[22px] border border-mist-200 bg-[#fbfaf7] p-6">
             <p className="text-[15px] font-bold text-ink-950">
-              Still have a question?
+              Have a project or assignment in mind?
             </p>
 
             <p className="mt-1.5 text-[14px] leading-relaxed text-ink-600">
-              Contact our team to discuss your learning requirements.
+              Share your requirements with our team and receive information
+              about available services and pricing.
             </p>
 
             <div className="mt-5 flex flex-wrap gap-2.5">
@@ -92,7 +103,7 @@ export default function FAQ() {
               </a>
 
               <Link to="/contact-us" className="btn btn-outline btn-sm">
-                Send a message
+                Request a quotation
               </Link>
             </div>
           </div>
