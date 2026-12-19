@@ -21,8 +21,8 @@ export default function Home() {
   return (
     <>
       <Seo
-        title="Online Tutoring, Academic Editing & Study Support | Assignment Solution"
-        description="Get online tutoring, academic proofreading, editing, research methodology guidance and study skills support. Build confidence with personalised educational support."
+        title="Assignment Help, Academic Writing & Editing Services | Assignment Solution"
+        description="Explore assignment and coursework guidance, essay support, research paper and dissertation assistance, proofreading, editing and academic services. Request a personalised quotation."
         path="/"
       />
 
