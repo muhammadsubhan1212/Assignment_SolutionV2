@@ -10,7 +10,7 @@ const serviceGroups = [
   {
     title: 'Assignment & Writing Support',
     description:
-      'Explore academic guidance for assignments, essays, coursework, case studies and written university tasks.',
+      'Explore academic guidance for assignments, essays, coursework and case study analysis.',
     slugs: [
       'assignment-help',
       'essay-guidance',
@@ -26,25 +26,40 @@ const serviceGroups = [
       'research-paper-guidance',
       'thesis-dissertation-guidance',
       'research-proposal-guidance',
+      'research-methodology-guidance',
     ],
   },
   {
-    title: 'Proofreading & Academic Support',
+    title: 'Proofreading & Academic Editing',
     description:
-      'Improve academic writing clarity, referencing, formatting and understanding across different subjects.',
+      'Improve the clarity, grammar, referencing, formatting and presentation of your own academic writing.',
     slugs: [
       'academic-proofreading',
       'academic-editing',
       'referencing-formatting',
+      'thesis-editing',
+      'dissertation-editing',
+    ],
+  },
+  {
+    title: 'Tutoring & Learning Support',
+    description:
+      'Develop subject knowledge, academic writing skills, English language skills and independent learning strategies.',
+    slugs: [
       'online-tutoring',
+      'academic-writing-coaching',
+      'study-skills-support',
+      'english-language-tutoring',
     ],
   },
   {
     title: 'Career & Application Support',
     description:
-      'Improve the clarity and presentation of your university and professional application documents.',
+      'Improve the clarity and professional presentation of your university and career application documents.',
     slugs: [
       'personal-statement-cv-editing',
+      'personal-statement-editing',
+      'cv-editing',
     ],
   },
 ]
@@ -67,15 +82,15 @@ export default function ServicesPage() {
     <>
       <Seo
         title="Academic Assignment Support & Services | Assignment Solution"
-        description="Explore assignment guidance, essay and coursework support, research assistance, thesis guidance, academic proofreading and editing across a wide range of academic subjects."
+        description="Explore assignment guidance, essay and coursework support, research assistance, thesis and dissertation guidance, academic proofreading, editing and tutoring across a wide range of subjects."
         path="/services"
-        keywords="academic assignment support, assignment help, essay guidance, coursework support, research paper guidance, thesis support, academic proofreading, academic editing"
+        keywords="academic assignment support, assignment help, essay guidance, coursework support, research paper guidance, thesis support, dissertation guidance, academic proofreading, academic editing"
       />
 
       <PageHeader
         eyebrow="Our Academic Services"
         title="Academic support across different fields of study"
-        subtitle="Explore assignment-related guidance, research support, academic editing and subject-focused assistance for your university studies."
+        subtitle="Explore assignment guidance, research support, proofreading, editing and subject-focused academic assistance."
         crumbs={[{ label: 'Services' }]}
         image={img.bookLaptop}
       />
@@ -170,9 +185,9 @@ export default function ServicesPage() {
             </h2>
 
             <p className="mt-3 max-w-3xl text-sm leading-relaxed text-ink-600">
-              Our academic support covers a broad range of disciplines,
-              including business, accounting, finance, computer science,
-              engineering, nursing, law, psychology, economics and more.
+              Our academic support covers business, accounting, finance,
+              computer science, engineering, nursing, law, psychology,
+              economics, education and other subject areas.
             </p>
 
             <Link
@@ -183,6 +198,7 @@ export default function ServicesPage() {
               <ArrowUpRight size={16} />
             </Link>
           </section>
+
         </div>
       </div>
 
