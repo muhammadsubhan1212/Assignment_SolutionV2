@@ -53,7 +53,7 @@ export default function Hero() {
             <span className="flex h-7 w-7 items-center justify-center rounded-full bg-brass-400 text-ink-950">
               <BookOpen size={14} />
             </span>
-            Your partner for academic support
+            Your partner for assignment and academic support
           </motion.div>
 
           <motion.h1
@@ -62,9 +62,9 @@ export default function Hero() {
             transition={{ duration: 0.75, delay: 0.08, ease }}
             className="mt-6 font-heading text-[clamp(2.4rem,6.2vw,4.6rem)] font-semibold leading-[1.02] tracking-[-0.03em] text-white"
           >
-            Academic support.
+            Assignment & Academic Support.
             <span className="relative mt-2 block italic text-brass-300">
-              Every step of the way.
+              For every stage of your work.
               <svg
                 className="absolute -bottom-2 left-0 w-full max-w-[390px] text-brass-400/60"
                 viewBox="0 0 300 12"
@@ -110,7 +110,7 @@ export default function Hero() {
 
             <Link to="/contact-us" className="btn btn-ghost-light btn-lg">
               <MessageCircle size={16} />
-              Request a consultation
+              Discuss your requirements
             </Link>
           </motion.div>
 
@@ -144,7 +144,7 @@ export default function Hero() {
           <div className="relative aspect-[4/5] overflow-hidden rounded-[28px] border border-white/10 shadow-[0_40px_100px_-30px_rgba(0,0,0,0.7)] sm:aspect-[5/5] lg:aspect-[4/5]">
             <img
               src={img.hero}
-              alt="Academic study materials and university learning environment"
+              alt="Academic study materials and research workspace"
               className="img-cover ken-burns"
               fetchPriority="high"
             />
@@ -165,10 +165,10 @@ export default function Hero() {
 
               <div className="min-w-0">
                 <p className="truncate text-[13px] font-bold text-ink-950">
-                  Academic services
+                  Assignment Solution
                 </p>
                 <p className="text-[11.5px] text-ink-500">
-                  Support across disciplines
+                  Support across academic disciplines
                 </p>
               </div>
             </div>
