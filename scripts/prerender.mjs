@@ -13,7 +13,7 @@ const BASE_URL = `http://${HOST}:${PORT}`
 const staticRoutes = [
   '/',
   '/services',
-  '/order-now',
+  '/subjects',
   '/contact-us',
   '/about-us',
   '/reviews',
@@ -97,7 +97,6 @@ async function main() {
         )
       }, { timeout: 30000 })
 
-      // Capture the fully rendered page and remove local preview URLs.
       const html = (await page.content()).replaceAll(BASE_URL, '')
 
       if (html.includes(BASE_URL)) {
