@@ -13,15 +13,14 @@ import { img } from '../data/images'
 const ease = [0.16, 1, 0.3, 1]
 
 const highlights = [
-  { icon: GraduationCap, label: 'Personalised learning support' },
-  { icon: ShieldCheck, label: 'Student-focused guidance' },
-  { icon: CheckCircle2, label: 'Clear, constructive feedback' },
+  { icon: GraduationCap, label: 'Wide range of academic services' },
+  { icon: ShieldCheck, label: 'Personalised academic guidance' },
+  { icon: CheckCircle2, label: 'Proofreading and expert feedback' },
 ]
 
 export default function Hero() {
   return (
     <section className="relative isolate overflow-hidden bg-ink-950">
-      {/* Atmosphere */}
       <div
         className="pointer-events-none absolute inset-0 -z-10"
         style={{
@@ -42,7 +41,6 @@ export default function Hero() {
       />
 
       <div className="container-x grid items-center gap-12 pb-20 pt-36 sm:pt-40 lg:grid-cols-[1.08fr_0.92fr] lg:gap-14 lg:pb-28 lg:pt-44">
-        {/* Copy */}
         <div className="min-w-0">
           <motion.div
             initial={{ opacity: 0, y: 12 }}
@@ -53,7 +51,7 @@ export default function Hero() {
             <span className="flex h-7 w-7 items-center justify-center rounded-full bg-brass-400 text-ink-950">
               <BookOpen size={14} />
             </span>
-            Educational support built around your goals
+            Your partner for academic support
           </motion.div>
 
           <motion.h1
@@ -62,9 +60,9 @@ export default function Hero() {
             transition={{ duration: 0.75, delay: 0.08, ease }}
             className="mt-6 font-heading text-[clamp(2.4rem,6.2vw,4.6rem)] font-semibold leading-[1.02] tracking-[-0.03em] text-white"
           >
-            Learn with confidence.
+            Academic support.
             <span className="relative mt-2 block italic text-brass-300">
-              Make progress with purpose.
+              Built around your needs.
               <svg
                 className="absolute -bottom-2 left-0 w-full max-w-[390px] text-brass-400/60"
                 viewBox="0 0 300 12"
@@ -88,10 +86,10 @@ export default function Hero() {
             transition={{ duration: 0.7, delay: 0.18, ease }}
             className="mt-6 max-w-xl text-[16px] leading-relaxed text-white/65 sm:text-[17px]"
           >
-            Build your academic skills with personalised tutoring,
-            proofreading, editing and research methodology guidance.
-            Get constructive feedback and practical support while keeping
-            your learning and original work at the centre.
+            From assignments, coursework and essays to research papers,
+            dissertations, proofreading and editing, Assignment Solution
+            provides personalised academic guidance and professional
+            editorial support for students across the globe.
           </motion.p>
 
           <motion.div
@@ -101,7 +99,7 @@ export default function Hero() {
             className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center"
           >
             <Link to="/services" className="btn btn-brass btn-lg group">
-              Explore learning support
+              Explore our services
               <ArrowRight
                 size={17}
                 className="transition-transform group-hover:translate-x-0.5"
@@ -110,7 +108,7 @@ export default function Hero() {
 
             <Link to="/contact-us" className="btn btn-ghost-light btn-lg">
               <MessageCircle size={16} />
-              Talk to our team
+              Request a quotation
             </Link>
           </motion.div>
 
@@ -134,7 +132,6 @@ export default function Hero() {
           </motion.div>
         </div>
 
-        {/* Visual */}
         <motion.div
           initial={{ opacity: 0, y: 24, scale: 0.98 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -144,14 +141,13 @@ export default function Hero() {
           <div className="relative aspect-[4/5] overflow-hidden rounded-[28px] border border-white/10 shadow-[0_40px_100px_-30px_rgba(0,0,0,0.7)] sm:aspect-[5/5] lg:aspect-[4/5]">
             <img
               src={img.hero}
-              alt="Student studying and developing academic skills"
+              alt="Academic research, study materials and professional educational support"
               className="img-cover ken-burns"
               fetchPriority="high"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-ink-950/60 via-transparent to-transparent" />
           </div>
 
-          {/* Floating learning support card */}
           <motion.div
             initial={{ opacity: 0, x: -16 }}
             animate={{ opacity: 1, x: 0 }}
@@ -165,10 +161,10 @@ export default function Hero() {
 
               <div className="min-w-0">
                 <p className="truncate text-[13px] font-bold text-ink-950">
-                  Your learning journey
+                  Academic support
                 </p>
                 <p className="text-[11.5px] text-ink-500">
-                  Guidance at every step
+                  Guidance from start to finish
                 </p>
               </div>
             </div>
@@ -180,7 +176,6 @@ export default function Hero() {
             </div>
           </motion.div>
 
-          {/* Floating feedback card */}
           <motion.div
             initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
@@ -188,13 +183,13 @@ export default function Hero() {
             className="absolute -right-2 top-8 rounded-2xl border border-white/10 bg-ink-900/90 px-4 py-3 text-white shadow-2xl backdrop-blur sm:-right-6"
           >
             <p className="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-white/50">
-              Our approach
+              Assignment Solution
             </p>
             <p className="mt-0.5 font-heading text-xl font-semibold text-brass-300">
               Learn. Improve.
             </p>
             <p className="text-[11px] text-white/60">
-              Grow with confidence.
+              Progress with confidence.
             </p>
           </motion.div>
         </motion.div>
