@@ -1,68 +1,53 @@
-// Homepage FAQ. Also used for the FAQPage schema, so the two never drift apart.
+// Homepage FAQ. Also used for FAQPage schema.
 export const homeFaqs = [
   {
     question: 'What academic services does Assignment Solution provide?',
     answer:
-      'Assignment Solution provides one-to-one online tutoring, academic proofreading and editing, referencing and formatting help, research and dissertation guidance, and study skills support. We help you understand your brief and improve your own work, so you learn something with every draft.',
-  },
-  {
-    question: 'Can you complete my assignment or exam for me?',
-    answer:
-      'No. We do not write, complete or submit assessed work on behalf of students, and we do not take exams. We explain concepts, give feedback on drafts you have written, and proofread or edit your own work within your university rules. Read our Academic Integrity page for details.',
+      'Assignment Solution provides academic support across a wide range of subjects, including assignment guidance, coursework assistance, essays, research papers, dissertations, case studies, programming projects, proofreading, editing, referencing and academic tutoring.',
   },
   {
     question: 'Can you help with university assignments and coursework?',
     answer:
-      'Yes. We provide assignment and coursework support tailored to your subject and requirements. This can include understanding the assignment brief, research direction, planning, structuring, academic guidance and feedback on your own work.',
+      'Yes. We provide support with university assignments, coursework, reports, case studies and practical projects. Our services include understanding assignment briefs, research, planning, structuring, academic writing guidance and reviewing completed work.',
   },
   {
     question: 'Do you provide essay, research paper and dissertation support?',
     answer:
-      'Yes. We support students with essay planning, research direction, literature review guidance, research proposals, methodology guidance, thesis and dissertation editing, and academic feedback.',
+      'Yes. We assist with essays, research papers, literature reviews, research proposals, methodology guidance, thesis and dissertation editing, proofreading and academic feedback.',
   },
   {
-    question: 'Do you offer proofreading, editing and formatting?',
+    question: 'Can you help me prepare for online exams and quizzes?',
     answer:
-      'Yes. Our editorial services include grammar and spelling checks, sentence clarity, academic style, structure, consistency, formatting and referencing. We aim to preserve your original ideas and academic voice.',
+      'Yes. We provide online exam preparation, quiz practice, revision sessions, mock tests, practice questions and explanations of difficult topics. We help students understand their subjects and prepare confidently for assessments. We do not impersonate students or take examinations on their behalf.',
   },
   {
-    question: 'Can you help with different subjects and academic levels?',
+    question: 'Do you provide programming and technical assignment support?',
     answer:
-      'We support a range of academic subjects and learning requirements. Share your subject, academic level and specific requirements with our team so we can discuss the appropriate support available.',
+      'Yes. We provide guidance and support for Computer Science, Software Engineering, Data Science, Artificial Intelligence, Cybersecurity, Python, Java, C++, C#, SQL, web development, database management and other technical subjects.',
   },
   {
-    question: 'Do you provide help with quizzes and examinations?',
+    question: 'Do you offer proofreading, editing and referencing?',
     answer:
-      'We offer exam preparation, practice questions, revision support and explanations of difficult topics. We do not take live examinations or complete graded assessments on behalf of students.',
+      'Yes. Our editorial services include grammar and spelling checks, sentence clarity, academic writing style, structure, formatting and referencing. We support APA, Harvard, MLA, Chicago and IEEE referencing styles.',
+  },
+  {
+    question: 'Can you help students from different universities and countries?',
+    answer:
+      'Yes. We welcome enquiries from students studying in the UK, Ireland, Europe, Australia, the UAE, Saudi Arabia, Qatar, the USA, Canada and other countries. We can review your university instructions and academic requirements before discussing the appropriate support.',
   },
   {
     question: 'How much do your academic services cost?',
     answer:
-      'Prices depend on the service, word count or hours, academic level and deadline. Proofreading and editing are quoted per 1,000 words and tutoring per hour, and you always get a quote in your local currency before you pay anything.',
+      'Our prices depend on the type of service, word count, academic level, complexity and deadline. Proofreading and editing are generally quoted per 1,000 words, while tutoring is quoted per hour. Contact us for a personalised quotation.',
+  },
+  {
+    question: 'Can you follow my university guidelines and referencing requirements?',
+    answer:
+      'Yes. Share your assignment brief, marking criteria, university guidelines and preferred referencing style. We review these requirements when providing academic guidance and editorial support.',
   },
   {
     question: 'How do I get started?',
     answer:
-      'Contact our team through WhatsApp or the website contact form. Share your requirements, subject, instructions and deadline. We will review your enquiry, discuss the available service and provide the next steps.',
+      'Getting started is simple. Contact us through WhatsApp or our website contact form. Share your subject, academic level, assignment instructions, word count and deadline. We will review your requirements and discuss the available services and pricing.',
   },
-  {
-    question: 'Do you accept international clients?',
-    answer:
-      'Yes. We welcome enquiries from students in the UK, Ireland, Europe, Australia, the UAE, Saudi Arabia, Qatar and other international locations. Contact us to discuss your requirements and available online support.',
-  },
-  {
-    question: 'Can you work with specific university guidelines and referencing styles?',
-    answer:
-      'Yes. You can share your university guidelines, assignment brief and preferred referencing style, such as APA, Harvard, MLA, Chicago or IEEE. We will review the requirements when discussing your service.',
-  },
-  {
-    question: 'How do you handle deadlines and urgent requests?',
-    answer:
-      'Please provide your deadline when contacting us. We review the scope and timeframe before confirming availability. Urgent requests are subject to availability.',
-  },
-  {
-    question: 'How do you protect my personal information?',
-    answer:
-      'We aim to handle customer enquiries and shared information responsibly. Please read our Privacy Policy to understand how personal information is collected, used and protected.',
-  },
-]
+];
