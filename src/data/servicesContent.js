@@ -1,7 +1,7 @@
 const baseFaqs = (label) => [
   {
     q: `What does your ${label.toLowerCase()} support include?`,
-    a: `Our ${label.toLowerCase()} service provides academic guidance, subject explanations, feedback and support relevant to your requirements. The exact support depends on your subject and academic level.`,
+    a: `Our ${label.toLowerCase()} service provides academic support, practical project assistance, subject explanations and feedback relevant to your requirements. The exact support depends on your subject and academic level.`,
   },
   {
     q: 'Do you support different academic subjects?',
@@ -9,7 +9,7 @@ const baseFaqs = (label) => [
   },
   {
     q: 'Can I get help with my assignment requirements?',
-    a: 'Yes. We can help you understand assignment instructions, clarify concepts, plan your approach, review your own work and provide appropriate academic guidance.',
+    a: 'Yes. We can help you understand assignment instructions, clarify concepts, plan your approach, review your own work and provide appropriate academic support.',
   },
   {
     q: 'Can I receive proofreading and feedback?',
@@ -17,7 +17,7 @@ const baseFaqs = (label) => [
   },
   {
     q: 'How do I request support?',
-    a: 'Contact our team with your subject, academic level, requirements and deadline. We will review your enquiry and explain the available support.',
+    a: 'Contact our team with your subject, academic level, requirements and deadline. We will review your enquiry and explain the available services.',
   },
 ]
 
@@ -35,7 +35,7 @@ function makeService({
     title,
     category,
     seoTitle: `${title} | Assignment Solution`,
-    seoDescription: `${hero}. Get subject-focused academic guidance and assignment support from Assignment Solution.`,
+    seoDescription: `${hero}. Get subject-focused academic and project support from Assignment Solution.`,
     hero,
     intro,
     benefits,
@@ -49,7 +49,7 @@ export const servicesContent = {
     slug: 'assignment-help',
     title: 'Assignment Help',
     category: 'Assignment Support',
-    hero: 'Academic assignment guidance across a wide range of subjects and disciplines',
+    hero: 'Academic assignment support across a wide range of subjects and disciplines',
     intro:
       'Get support understanding assignment requirements, exploring academic concepts, planning your approach and improving your own work across different subjects and study levels.',
     benefits: [
@@ -69,12 +69,12 @@ export const servicesContent = {
     slug: 'essay-guidance',
     title: 'Essay Writing Guidance',
     category: 'Writing Support',
-    hero: 'Develop clearer academic essays with structured writing guidance',
+    hero: 'Develop clearer academic essays with structured writing support',
     intro:
       'Understand essay questions, develop a logical argument, organise paragraphs, evaluate sources and improve the clarity of your own academic writing.',
     benefits: [
       'Essay question interpretation',
-      'Planning and outlining guidance',
+      'Planning and outlining support',
       'Argument and paragraph development',
       'Academic writing feedback',
     ],
@@ -91,11 +91,11 @@ export const servicesContent = {
     category: 'Assignment Support',
     hero: 'Understand coursework requirements and approach academic tasks with confidence',
     intro:
-      'Receive guidance with coursework instructions, subject concepts, research planning and reviewing your own work before submission.',
+      'Receive support with coursework instructions, subject concepts, research planning and reviewing your own work before submission.',
     benefits: [
       'Coursework brief interpretation',
       'Subject and topic explanations',
-      'Planning and research guidance',
+      'Planning and research support',
       'Feedback on your own work',
     ],
     keywords: [
@@ -115,7 +115,7 @@ export const servicesContent = {
     benefits: [
       'Case scenario interpretation',
       'Relevant theory and concept explanations',
-      'Critical thinking and analysis guidance',
+      'Critical thinking and analysis support',
       'Recommendations and conclusion planning',
     ],
     keywords: [
@@ -131,11 +131,11 @@ export const servicesContent = {
     category: 'Research Support',
     hero: 'Build a stronger understanding of academic research and paper structure',
     intro:
-      'Get guidance with research questions, source evaluation, literature reviews, argument development and the organisation of your own research paper.',
+      'Get support with research questions, source evaluation, literature reviews, argument development and the organisation of your own research paper.',
     benefits: [
       'Research question development',
       'Academic source evaluation',
-      'Literature review guidance',
+      'Literature review support',
       'Research structure and organisation',
     ],
     keywords: [
@@ -149,14 +149,14 @@ export const servicesContent = {
     slug: 'thesis-dissertation-guidance',
     title: 'Thesis and Dissertation Guidance',
     category: 'Research Support',
-    hero: 'Get structured guidance throughout your thesis or dissertation journey',
+    hero: 'Get structured support throughout your thesis or dissertation journey',
     intro:
       'Understand research planning, chapter organisation, methodology, academic referencing and ways to improve your independently developed thesis or dissertation.',
     benefits: [
-      'Thesis and dissertation structure guidance',
+      'Thesis and dissertation structure support',
       'Research methodology explanations',
       'Chapter organisation and clarity feedback',
-      'Referencing and formatting guidance',
+      'Referencing and formatting support',
     ],
     keywords: [
       'thesis guidance',
@@ -171,10 +171,10 @@ export const servicesContent = {
     category: 'Research Support',
     hero: 'Understand how to develop a clear and focused research proposal',
     intro:
-      'Get guidance on research topics, problem statements, research aims, objectives, questions and methodology planning.',
+      'Get support with research topics, problem statements, research aims, objectives, questions and methodology planning.',
     benefits: [
       'Research topic development',
-      'Problem statement guidance',
+      'Problem statement support',
       'Research aims and objectives',
       'Methodology planning',
     ],
@@ -231,9 +231,9 @@ export const servicesContent = {
     category: 'Academic Support',
     hero: 'Understand academic referencing styles and improve document formatting',
     intro:
-      'Get guidance on APA, Harvard, MLA, Chicago and other referencing conventions, together with feedback on document layout and formatting.',
+      'Get support with APA, Harvard, MLA, Chicago and other referencing conventions, together with feedback on document layout and formatting.',
     benefits: [
-      'Referencing style guidance',
+      'Referencing style support',
       'Citation consistency checks',
       'Reference list formatting feedback',
       'Academic document presentation',
@@ -249,7 +249,7 @@ export const servicesContent = {
     slug: 'online-tutoring',
     title: 'Online Tutoring',
     category: 'Subject Support',
-    hero: 'Understand challenging academic subjects through personalised online guidance',
+    hero: 'Understand challenging academic subjects through personalised online support',
     intro:
       'Build your understanding of difficult topics through guided explanations, practice questions and subject-focused learning sessions.',
     benefits: [
@@ -291,7 +291,7 @@ export const subjectAreas = [
     slug: 'business-management',
     name: 'Business and Management',
     description:
-      'Academic guidance covering business studies, management principles, organisational behaviour and business strategy.',
+      'Academic and project support covering business studies, management principles, organisational behaviour and business strategy.',
   },
   {
     slug: 'accounting-finance',
@@ -303,25 +303,43 @@ export const subjectAreas = [
     slug: 'computer-science-it',
     name: 'Computer Science and IT',
     description:
-      'Guidance covering programming concepts, databases, software engineering, networking and information technology.',
+      'Technical project support covering programming, databases, software engineering, networking and information technology.',
+  },
+  {
+    slug: 'cybersecurity',
+    name: 'Cybersecurity',
+    description:
+      'Cybersecurity project support covering network security, security architecture, cryptography, vulnerability assessment, ethical hacking concepts and risk analysis.',
+  },
+  {
+    slug: 'data-analytics',
+    name: 'Data Analytics',
+    description:
+      'Data analytics project support using Python, Excel, SQL, Power BI and Tableau, including data cleaning, statistical analysis, visualisation and reporting.',
+  },
+  {
+    slug: 'programming',
+    name: 'Programming',
+    description:
+      'Programming and software development support using Python, Java, C++, JavaScript and SQL, covering algorithms, databases, application development and debugging.',
   },
   {
     slug: 'engineering',
     name: 'Engineering',
     description:
-      'Subject-focused guidance across engineering principles, technical concepts, calculations and engineering analysis.',
+      'Subject-focused support across engineering principles, technical concepts, calculations and engineering analysis.',
   },
   {
     slug: 'nursing-healthcare',
     name: 'Nursing and Healthcare',
     description:
-      'Academic guidance covering healthcare concepts, nursing theory, evidence-based practice and healthcare research.',
+      'Academic support covering healthcare concepts, nursing theory, evidence-based practice and healthcare research.',
   },
   {
     slug: 'law',
     name: 'Law and Legal Studies',
     description:
-      'Guidance with legal concepts, case analysis, legal research and understanding academic legal arguments.',
+      'Support with legal concepts, case analysis, legal research and understanding academic legal arguments.',
   },
   {
     slug: 'marketing',
@@ -333,7 +351,7 @@ export const subjectAreas = [
     slug: 'economics',
     name: 'Economics',
     description:
-      'Guidance covering economic principles, microeconomics, macroeconomics and economic analysis.',
+      'Support covering economic principles, microeconomics, macroeconomics and economic analysis.',
   },
   {
     slug: 'psychology-social-sciences',
@@ -345,7 +363,7 @@ export const subjectAreas = [
     slug: 'education',
     name: 'Education',
     description:
-      'Guidance with educational theories, teaching practices, learning approaches and education research.',
+      'Support with educational theories, teaching practices, learning approaches and education research.',
   },
   {
     slug: 'data-science-statistics',
@@ -357,7 +375,7 @@ export const subjectAreas = [
     slug: 'science-mathematics',
     name: 'Science and Mathematics',
     description:
-      'Guidance with scientific concepts, mathematical principles, calculations and problem-solving approaches.',
+      'Support with scientific concepts, mathematical principles, calculations and problem-solving approaches.',
   },
 ]
 
