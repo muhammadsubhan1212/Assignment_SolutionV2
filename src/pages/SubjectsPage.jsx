@@ -14,6 +14,8 @@ import {
   GraduationCap,
   BarChart3,
   FlaskConical,
+  ShieldCheck,
+  Database,
 } from 'lucide-react'
 
 import Seo from '../components/Seo'
@@ -25,6 +27,9 @@ const subjectIcons = {
   'business-management': BriefcaseBusiness,
   'accounting-finance': Calculator,
   'computer-science-it': Code2,
+  cybersecurity: ShieldCheck,
+  'data-analytics': BarChart3,
+  programming: Code2,
   engineering: Cog,
   'nursing-healthcare': HeartPulse,
   law: Scale,
@@ -32,7 +37,7 @@ const subjectIcons = {
   economics: TrendingUp,
   'psychology-social-sciences': Brain,
   education: GraduationCap,
-  'data-science-statistics': BarChart3,
+  'data-science-statistics': Database,
   'science-mathematics': FlaskConical,
 }
 
@@ -40,16 +45,15 @@ export default function SubjectsPage() {
   return (
     <>
       <Seo
-        title="Tutoring & Editing by Subject | Assignment Solution"
-        description="Explore academic assignment support across Business, Accounting, Finance, Computer Science, IT, Engineering, Nursing, Law, Marketing, Economics, Psychology and more."
-        keywords="academic assignment support, subject-specific academic support, business assignment support, accounting assignment support, computer science academic support, engineering academic support"
+        title="Academic and Technical Support by Subject | Assignment Solution"
+        description="Explore academic and technical project support across cybersecurity, programming, data analytics, business, accounting, engineering, healthcare and more."
         path="/subjects"
       />
 
       <PageHeader
         eyebrow="Our Subject Areas"
-        title="Academic Support Across Every Field of Study"
-        description="Explore subject-focused assignment guidance, research support, coursework assistance, proofreading and academic feedback across a wide range of disciplines."
+        title="Academic and Technical Support Across Multiple Disciplines"
+        description="Explore subject-specific academic, research and technical project services, including programming, cybersecurity, data analytics, business, engineering and more."
         image={img.researcherAnalyzing}
       />
 
@@ -61,14 +65,14 @@ export default function SubjectsPage() {
             </span>
 
             <h2 className="mt-3 text-3xl font-bold tracking-tight text-gray-900 md:text-4xl">
-              Find Academic Support in Your Subject
+              Find the Right Support for Your Subject
             </h2>
 
             <p className="mt-4 leading-7 text-gray-600">
-              Academic requirements vary between disciplines. Explore
-              our subject areas to find relevant guidance with assignments,
-              coursework, research, academic writing and subject-specific
-              concepts.
+              Explore our subject areas to find relevant academic,
+              research, technical and project support. From programming
+              and data analytics to business, finance and engineering,
+              our services cover a broad range of disciplines.
             </p>
           </div>
 
@@ -104,7 +108,7 @@ export default function SubjectsPage() {
                     to="/contact-us"
                     className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-blue-700 hover:text-blue-900"
                   >
-                    Discuss This Subject
+                    Discuss Your Project
                     <ArrowUpRight size={17} />
                   </Link>
                 </motion.article>
@@ -117,13 +121,15 @@ export default function SubjectsPage() {
       <section className="border-y border-gray-200 bg-gray-50 py-16">
         <div className="mx-auto max-w-4xl px-5 text-center">
           <h2 className="text-3xl font-bold text-gray-900">
-            Academic Support for Different Types of Work
+            Academic, Research and Technical Project Services
           </h2>
 
           <p className="mx-auto mt-4 max-w-2xl leading-7 text-gray-600">
-            Whether you need guidance with an assignment, essay, coursework,
-            case study, research paper, thesis, dissertation, proofreading
-            or referencing, explore our available academic services.
+            Explore support across programming, cybersecurity,
+            data analysis, software development, assignments,
+            research, dissertations, proofreading and referencing.
+            Share your project requirements with our team to discuss
+            the available services.
           </p>
 
           <div className="mt-7 flex flex-wrap justify-center gap-3">
@@ -139,7 +145,7 @@ export default function SubjectsPage() {
               to="/contact-us"
               className="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-7 py-3 font-semibold text-gray-800 transition hover:bg-gray-100"
             >
-              Contact Us
+              Discuss Your Requirements
               <ArrowUpRight size={18} />
             </Link>
           </div>
