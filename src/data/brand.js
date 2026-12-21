@@ -116,6 +116,7 @@ export const footerPolicyLinks = [
   { label: 'Reviews', path: '/reviews' },
   { label: 'Blog', path: '/blogs' },
   { label: 'Contact Us', path: '/contact-us' },
+  { label: 'Academic Integrity', path: '/academic-integrity' },
   { label: 'Sitemap', path: '/sitemap' },
   { label: 'Terms & Conditions', path: '/terms-and-conditions' },
   { label: 'Privacy Policy', path: '/privacy-policy' },
@@ -123,9 +124,6 @@ export const footerPolicyLinks = [
   { label: 'Refund Policy', path: '/refund-policy' },
 ]
 
-export const socialLinks = [
-  { label: 'Facebook', href: 'https://facebook.com' },
-  { label: 'X', href: 'https://x.com' },
-  { label: 'Instagram', href: 'https://instagram.com' },
-  { label: 'LinkedIn', href: 'https://linkedin.com' },
-]
+// Add real profile URLs here (e.g. https://www.instagram.com/yourhandle). Placeholder
+// links to platform home pages hurt trust, so the footer hides this list while it is empty.
+export const socialLinks = []

@@ -3,38 +3,22 @@ import { preview } from 'vite'
 import { mkdir, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 
-import { allServiceEntries } from '../src/data/servicesContent.js'
-import { blogPosts } from '../src/data/blogs.js'
+import { indexableRoutes, extraRenderedRoutes } from './site-routes.mjs'
 
 const HOST = '127.0.0.1'
 const PORT = 4173
 const BASE_URL = `http://${HOST}:${PORT}`
 
-const staticRoutes = [
-  '/',
-  '/services',
-  '/order-now',
-  '/contact-us',
-  '/about-us',
-  '/reviews',
-  '/blogs',
-  '/sitemap',
-  '/privacy-policy',
-  '/terms-and-conditions',
-  '/revision-policy',
-  '/refund-policy',
-]
-
-const serviceRoutes = allServiceEntries.map(
-  (service) => `/${service.slug}`
-)
-
-const blogRoutes = blogPosts.map(
-  (post) => `/blogs/${post.slug}`
-)
+// Any unknown URL renders the NotFound page; it is saved as dist/404.html, which
+// Vercel serves with a real 404 status for every path that has no file.
+const NOT_FOUND_ROUTE = '/__prerender/not-found'
 
 const routes = [
-  ...new Set([...staticRoutes, ...serviceRoutes, ...blogRoutes]),
+  ...new Set([
+    ...indexableRoutes.map((r) => r.path),
+    ...extraRenderedRoutes,
+    NOT_FOUND_ROUTE,
+  ]),
 ]
 
 let previewServer
@@ -107,7 +91,9 @@ async function main() {
       const outputPath =
         route === '/'
           ? path.resolve('dist/index.html')
-          : path.resolve('dist', `${route.slice(1)}.html`)
+          : route === NOT_FOUND_ROUTE
+            ? path.resolve('dist/404.html')
+            : path.resolve('dist', `${route.slice(1)}.html`)
 
       await mkdir(path.dirname(outputPath), { recursive: true })
       await writeFile(outputPath, html, 'utf8')

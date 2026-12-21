@@ -2,6 +2,8 @@ import { lazy, Suspense } from 'react'
 import Seo from '../components/Seo'
 import Hero from '../components/Hero'
 import TrustIndicators from '../components/TrustIndicators'
+import { homeFaqs } from '../data/faqs'
+import { faqPage } from '../utils/schema'
 
 const Services = lazy(() => import('../components/Services'))
 const WhyChooseUs = lazy(() => import('../components/WhyChooseUs'))
@@ -21,9 +23,10 @@ export default function Home() {
   return (
     <>
       <Seo
-        title="Assignment Help, Academic Writing & Editing Services | Assignment Solution"
-        description="Explore assignment and coursework guidance, essay support, research paper and dissertation assistance, proofreading, editing and academic services. Request a personalised quotation."
+        title="Online Tutoring & Academic Editing | Assignment Solution"
+        description="One-to-one online tutoring, academic proofreading and editing, and study skills coaching. Get feedback on your own work from subject specialists."
         path="/"
+        schema={faqPage(homeFaqs)}
       />
 
       <Hero />

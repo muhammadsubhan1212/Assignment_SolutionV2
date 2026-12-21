@@ -4,6 +4,7 @@ import { motion } from 'framer-motion'
 import { Check, ArrowUpRight } from 'lucide-react'
 import Seo from '../components/Seo'
 import Accordion from '../components/Accordion'
+import { SITE, ORG_ID, breadcrumbs, faqPage } from '../utils/schema'
 import { getServiceBySlug, allServiceEntries } from '../data/servicesContent'
 import { img, servicePhotos } from '../data/images'
 
@@ -49,14 +50,6 @@ export default function ServiceLandingPage() {
     )
     .slice(0, 3)
 
-  const serviceKeywords = [
-    service.title,
-    service.category,
-    'educational support',
-    'online learning',
-    'academic guidance',
-    'student learning support',
-  ].join(', ')
 
   return (
     <>
@@ -64,7 +57,24 @@ export default function ServiceLandingPage() {
         title={service.seoTitle}
         description={service.seoDescription}
         path={`/${service.slug}`}
-        keywords={serviceKeywords}
+        schema={[
+          {
+            '@context': 'https://schema.org',
+            '@type': 'Service',
+            name: service.title,
+            serviceType: service.category,
+            description: service.seoDescription,
+            url: `${SITE}/${service.slug}`,
+            provider: { '@id': ORG_ID },
+            areaServed: 'Worldwide',
+            audience: { '@type': 'EducationalAudience', educationalRole: 'student' },
+          },
+          breadcrumbs([
+            { name: 'Services', path: '/services' },
+            { name: service.title, path: `/${service.slug}` },
+          ]),
+          faqPage(service.faqs),
+        ]}
       />
 
       {/* Hero */}

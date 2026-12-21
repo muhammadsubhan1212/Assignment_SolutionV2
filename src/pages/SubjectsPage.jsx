@@ -40,7 +40,7 @@ export default function SubjectsPage() {
   return (
     <>
       <Seo
-        title="Academic Subjects & Assignment Support | Assignment Solution"
+        title="Tutoring & Editing by Subject | Assignment Solution"
         description="Explore academic assignment support across Business, Accounting, Finance, Computer Science, IT, Engineering, Nursing, Law, Marketing, Economics, Psychology and more."
         keywords="academic assignment support, subject-specific academic support, business assignment support, accounting assignment support, computer science academic support, engineering academic support"
         path="/subjects"

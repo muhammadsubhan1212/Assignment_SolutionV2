@@ -36,6 +36,7 @@ export default function ContactForm({ idPrefix = 'c' }) {
       phone: '',
       subject: subjectOptions[0],
       detail: '',
+      source: '',
       website: '',
     },
   })
@@ -97,10 +98,7 @@ export default function ContactForm({ idPrefix = 'c' }) {
       className="grid gap-5"
     >
       {/* Honeypot spam protection */}
-      <div
-        aria-hidden
-        className="absolute -left-[9999px] h-0 w-0 overflow-hidden"
-      >
+      <div aria-hidden hidden className="hidden">
         <label htmlFor={id('website')}>Website</label>
         <input
           id={id('website')}
@@ -172,6 +170,17 @@ export default function ContactForm({ idPrefix = 'c' }) {
           </Select>
         </Field>
       </div>
+
+      <Field label="How did you hear about us?" htmlFor={id('source')}>
+        <Select id={id('source')} {...register('source')}>
+          <option value="">Select one (optional)</option>
+          {['Google search', 'ChatGPT / AI assistant', 'Instagram / Facebook', 'Friend or classmate', 'Other'].map((s) => (
+            <option key={s} value={s}>
+              {s}
+            </option>
+          ))}
+        </Select>
+      </Field>
 
       <Field
         label="How can we help?"

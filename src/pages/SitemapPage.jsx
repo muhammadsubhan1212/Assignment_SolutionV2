@@ -9,9 +9,8 @@ const company = [
   { label: 'About Us', path: '/about-us' },
   { label: 'Reviews', path: '/reviews' },
   { label: 'Blog', path: '/blogs' },
-  { label: 'Order Now', path: '/order-now' },
   { label: 'Contact Us', path: '/contact-us' },
-  { label: 'Login', path: '/login' },
+  { label: 'Subjects', path: '/subjects' },
 ]
 
 const legal = [
@@ -19,6 +18,7 @@ const legal = [
   { label: 'Terms & Conditions', path: '/terms-and-conditions' },
   { label: 'Revision Policy', path: '/revision-policy' },
   { label: 'Refund Policy', path: '/refund-policy' },
+  { label: 'Academic Integrity', path: '/academic-integrity' },
 ]
 
 function Group({ title, links }) {

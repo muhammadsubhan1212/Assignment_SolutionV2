@@ -51,7 +51,7 @@ export default function AboutPage() {
   return (
     <>
       <Seo
-        title="About Assignment Solution | Our Educational Approach"
+        title="About Assignment Solution"
         description="Learn about Assignment Solution and our approach to online tutoring, academic proofreading, editing, research methodology guidance and independent student learning."
         path="/about-us"
       />

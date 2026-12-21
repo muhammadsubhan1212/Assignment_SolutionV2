@@ -141,6 +141,7 @@ export async function handleContact(data = {}) {
     ['Subject', subjectLine],
     ['Message', detail],
     ['Page', clean(data.page)],
+    ['Heard via', clean(data.source)],
   ]
 
   await deliver({

@@ -17,7 +17,7 @@ export default function RevisionPolicyPage() {
           'Request revisions within the window stated on your order confirmation.',
           'Provide specific comments — page numbers, rubric criteria, or tracked changes help.',
           'Scope changes, new chapters, or longer lengths may require a new quote.',
-          'Urgent re-delivery windows depend on writer availability after the first handoff.',
+          'Urgent re-delivery windows depend on editor availability after the first handoff.',
         ]}
       />
     </LegalLayout>

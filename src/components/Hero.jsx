@@ -86,10 +86,10 @@ export default function Hero() {
             transition={{ duration: 0.7, delay: 0.18, ease }}
             className="mt-6 max-w-xl text-[16px] leading-relaxed text-white/65 sm:text-[17px]"
           >
-            From assignments, coursework and essays to research papers,
-            dissertations, proofreading and editing, Assignment Solution
-            provides personalised academic guidance and professional
-            editorial support for students across the globe.
+            One-to-one online tutoring, academic proofreading and editing,
+            referencing help and study skills coaching. Get feedback on your
+            own work from subject specialists, and learn something with every
+            draft.
           </motion.p>
 
           <motion.div
@@ -186,7 +186,7 @@ export default function Hero() {
               Assignment Solution
             </p>
             <p className="mt-0.5 font-heading text-xl font-semibold text-brass-300">
-              Learn. Improve.
+              Learn. Improve.{' '}
             </p>
             <p className="text-[11px] text-white/60">
               Progress with confidence.

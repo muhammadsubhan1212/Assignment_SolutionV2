@@ -3,10 +3,166 @@
   "cleanUrls": true,
   "installCommand": "dnf install -y nss nspr atk at-spi2-atk at-spi2-core cups-libs dbus-libs libdrm mesa-libgbm glib2 pango cairo alsa-lib libX11 libxcb libXcomposite libXdamage libXext libXfixes libXrandr libxkbcommon fontconfig dejavu-sans-fonts && npm install",
   "buildCommand": "npm run build",
-  "rewrites": [
+  "redirects": [
     {
-      "source": "/((?!api/).*)",
-      "destination": "/"
+      "source": "/academic-writing",
+      "destination": "/academic-editing",
+      "permanent": true
+    },
+    {
+      "source": "/essay-writing",
+      "destination": "/essay-guidance",
+      "permanent": true
+    },
+    {
+      "source": "/research-paper-writing",
+      "destination": "/research-paper-guidance",
+      "permanent": true
+    },
+    {
+      "source": "/term-paper-writing",
+      "destination": "/assignment-help",
+      "permanent": true
+    },
+    {
+      "source": "/coursework-writing",
+      "destination": "/coursework-guidance",
+      "permanent": true
+    },
+    {
+      "source": "/case-study-writing",
+      "destination": "/case-study-guidance",
+      "permanent": true
+    },
+    {
+      "source": "/thesis-writing-service",
+      "destination": "/thesis-dissertation-guidance",
+      "permanent": true
+    },
+    {
+      "source": "/dissertation-writing",
+      "destination": "/thesis-dissertation-guidance",
+      "permanent": true
+    },
+    {
+      "source": "/research-proposal-writing",
+      "destination": "/research-proposal-guidance",
+      "permanent": true
+    },
+    {
+      "source": "/thesis-editing",
+      "destination": "/academic-editing",
+      "permanent": true
+    },
+    {
+      "source": "/dissertation-editing",
+      "destination": "/academic-editing",
+      "permanent": true
+    },
+    {
+      "source": "/academic-writing-coaching",
+      "destination": "/academic-editing",
+      "permanent": true
+    },
+    {
+      "source": "/personal-statement",
+      "destination": "/personal-statement-cv-editing",
+      "permanent": true
+    },
+    {
+      "source": "/sop-writing",
+      "destination": "/personal-statement-cv-editing",
+      "permanent": true
+    },
+    {
+      "source": "/cv-writing",
+      "destination": "/personal-statement-cv-editing",
+      "permanent": true
+    },
+    {
+      "source": "/personal-statement-editing",
+      "destination": "/personal-statement-cv-editing",
+      "permanent": true
+    },
+    {
+      "source": "/cv-editing",
+      "destination": "/personal-statement-cv-editing",
+      "permanent": true
+    },
+    {
+      "source": "/english-language-tutoring",
+      "destination": "/online-tutoring",
+      "permanent": true
+    },
+    {
+      "source": "/study-skills-support",
+      "destination": "/online-tutoring",
+      "permanent": true
+    },
+    {
+      "source": "/research-methodology-guidance",
+      "destination": "/research-proposal-guidance",
+      "permanent": true
+    },
+    {
+      "source": "/academic-proofreading-services",
+      "destination": "/academic-proofreading",
+      "permanent": true
+    },
+    {
+      "source": "/order-now",
+      "destination": "/contact-us",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/llms.txt",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains"
+        }
+      ]
+    },
+    {
+      "source": "/login",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/images/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000"
+        }
+      ]
     }
   ]
 }

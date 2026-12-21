@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
 
 export default function Accordion({ items, defaultOpen = 0 }) {
   const [openIndex, setOpenIndex] = useState(defaultOpen)
@@ -38,21 +37,18 @@ export default function Accordion({ items, defaultOpen = 0 }) {
                 </svg>
               </span>
             </button>
-            <AnimatePresence initial={false}>
-              {isOpen && (
-                <motion.div
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: 'auto', opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.3, ease: [0.4, 0, 0.2, 1] }}
-                  className="overflow-hidden"
-                >
-                  <div className="pb-6 pl-5 pr-8">
-                    <p className="text-sm leading-relaxed text-ink-600">{answer}</p>
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
+            {/* Answer stays in the HTML so search engines and AI crawlers can read it */}
+            <div
+              className={`grid transition-all duration-300 ease-out ${
+                isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+              }`}
+            >
+              <div className="min-h-0 overflow-hidden">
+                <div className="pb-6 pl-5 pr-8">
+                  <p className="text-sm leading-relaxed text-ink-600">{answer}</p>
+                </div>
+              </div>
+            </div>
           </div>
         )
       })}

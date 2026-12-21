@@ -20,6 +20,7 @@ const PrivacyPolicyPage = lazy(() => import('./pages/policies/PrivacyPolicyPage'
 const TermsPage = lazy(() => import('./pages/policies/TermsPage'))
 const RevisionPolicyPage = lazy(() => import('./pages/policies/RevisionPolicyPage'))
 const RefundPolicyPage = lazy(() => import('./pages/policies/RefundPolicyPage'))
+const AcademicIntegrityPage = lazy(() => import('./pages/policies/AcademicIntegrityPage'))
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'))
 
 function PageFallback() {
@@ -74,6 +75,7 @@ export default function App() {
               <Route path="terms-and-conditions" element={<TermsPage />} />
               <Route path="revision-policy" element={<RevisionPolicyPage />} />
               <Route path="refund-policy" element={<RefundPolicyPage />} />
+              <Route path="academic-integrity" element={<AcademicIntegrityPage />} />
 
               <Route path=":slug" element={<ServiceLandingPage />} />
 

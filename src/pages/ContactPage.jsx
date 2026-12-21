@@ -28,7 +28,7 @@ export default function ContactPage() {
   return (
     <>
       <Seo
-        title="Contact Us | Educational Support Enquiries"
+        title="Contact Us"
         description="Contact Assignment Solution to enquire about online tutoring, academic proofreading, editing, research methodology guidance and study support."
         path="/contact-us"
       />

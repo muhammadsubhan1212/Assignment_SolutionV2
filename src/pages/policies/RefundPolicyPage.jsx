@@ -14,7 +14,7 @@ export default function RefundPolicyPage() {
 
       <LegalList
         items={[
-          'Cancellations before writer assignment may qualify for a full refund of amounts paid.',
+          'Cancellations before a tutor or editor is assigned may qualify for a full refund of amounts paid.',
           'After drafting begins, refunds are partial and based on completed milestones.',
           'Quality disputes should open with revision requests first when feasible.',
           'Chargebacks without contacting support may delay investigation outcomes.',

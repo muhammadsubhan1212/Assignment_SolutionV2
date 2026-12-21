@@ -5,19 +5,22 @@ export default function Seo({
   title,
   description = 'Explore online tutoring, academic proofreading, editing, research methodology guidance and study skills support from Assignment Solution.',
   path = '/',
-  keywords = '',
   noIndex = false,
   language = 'en-GB',
   alternates = [],
+  image = '/images/og-image.jpg',
+  schema = null,
 }) {
   const brandName = brand.name
   const cleanTitle = title || brand.tagline
 
-  const fullTitle = cleanTitle
-    .toLowerCase()
-    .includes(brandName.toLowerCase())
-    ? cleanTitle
-    : `${cleanTitle} | ${brandName}`
+  // Append the brand only when it still fits in ~60 characters.
+  const withBrand = `${cleanTitle} | ${brandName}`
+  const fullTitle =
+    cleanTitle.toLowerCase().includes(brandName.toLowerCase()) ||
+    withBrand.length > 60
+      ? cleanTitle
+      : withBrand
 
   const domain = `https://${String(brand.domain)
     .replace(/^https?:\/\//, '')
@@ -25,6 +28,8 @@ export default function Seo({
 
   const cleanPath = path.startsWith('/') ? path : `/${path}`
   const canonicalUrl = `${domain}${cleanPath}`
+  const imageUrl = image.startsWith('http') ? image : `${domain}${image}`
+  const schemaJson = schema ? JSON.stringify(schema).replace(/</g, '\\u003c') : ''
 
   useEffect(() => {
     document.title = fullTitle
@@ -54,11 +59,8 @@ export default function Seo({
     setMeta('robots', noIndex ? 'noindex, nofollow' : 'index, follow')
     setMeta('googlebot', noIndex ? 'noindex, nofollow' : 'index, follow')
 
-    // Keep keywords for backward compatibility.
-    // Google does not use the meta keywords tag for ranking.
-    if (keywords) {
-      setMeta('keywords', keywords)
-    }
+    // Meta keywords are ignored by search engines; remove any stale tag.
+    document.head.querySelector('meta[name="keywords"]')?.remove()
 
     // Canonical URL
     let canonical = document.head.querySelector(
@@ -80,11 +82,26 @@ export default function Seo({
     setMeta('og:url', canonicalUrl, true)
     setMeta('og:site_name', brandName, true)
     setMeta('og:locale', language.replace('-', '_'), true)
+    setMeta('og:image', imageUrl, true)
+    setMeta('og:image:width', '1200', true)
+    setMeta('og:image:height', '630', true)
+    setMeta('og:image:alt', fullTitle, true)
 
     // Twitter metadata
     setMeta('twitter:card', 'summary_large_image')
     setMeta('twitter:title', fullTitle)
     setMeta('twitter:description', description)
+    setMeta('twitter:image', imageUrl)
+
+    // Page-level structured data (JSON-LD)
+    document.head.querySelector('script#page-jsonld')?.remove()
+    if (schemaJson) {
+      const script = document.createElement('script')
+      script.id = 'page-jsonld'
+      script.type = 'application/ld+json'
+      script.textContent = schemaJson
+      document.head.appendChild(script)
+    }
 
     // Remove alternate language links from the previous page
     document.head
@@ -106,12 +123,13 @@ export default function Seo({
   }, [
     fullTitle,
     description,
-    keywords,
     canonicalUrl,
     brandName,
     noIndex,
     language,
     alternates,
+    imageUrl,
+    schemaJson,
   ])
 
   return null

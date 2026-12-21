@@ -61,13 +61,6 @@ export default function BlogPostPage() {
 
   const more = getRelatedPosts(post)
 
-  const articleKeywords = [
-    post.title,
-    post.category,
-    'academic study skills',
-    'university learning',
-    'academic guidance',
-  ].join(', ')
 
   const articleSchema = {
     '@context': 'https://schema.org',
@@ -94,10 +87,9 @@ export default function BlogPostPage() {
   return (
     <>
       <Seo
-        title={`${post.title} | Assignment Solution`}
+        title={post.seoTitle || post.title}
         description={post.excerpt}
         path={`/blogs/${post.slug}`}
-        keywords={articleKeywords}
       />
 
       <script

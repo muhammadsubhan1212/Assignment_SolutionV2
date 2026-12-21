@@ -3,7 +3,9 @@ import { motion } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 import Seo from '../components/Seo'
 import PageHeader from '../components/PageHeader'
-import { blogPosts } from '../data/blogs'
+import { blogPosts as allPosts } from '../data/blogs'
+
+const blogPosts = [...allPosts].sort((a, b) => b.date.localeCompare(a.date))
 import { formatDate } from '../utils/helpers'
 import { img } from '../data/images'
 

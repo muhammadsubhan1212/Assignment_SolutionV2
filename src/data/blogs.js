@@ -28,7 +28,7 @@ export const blogPosts = [
       'Thesis season fails when everything feels equally urgent. Separate creation days from response days. On creation days you draft; on response days you answer supervisor comments and clean citations.',
       'Use ninety-minute blocks with a single chapter goal. Ending a block mid-sentence can be useful — it lowers restart friction the next morning.',
       'Build a revision backlog instead of editing while drafting. Capture issues in a list, then batch similar fixes (headings, references, figure captions) so attention stays focused.',
-      'If you work with Assignment Solution, share your cadence. Matching writer updates to your review windows keeps the project moving without weekend panic.',
+      'If you work with Assignment Solution, share your cadence. Matching tutor feedback sessions to your review windows keeps the project moving without weekend panic.',
     ],
   },
   {
@@ -48,6 +48,12 @@ export const blogPosts = [
     ],
   },
 ];
+
+// Read time from real word count (about 200 words a minute) so labels stay honest.
+for (const post of blogPosts) {
+  const words = post.content.join(' ').split(/\s+/).length
+  post.readTime = `${Math.max(1, Math.round(words / 200))} min read`
+}
 
 export function getPostBySlug(slug) {
   return blogPosts.find((p) => p.slug === slug) || null;

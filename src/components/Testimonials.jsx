@@ -24,17 +24,7 @@ export default function Testimonials() {
       />
       <div className="container-x relative">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-          <SectionHeading dark eyebrow="Reviews" title="Voices from campuses worldwide">
-            <div className="mt-6 flex items-center gap-3">
-              <div className="flex gap-0.5 text-brass-300">
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <Star key={i} size={18} fill="currentColor" />
-                ))}
-              </div>
-              <span className="text-[14px] font-semibold text-white">4.9 / 5</span>
-              <span className="text-[13px] text-white/50">from verified orders</span>
-            </div>
-          </SectionHeading>
+          <SectionHeading dark eyebrow="Student feedback" title="What students say about learning with us" />
           <div className="flex items-center gap-2">
             <button type="button" onClick={() => scroll(-1)} aria-label="Previous reviews" className="flex h-12 w-12 items-center justify-center rounded-full border border-white/15 text-white transition-colors hover:border-brass-400 hover:text-brass-300">
               <ChevronLeft size={20} />
