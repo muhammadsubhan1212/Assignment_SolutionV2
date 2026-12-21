@@ -3,7 +3,7 @@ import { brand } from '../data/brand'
 
 export default function Seo({
   title,
-  description = 'Explore online tutoring, academic proofreading, editing, research methodology guidance and study skills support from Assignment Solution.',
+  description = 'Explore academic support services, assignment guidance, essay and dissertation support, proofreading, editing, referencing and online tutoring from Assignment Solution.',
   path = '/',
   noIndex = false,
   language = 'en-GB',
@@ -14,7 +14,7 @@ export default function Seo({
   const brandName = brand.name
   const cleanTitle = title || brand.tagline
 
-  // Append the brand only when it still fits in ~60 characters.
+  // Keep page titles concise and include the brand where appropriate.
   const withBrand = `${cleanTitle} | ${brandName}`
   const fullTitle =
     cleanTitle.toLowerCase().includes(brandName.toLowerCase()) ||
@@ -28,13 +28,20 @@ export default function Seo({
 
   const cleanPath = path.startsWith('/') ? path : `/${path}`
   const canonicalUrl = `${domain}${cleanPath}`
-  const imageUrl = image.startsWith('http') ? image : `${domain}${image}`
-  const schemaJson = schema ? JSON.stringify(schema).replace(/</g, '\\u003c') : ''
+
+  const imageUrl = image.startsWith('http')
+    ? image
+    : `${domain}${image.startsWith('/') ? image : `/${image}`}`
+
+  const schemaJson = schema
+    ? JSON.stringify(schema).replace(/</g, '\\u003c')
+    : ''
 
   useEffect(() => {
+    // Page title
     document.title = fullTitle
 
-    // Update HTML language
+    // Document language
     document.documentElement.lang = language
 
     // Reusable metadata helper
@@ -56,10 +63,18 @@ export default function Seo({
 
     // Basic SEO metadata
     setMeta('description', description)
-    setMeta('robots', noIndex ? 'noindex, nofollow' : 'index, follow')
-    setMeta('googlebot', noIndex ? 'noindex, nofollow' : 'index, follow')
 
-    // Meta keywords are ignored by search engines; remove any stale tag.
+    setMeta(
+      'robots',
+      noIndex ? 'noindex, nofollow' : 'index, follow'
+    )
+
+    setMeta(
+      'googlebot',
+      noIndex ? 'noindex, nofollow' : 'index, follow'
+    )
+
+    // Search engines do not use meta keywords for ranking.
     document.head.querySelector('meta[name="keywords"]')?.remove()
 
     // Canonical URL
@@ -87,14 +102,16 @@ export default function Seo({
     setMeta('og:image:height', '630', true)
     setMeta('og:image:alt', fullTitle, true)
 
-    // Twitter metadata
+    // Twitter / X metadata
     setMeta('twitter:card', 'summary_large_image')
     setMeta('twitter:title', fullTitle)
     setMeta('twitter:description', description)
     setMeta('twitter:image', imageUrl)
+    setMeta('twitter:image:alt', fullTitle)
 
-    // Page-level structured data (JSON-LD)
+    // Page-level structured data
     document.head.querySelector('script#page-jsonld')?.remove()
+
     if (schemaJson) {
       const script = document.createElement('script')
       script.id = 'page-jsonld'
@@ -103,23 +120,35 @@ export default function Seo({
       document.head.appendChild(script)
     }
 
-    // Remove alternate language links from the previous page
+    // Remove alternate links from the previous route.
     document.head
       .querySelectorAll('link[rel="alternate"][hreflang]')
       .forEach((element) => element.remove())
 
-    // Add alternate language links when translated pages exist
+    // Add alternate links only when valid absolute HTTP(S) URLs are supplied.
     alternates.forEach((alternate) => {
       if (!alternate.language || !alternate.url) return
 
-      const link = document.createElement('link')
-      link.setAttribute('rel', 'alternate')
-      link.setAttribute('hreflang', alternate.language)
-      link.setAttribute('href', alternate.url)
+      try {
+        const alternateUrl = new URL(alternate.url)
 
-      document.head.appendChild(link)
+        if (
+          alternateUrl.protocol !== 'https:' &&
+          alternateUrl.protocol !== 'http:'
+        ) {
+          return
+        }
+
+        const link = document.createElement('link')
+        link.setAttribute('rel', 'alternate')
+        link.setAttribute('hreflang', alternate.language)
+        link.setAttribute('href', alternateUrl.href)
+
+        document.head.appendChild(link)
+      } catch {
+        // Ignore invalid alternate URLs.
+      }
     })
-
   }, [
     fullTitle,
     description,
