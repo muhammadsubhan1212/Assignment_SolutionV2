@@ -5,6 +5,32 @@ import { AuthProvider } from './context/AuthContext'
 import { CurrencyProvider } from './context/CurrencyContext'
 import MainLayout from './layouts/MainLayout'
 import HomePage from './pages/Home'
+import { useEffect } from 'react'
+
+const GA_MEASUREMENT_ID = 'G-WP1PN2WVSD'
+
+function GoogleAnalytics() {
+  useEffect(() => {
+    // Prevent duplicate initialization
+    if (window.gtag) return
+
+    window.dataLayer = window.dataLayer || []
+    window.gtag = function () {
+      window.dataLayer.push(arguments)
+    }
+
+    const script = document.createElement('script')
+    script.async = true
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`
+    document.head.appendChild(script)
+
+    window.gtag('js', new Date())
+    window.gtag('config', GA_MEASUREMENT_ID)
+
+  }, [])
+
+  return null
+}
 
 const ServicesPage = lazy(() => import('./pages/ServicesPage'))
 const SubjectsPage = lazy(() => import('./pages/SubjectsPage'))
@@ -36,6 +62,8 @@ export default function App() {
   return (
     <AuthProvider>
       <CurrencyProvider>
+        <GoogleAnalytics />
+
         <Toaster
           position="top-right"
           toastOptions={{
