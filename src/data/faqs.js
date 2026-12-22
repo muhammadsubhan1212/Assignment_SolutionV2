@@ -38,7 +38,7 @@ export const homeFaqs = [
   {
     question: 'How much do your academic services cost?',
     answer:
-      'Our prices depend on the type of service, word count, academic level, complexity and deadline. Proofreading and editing are generally quoted per 1,000 words, while tutoring is quoted per hour. Contact us for a personalised quotation.',
+      'Standard support costs PKR 3 to 4 per word (about USD 11 to 14 or GBP 8 to 11 per 1,000 words), and urgent work within 24 to 48 hours costs PKR 5 per word. Bulk orders like dissertations or several assignments get a lower package price. These prices are not fixed and we are happy to discuss them. See the Pricing page for every currency.',
   },
   {
     question: 'Can you follow my university guidelines and referencing requirements?',

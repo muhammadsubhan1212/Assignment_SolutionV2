@@ -115,6 +115,7 @@ export const footerPolicyLinks = [
   { label: 'Academic Subjects', path: '/subjects' },
   { label: 'Reviews', path: '/reviews' },
   { label: 'Blog', path: '/blogs' },
+  { label: 'Pricing', path: '/pricing' },
   { label: 'Contact Us', path: '/contact-us' },
   { label: 'Academic Integrity', path: '/academic-integrity' },
   { label: 'Sitemap', path: '/sitemap' },

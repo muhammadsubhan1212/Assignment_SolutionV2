@@ -5,7 +5,7 @@ const RULES = [
   },
   {
     test: /\b(price|cost|quote|charge|rate|cheap|expensive|budget|how much)\b/i,
-    reply: () => `Pricing depends on academic level, page count, and deadline. Use the calculator on the Order page for an instant quote — rush jobs carry a small urgency fee, everything else is billed per page.`,
+    reply: () => `Standard support is PKR 3 to 4 per word, urgent (24 to 48 hours) is PKR 5 per word, and bulk orders get a lower package price. Prices in other currencies are on the Pricing page, and nothing is fixed, so ask if you need a better deal.`,
   },
   {
     test: /\b(deadline|urgent|asap|rush|fast|few hours|today|tonight|tomorrow)\b/i,

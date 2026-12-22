@@ -11,6 +11,7 @@ export const staticRoutes = [
   { path: '/subjects', priority: '0.8', changefreq: 'monthly' },
   { path: '/about-us', priority: '0.6', changefreq: 'yearly' },
   { path: '/reviews', priority: '0.6', changefreq: 'monthly' },
+  { path: '/pricing', priority: '0.8', changefreq: 'monthly' },
   { path: '/contact-us', priority: '0.7', changefreq: 'yearly' },
   { path: '/blogs', priority: '0.7', changefreq: 'weekly' },
   { path: '/academic-integrity', priority: '0.5', changefreq: 'yearly' },
