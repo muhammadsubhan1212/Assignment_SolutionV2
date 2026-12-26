@@ -30,13 +30,14 @@ function makeService({
   benefits,
   keywords = [],
   seoTitle = title,
+  seoDescription = `${hero}. Get subject-focused academic and project support from Assignment Solution.`,
 }) {
   return {
     slug,
     title,
     category,
     seoTitle,
-    seoDescription: `${hero}. Get subject-focused academic and project support from Assignment Solution.`,
+    seoDescription,
     hero,
     intro,
     benefits,
@@ -49,6 +50,8 @@ export const servicesContent = {
   'assignment-help': makeService({
     slug: 'assignment-help',
     seoTitle: 'Assignment Help: Planning, Feedback & Guidance',
+    seoDescription:
+      'Stuck on an assignment brief? Get the instructions explained, plan your approach and receive feedback on your own draft, at undergraduate or postgraduate level.',
     title: 'Assignment Help',
     category: 'Assignment Support',
     hero: 'Academic assignment support across a wide range of subjects and disciplines',
@@ -70,6 +73,8 @@ export const servicesContent = {
   'essay-guidance': makeService({
     slug: 'essay-guidance',
     seoTitle: 'Essay Writing Guidance: Structure, Argument & Feedback',
+    seoDescription:
+      'Learn to read an essay question, plan an outline and build a clear argument. Get feedback on your own paragraphs, sources and academic writing style.',
     title: 'Essay Writing Guidance',
     category: 'Writing Support',
     hero: 'Develop clearer academic essays with structured writing support',
@@ -91,6 +96,8 @@ export const servicesContent = {
   'coursework-guidance': makeService({
     slug: 'coursework-guidance',
     seoTitle: 'University Coursework Help: Guidance & Feedback',
+    seoDescription:
+      'Make sense of your coursework brief, get difficult topics explained and plan your research. We also review your own work before you submit it.',
     title: 'Coursework Guidance',
     category: 'Assignment Support',
     hero: 'Understand coursework requirements and approach academic tasks with confidence',
@@ -112,6 +119,8 @@ export const servicesContent = {
   'case-study-guidance': makeService({
     slug: 'case-study-guidance',
     seoTitle: 'Case Study Analysis Help for Students',
+    seoDescription:
+      'Learn how to break down a case scenario, choose the right theory and organise your own analysis, from key issues to recommendations and conclusion.',
     title: 'Case Study Guidance',
     category: 'Assignment Support',
     hero: 'Understand case studies and develop stronger analytical approaches',
@@ -133,6 +142,8 @@ export const servicesContent = {
   'research-paper-guidance': makeService({
     slug: 'research-paper-guidance',
     seoTitle: 'Research Paper Help: Structure, Sources & Feedback',
+    seoDescription:
+      'Get support with your research question, evaluating sources, the literature review and organising your own research paper into a clear, logical structure.',
     title: 'Research Paper Guidance',
     category: 'Research Support',
     hero: 'Build a stronger understanding of academic research and paper structure',
@@ -154,6 +165,8 @@ export const servicesContent = {
   'thesis-dissertation-guidance': makeService({
     slug: 'thesis-dissertation-guidance',
     seoTitle: 'Dissertation & Thesis Help: Structure and Feedback',
+    seoDescription:
+      'Plan your chapters, understand your methodology options and get feedback on the structure, clarity and referencing of your own dissertation or thesis.',
     title: 'Thesis and Dissertation Guidance',
     category: 'Research Support',
     hero: 'Get structured support throughout your thesis or dissertation journey',
@@ -175,6 +188,8 @@ export const servicesContent = {
   'research-proposal-guidance': makeService({
     slug: 'research-proposal-guidance',
     seoTitle: 'Research Proposal Help: Structure & Feedback',
+    seoDescription:
+      'Turn a broad topic into a focused research proposal. Get guidance on your problem statement, aims, objectives, research questions and methodology.',
     title: 'Research Proposal Guidance',
     category: 'Research Support',
     hero: 'Understand how to develop a clear and focused research proposal',
@@ -236,6 +251,8 @@ export const servicesContent = {
   'referencing-formatting': makeService({
     slug: 'referencing-formatting',
     seoTitle: 'APA, Harvard & MLA Referencing Help for Students',
+    seoDescription:
+      'Not sure your citations are right? Get help with APA, Harvard, MLA and Chicago style, plus checks on your reference list, layout and formatting.',
     title: 'Referencing and Formatting',
     category: 'Academic Support',
     hero: 'Understand academic referencing styles and improve document formatting',
@@ -257,6 +274,8 @@ export const servicesContent = {
   'online-tutoring': makeService({
     slug: 'online-tutoring',
     seoTitle: 'Online Tutoring for University Students',
+    seoDescription:
+      'Get difficult university topics explained step by step, with guided practice questions and flexible online sessions focused on the subject you are studying.',
     title: 'Online Tutoring',
     category: 'Subject Support',
     hero: 'Understand challenging academic subjects through personalised online support',
@@ -278,6 +297,8 @@ export const servicesContent = {
   'personal-statement-cv-editing': makeService({
     slug: 'personal-statement-cv-editing',
     seoTitle: 'Personal Statement Editing & CV Editing Service',
+    seoDescription:
+      'Get your own personal statement or CV edited for grammar, structure and readability, so your real experience comes across clearly to the reader.',
     title: 'Personal Statement and CV Editing',
     category: 'Career Support',
     hero: 'Improve the clarity and professional presentation of your application documents',
