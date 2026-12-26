@@ -7,6 +7,7 @@ export default function PrivacyPolicyPage() {
       title="Privacy Policy | Assignment Solution"
       description="Read the Assignment Solution Privacy Policy to understand how we collect, use, store and protect personal information, project files and customer data."
       path="/privacy-policy"
+      updated="December 2026"
     >
       <p>
         Assignment Solution collects only the information needed to process orders and communicate with you —
@@ -21,6 +22,14 @@ export default function PrivacyPolicyPage() {
           'You may request correction or deletion of personal data by contacting support.',
         ]}
       />
+
+      <p>
+        We also count visits to understand how people use this website: which pages are viewed, which site or search
+        brought the visitor here, and the country, device and browser used. Vercel Web Analytics counts visits without
+        using cookies. Google Analytics sets cookies in your browser and processes this information under Google&apos;s
+        own privacy policy. You can block or delete these cookies in your browser settings, and the website will still
+        work.
+      </p>
 
       <p>
         Payment providers may process transaction data under their own policies. Contact {brand.email} for privacy

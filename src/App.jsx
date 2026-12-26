@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react'
 import { Routes, Route, Navigate } from 'react-router-dom'
 import { Toaster } from 'react-hot-toast'
+import { Analytics } from '@vercel/analytics/react'
 import { AuthProvider } from './context/AuthContext'
 import { CurrencyProvider } from './context/CurrencyContext'
 import MainLayout from './layouts/MainLayout'
@@ -65,6 +66,7 @@ export default function App() {
     <AuthProvider>
       <CurrencyProvider>
         <GoogleAnalytics />
+        <Analytics />
 
         <Toaster
           position="top-right"

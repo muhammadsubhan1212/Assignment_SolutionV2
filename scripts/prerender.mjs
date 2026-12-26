@@ -81,8 +81,11 @@ async function main() {
         )
       }, { timeout: 30000 })
 
-      // Capture the fully rendered page and remove local preview URLs.
-      const html = (await page.content()).replaceAll(BASE_URL, '')
+      // Capture the fully rendered page and remove local preview URLs. The Vercel
+      // Analytics tag is dropped too: the app adds it after setting up its queue.
+      const html = (await page.content())
+        .replaceAll(BASE_URL, '')
+        .replace(/<script[^>]*\/_vercel\/insights\/script\.js[^>]*><\/script>/g, '')
 
       if (html.includes(BASE_URL)) {
         throw new Error('Localhost references remain in generated HTML.')
