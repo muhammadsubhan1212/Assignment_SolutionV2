@@ -100,7 +100,7 @@ export default function AcademicProofreadingPage() {
   return (
     <>
       <Seo
-        title={`${SEO_TITLE} | Assignment Solution`}
+        title="Academic Proofreading for International Students"
         description={SEO_DESC}
         path="/academic-proofreading"
         schema={[

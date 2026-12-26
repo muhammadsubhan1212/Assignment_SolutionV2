@@ -111,7 +111,7 @@ export default function AcademicEditingPage() {
   return (
     <>
       <Seo
-        title={`${SEO_TITLE} | Assignment Solution`}
+        title="Academic Editing Services for Students & Researchers"
         description={SEO_DESC}
         path="/academic-editing"
         schema={[

@@ -29,12 +29,13 @@ function makeService({
   intro,
   benefits,
   keywords = [],
+  seoTitle = title,
 }) {
   return {
     slug,
     title,
     category,
-    seoTitle: `${title} | Assignment Solution`,
+    seoTitle,
     seoDescription: `${hero}. Get subject-focused academic and project support from Assignment Solution.`,
     hero,
     intro,
@@ -47,6 +48,7 @@ function makeService({
 export const servicesContent = {
   'assignment-help': makeService({
     slug: 'assignment-help',
+    seoTitle: 'Assignment Help: Planning, Feedback & Guidance',
     title: 'Assignment Help',
     category: 'Assignment Support',
     hero: 'Academic assignment support across a wide range of subjects and disciplines',
@@ -67,6 +69,7 @@ export const servicesContent = {
 
   'essay-guidance': makeService({
     slug: 'essay-guidance',
+    seoTitle: 'Essay Writing Guidance: Structure, Argument & Feedback',
     title: 'Essay Writing Guidance',
     category: 'Writing Support',
     hero: 'Develop clearer academic essays with structured writing support',
@@ -87,6 +90,7 @@ export const servicesContent = {
 
   'coursework-guidance': makeService({
     slug: 'coursework-guidance',
+    seoTitle: 'University Coursework Help: Guidance & Feedback',
     title: 'Coursework Guidance',
     category: 'Assignment Support',
     hero: 'Understand coursework requirements and approach academic tasks with confidence',
@@ -107,6 +111,7 @@ export const servicesContent = {
 
   'case-study-guidance': makeService({
     slug: 'case-study-guidance',
+    seoTitle: 'Case Study Analysis Help for Students',
     title: 'Case Study Guidance',
     category: 'Assignment Support',
     hero: 'Understand case studies and develop stronger analytical approaches',
@@ -127,6 +132,7 @@ export const servicesContent = {
 
   'research-paper-guidance': makeService({
     slug: 'research-paper-guidance',
+    seoTitle: 'Research Paper Help: Structure, Sources & Feedback',
     title: 'Research Paper Guidance',
     category: 'Research Support',
     hero: 'Build a stronger understanding of academic research and paper structure',
@@ -147,6 +153,7 @@ export const servicesContent = {
 
   'thesis-dissertation-guidance': makeService({
     slug: 'thesis-dissertation-guidance',
+    seoTitle: 'Dissertation & Thesis Help: Structure and Feedback',
     title: 'Thesis and Dissertation Guidance',
     category: 'Research Support',
     hero: 'Get structured support throughout your thesis or dissertation journey',
@@ -167,6 +174,7 @@ export const servicesContent = {
 
   'research-proposal-guidance': makeService({
     slug: 'research-proposal-guidance',
+    seoTitle: 'Research Proposal Help: Structure & Feedback',
     title: 'Research Proposal Guidance',
     category: 'Research Support',
     hero: 'Understand how to develop a clear and focused research proposal',
@@ -227,6 +235,7 @@ export const servicesContent = {
 
   'referencing-formatting': makeService({
     slug: 'referencing-formatting',
+    seoTitle: 'APA, Harvard & MLA Referencing Help for Students',
     title: 'Referencing and Formatting',
     category: 'Academic Support',
     hero: 'Understand academic referencing styles and improve document formatting',
@@ -247,6 +256,7 @@ export const servicesContent = {
 
   'online-tutoring': makeService({
     slug: 'online-tutoring',
+    seoTitle: 'Online Tutoring for University Students',
     title: 'Online Tutoring',
     category: 'Subject Support',
     hero: 'Understand challenging academic subjects through personalised online support',
@@ -267,6 +277,7 @@ export const servicesContent = {
 
   'personal-statement-cv-editing': makeService({
     slug: 'personal-statement-cv-editing',
+    seoTitle: 'Personal Statement Editing & CV Editing Service',
     title: 'Personal Statement and CV Editing',
     category: 'Career Support',
     hero: 'Improve the clarity and professional presentation of your application documents',
