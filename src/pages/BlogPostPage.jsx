@@ -2,8 +2,10 @@ import { Link, useParams } from 'react-router-dom'
 import { ArrowLeft, ArrowUpRight } from 'lucide-react'
 import Seo from '../components/Seo'
 import PageHeader from '../components/PageHeader'
+import ArticleBody from '../components/ArticleBody'
 import { getPostBySlug, blogPosts } from '../data/blogs'
 import { formatDate } from '../utils/helpers'
+import { SITE, ORG_ID, breadcrumbs, faqPage } from '../utils/schema'
 import { img } from '../data/images'
 
 const relatedPhotos = [
@@ -61,42 +63,42 @@ export default function BlogPostPage() {
 
   const more = getRelatedPosts(post)
 
+  const path = `/blogs/${post.slug}`
+  const description = post.seoDescription || post.excerpt
+  const updated = post.updated || post.date
 
   const articleSchema = {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     headline: post.title,
-    description: post.excerpt,
+    description,
+    image: `${SITE}/images/og-image.jpg`,
     datePublished: post.date,
-    dateModified: post.date,
+    dateModified: updated,
+    wordCount: post.wordCount,
     author: {
       '@type': 'Organization',
       name: post.author,
+      url: `${SITE}/about-us`,
     },
-    publisher: {
-      '@type': 'Organization',
-      name: 'Assignment Solution',
-      url: 'https://www.assignmentsolution.online/',
-    },
-    mainEntityOfPage: {
-      '@type': 'WebPage',
-      '@id': `https://www.assignmentsolution.online/blogs/${post.slug}`,
-    },
+    publisher: { '@id': ORG_ID },
+    mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE}${path}` },
   }
 
   return (
     <>
       <Seo
         title={post.seoTitle || post.title}
-        description={post.excerpt}
-        path={`/blogs/${post.slug}`}
-      />
-
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(articleSchema).replace(/</g, '\\u003c'),
-        }}
+        description={description}
+        path={path}
+        schema={[
+          articleSchema,
+          breadcrumbs([
+            { name: 'Blog', path: '/blogs' },
+            { name: post.title, path },
+          ]),
+          faqPage(post.faqs),
+        ]}
       />
 
       <PageHeader
@@ -124,20 +126,20 @@ export default function BlogPostPage() {
           <span>·</span>
           <time dateTime={post.date}>{formatDate(post.date)}</time>
 
+          {updated !== post.date && (
+            <>
+              <span>·</span>
+              <span>
+                Updated <time dateTime={updated}>{formatDate(updated)}</time>
+              </span>
+            </>
+          )}
+
           <span>·</span>
           <span>{post.readTime}</span>
         </div>
 
-        <div className="mt-8 space-y-5">
-          {post.content.map((para, i) => (
-            <p
-              key={i}
-              className="text-[16px] leading-[1.8] text-ink-700"
-            >
-              {para}
-            </p>
-          ))}
-        </div>
+        <ArticleBody sections={post.sections} faqs={post.faqs} />
 
         <div className="mt-12 rounded-2xl border border-mist-200 bg-mist-50 p-6 sm:p-8">
           <h2 className="font-heading text-xl font-semibold text-ink-950">
