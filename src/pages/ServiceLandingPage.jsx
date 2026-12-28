@@ -4,8 +4,10 @@ import { motion } from 'framer-motion'
 import { Check, ArrowUpRight } from 'lucide-react'
 import Seo from '../components/Seo'
 import Accordion from '../components/Accordion'
+import { ArticleSections } from '../components/ArticleBody'
 import { SITE, ORG_ID, breadcrumbs, faqPage } from '../utils/schema'
 import { getServiceBySlug, allServiceEntries } from '../data/servicesContent'
+import { serviceGuides } from '../data/serviceGuides'
 import { img, servicePhotos } from '../data/images'
 
 export default function ServiceLandingPage() {
@@ -42,14 +44,17 @@ export default function ServiceLandingPage() {
     )
   }
 
-  const related = allServiceEntries
-    .filter(
-      (item) =>
-        item.category === service.category &&
-        item.slug !== service.slug
-    )
-    .slice(0, 3)
-
+  const guide = serviceGuides[service.slug]
+  const faqs = guide?.faqs ?? service.faqs
+  const related = guide
+    ? guide.related.map(getServiceBySlug)
+    : allServiceEntries
+        .filter(
+          (item) =>
+            item.category === service.category &&
+            item.slug !== service.slug
+        )
+        .slice(0, 3)
 
   return (
     <>
@@ -73,7 +78,7 @@ export default function ServiceLandingPage() {
             { name: 'Services', path: '/services' },
             { name: service.title, path: `/${service.slug}` },
           ]),
-          faqPage(service.faqs),
+          faqPage(faqs),
         ]}
       />
 
@@ -109,11 +114,11 @@ export default function ServiceLandingPage() {
                 }}
                 className="max-w-[16ch] font-heading text-[2.1rem] font-extrabold leading-tight tracking-tight text-white md:text-[2.6rem]"
               >
-                {service.hero}
+                {guide?.heading ?? service.hero}
               </motion.h1>
 
               <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-white/70">
-                {service.intro}
+                {guide?.intro ?? service.intro}
               </p>
 
               <div className="mt-8 flex flex-wrap gap-3">
@@ -141,17 +146,16 @@ export default function ServiceLandingPage() {
               </span>
 
               <h2 className="mt-4 font-heading text-2xl font-bold text-ink-950">
-                Develop your skills with the right guidance
+                {guide?.asideHeading ?? 'Develop your skills with the right guidance'}
               </h2>
 
               <p className="mt-4 text-sm leading-relaxed text-ink-600">
-                Every learner has different goals. Explore the available
-                support, understand the process, and choose the learning
-                guidance that suits your needs.
+                {guide?.asideText ??
+                  'Every learner has different goals. Explore the available support, understand the process, and choose the learning guidance that suits your needs.'}
               </p>
 
               <ul className="mt-7 space-y-4">
-                {service.benefits.slice(0, 3).map((benefit) => (
+                {(guide?.highlights ?? service.benefits.slice(0, 3)).map((benefit) => (
                   <li key={benefit} className="flex gap-3">
                     <Check className="h-5 w-5 shrink-0 text-brass-600" />
                     <span className="text-sm text-ink-700">
@@ -165,88 +169,96 @@ export default function ServiceLandingPage() {
         </div>
       </section>
 
-      {/* Service benefits */}
-      <section className="mx-auto max-w-6xl px-5 py-16 sm:px-6 sm:py-20 lg:px-8">
-        <div className="max-w-2xl">
-          <p className="text-xs font-bold uppercase tracking-widest text-brass-600">
-            How we support learning
-          </p>
-
-          <h2 className="mt-3 font-heading text-2xl font-semibold tracking-tight text-ink-950 sm:text-3xl">
-            Support designed around {service.title.toLowerCase()}
-          </h2>
-
-          <p className="mt-3 text-[15px] leading-relaxed text-ink-600">
-            Our approach focuses on helping learners understand concepts,
-            develop independent skills, and improve their own work.
-          </p>
+      {guide ? (
+        <div className="mx-auto max-w-3xl px-5 pb-16 pt-4 sm:px-6 sm:pb-20 sm:pt-8 lg:px-8">
+          <ArticleSections sections={guide.sections} />
         </div>
+      ) : (
+        <>
+          {/* Service benefits */}
+          <section className="mx-auto max-w-6xl px-5 py-16 sm:px-6 sm:py-20 lg:px-8">
+            <div className="max-w-2xl">
+              <p className="text-xs font-bold uppercase tracking-widest text-brass-600">
+                How we support learning
+              </p>
 
-        <div className="mt-8 grid gap-4 md:grid-cols-3">
-          {service.benefits.map((benefit) => (
-            <div
-              key={benefit}
-              className="flex gap-3 border border-mist-200 bg-mist-50/60 p-6"
-            >
-              <Check className="mt-0.5 h-5 w-5 shrink-0 text-brass-600" />
+              <h2 className="mt-3 font-heading text-2xl font-semibold tracking-tight text-ink-950 sm:text-3xl">
+                Support designed around {service.title.toLowerCase()}
+              </h2>
 
-              <span className="text-sm leading-relaxed text-ink-700">
-                {benefit}
-              </span>
+              <p className="mt-3 text-[15px] leading-relaxed text-ink-600">
+                Our approach focuses on helping learners understand concepts,
+                develop independent skills, and improve their own work.
+              </p>
             </div>
-          ))}
-        </div>
-      </section>
 
-      {/* Learning approach */}
-      <section className="border-y border-mist-200 bg-mist-50 py-16 sm:py-20">
-        <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-2xl text-center">
-            <h2 className="font-heading text-2xl font-semibold text-ink-950 sm:text-3xl">
-              A focus on independent learning
-            </h2>
+            <div className="mt-8 grid gap-4 md:grid-cols-3">
+              {service.benefits.map((benefit) => (
+                <div
+                  key={benefit}
+                  className="flex gap-3 border border-mist-200 bg-mist-50/60 p-6"
+                >
+                  <Check className="mt-0.5 h-5 w-5 shrink-0 text-brass-600" />
 
-            <p className="mt-4 text-sm leading-relaxed text-ink-600">
-              Educational support should help you build knowledge and
-              confidence. Our learning approach emphasises understanding,
-              constructive feedback, and your own academic development.
-            </p>
-          </div>
+                  <span className="text-sm leading-relaxed text-ink-700">
+                    {benefit}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </section>
 
-          <div className="mt-10 grid gap-5 md:grid-cols-3">
-            {[
-              {
-                title: 'Understand',
-                description:
-                  'Develop a clearer understanding of concepts, methods, and subject requirements.',
-              },
-              {
-                title: 'Practise',
-                description:
-                  'Build skills through independent practice, explanations, and constructive feedback.',
-              },
-              {
-                title: 'Improve',
-                description:
-                  'Apply what you learn to strengthen your own knowledge and work.',
-              },
-            ].map((item) => (
-              <div
-                key={item.title}
-                className="rounded-2xl border border-mist-200 bg-white p-6"
-              >
-                <h3 className="font-heading text-lg font-semibold text-ink-950">
-                  {item.title}
-                </h3>
+          {/* Learning approach */}
+          <section className="border-y border-mist-200 bg-mist-50 py-16 sm:py-20">
+            <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
+              <div className="mx-auto max-w-2xl text-center">
+                <h2 className="font-heading text-2xl font-semibold text-ink-950 sm:text-3xl">
+                  A focus on independent learning
+                </h2>
 
-                <p className="mt-2 text-sm leading-relaxed text-ink-600">
-                  {item.description}
+                <p className="mt-4 text-sm leading-relaxed text-ink-600">
+                  Educational support should help you build knowledge and
+                  confidence. Our learning approach emphasises understanding,
+                  constructive feedback, and your own academic development.
                 </p>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
+
+              <div className="mt-10 grid gap-5 md:grid-cols-3">
+                {[
+                  {
+                    title: 'Understand',
+                    description:
+                      'Develop a clearer understanding of concepts, methods, and subject requirements.',
+                  },
+                  {
+                    title: 'Practise',
+                    description:
+                      'Build skills through independent practice, explanations, and constructive feedback.',
+                  },
+                  {
+                    title: 'Improve',
+                    description:
+                      'Apply what you learn to strengthen your own knowledge and work.',
+                  },
+                ].map((item) => (
+                  <div
+                    key={item.title}
+                    className="rounded-2xl border border-mist-200 bg-white p-6"
+                  >
+                    <h3 className="font-heading text-lg font-semibold text-ink-950">
+                      {item.title}
+                    </h3>
+
+                    <p className="mt-2 text-sm leading-relaxed text-ink-600">
+                      {item.description}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+        </>
+      )}
 
       {/* Related services and FAQ */}
       <section className="mx-auto max-w-6xl px-5 py-16 sm:px-6 sm:py-20 lg:px-8">
@@ -303,7 +315,7 @@ export default function ServiceLandingPage() {
               Frequently asked questions
             </h2>
 
-            <Accordion items={service.faqs} />
+            <Accordion items={faqs} />
           </div>
         </div>
       </section>
@@ -312,12 +324,13 @@ export default function ServiceLandingPage() {
       <section className="bg-ink-950 px-5 py-16 text-center sm:py-20">
         <div className="mx-auto max-w-2xl">
           <h2 className="font-heading text-2xl font-bold text-white sm:text-3xl">
-            Have questions about {service.title.toLowerCase()}?
+            {guide?.cta.heading ??
+              `Have questions about ${service.title.toLowerCase()}?`}
           </h2>
 
           <p className="mt-4 text-sm leading-relaxed text-white/65">
-            Contact our team to discuss your learning goals and find out
-            whether suitable educational support is available.
+            {guide?.cta.text ??
+              'Contact our team to discuss your learning goals and find out whether suitable educational support is available.'}
           </p>
 
           <Link

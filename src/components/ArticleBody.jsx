@@ -120,6 +120,25 @@ function Block({ block, label }) {
 const headingClass =
   'scroll-mt-28 font-heading text-2xl font-semibold leading-snug tracking-tight text-ink-950'
 
+export function ArticleSections({ sections }) {
+  return (
+    <>
+      {sections.map((section) => (
+        <section key={section.id} className="mt-12">
+          <h2 id={section.id} className={headingClass}>
+            {section.heading}
+          </h2>
+          <div className="mt-4 space-y-5">
+            {section.blocks.map((block, i) => (
+              <Block key={i} block={block} label={section.heading} />
+            ))}
+          </div>
+        </section>
+      ))}
+    </>
+  )
+}
+
 export default function ArticleBody({ sections, faqs }) {
   const toc = [
     ...sections.map((s) => ({ id: s.id, label: s.heading })),
@@ -144,18 +163,7 @@ export default function ArticleBody({ sections, faqs }) {
         </ol>
       </nav>
 
-      {sections.map((section) => (
-        <section key={section.id} className="mt-12">
-          <h2 id={section.id} className={headingClass}>
-            {section.heading}
-          </h2>
-          <div className="mt-4 space-y-5">
-            {section.blocks.map((block, i) => (
-              <Block key={i} block={block} label={section.heading} />
-            ))}
-          </div>
-        </section>
-      ))}
+      <ArticleSections sections={sections} />
 
       <section className="mt-12">
         <h2 id="faqs" className={headingClass}>
