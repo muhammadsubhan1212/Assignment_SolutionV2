@@ -33,7 +33,7 @@ export default function PrivacyPolicyPage() {
 
       <p>
         The chat assistant on this website is an AI. What you type in it is sent to our chat server and to an AI provider
-        (Groq, Cloudflare or OpenRouter) to write the answer. We do not save the conversation. If you ask to contact us, it may ask for your name, email and phone number. You can say no. They are used only to write the WhatsApp message that you send yourself. Please do not type
+        (Groq, Cloudflare or OpenRouter) to write the answer. We do not save the conversation unless you share contact details. If you ask to contact us, it may ask for your name, email and phone number. You can say no. If you share an email or phone number, it is emailed to our team together with the chat, so that we can reply to you. It is also used to write your WhatsApp message. Please do not type
         passwords, ID numbers or payment details in the chat.
       </p>
 
