@@ -32,6 +32,12 @@ export default function PrivacyPolicyPage() {
       </p>
 
       <p>
+        The chat assistant on this website is an AI. What you type in it is sent to our chat server and to an AI provider
+        (Groq, Cloudflare or OpenRouter) to write the answer. We do not save the conversation. Please do not type
+        passwords, ID numbers or payment details in the chat.
+      </p>
+
+      <p>
         Payment providers may process transaction data under their own policies. Contact {brand.email} for privacy
         requests.
       </p>

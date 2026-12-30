@@ -8,6 +8,7 @@ export const brand = {
   phone2: '+92 319 6869553',
   phone2Tel: '+923196869553',
   whatsapp: '923122264055',
+  whatsappTechnical: '923196869553',
   copyrightYears: `2024–${new Date().getFullYear()}`,
   domain: 'www.assignmentsolution.online',
 }

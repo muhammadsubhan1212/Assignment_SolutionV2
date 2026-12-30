@@ -1,13 +1,16 @@
 import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { MessageCircle, X, Send } from 'lucide-react'
 import { brand } from '../data/brand'
-import { getSmartReply } from '../utils/smartReply'
+import { getSmartReply, whatsappOptions } from '../utils/smartReply'
+
+const SUGGESTIONS = ['What can you help me with?', 'How much does it cost?', 'My deadline is close']
 
 export default function LiveChatWidget() {
   const [open, setOpen] = useState(false)
   const [messages, setMessages] = useState([
-    { from: 'agent', text: `Hi — how can ${brand.name} help with your assignment today?` },
+    { from: 'agent', text: `Hi! I'm the ${brand.name} AI assistant. What are you working on?` },
   ])
   const [input, setInput] = useState('')
   const [typing, setTyping] = useState(false)
@@ -32,19 +35,21 @@ export default function LiveChatWidget() {
     }
   }, [open])
 
-  const send = (e) => {
-    e.preventDefault()
-    const text = input.trim()
-    if (!text) return
-    setMessages((m) => [...m, { from: 'user', text }])
+  const ask = async (question) => {
+    const text = question.trim()
+    if (!text || typing) return
+    const next = [...messages, { from: 'user', text }]
+    setMessages(next)
     setInput('')
     setTyping(true)
-    const reply = getSmartReply(text, brand)
-    const thinkTime = 600 + Math.min(reply.length * 12, 1200)
-    setTimeout(() => {
-      setTyping(false)
-      setMessages((m) => [...m, { from: 'agent', text: reply }])
-    }, thinkTime)
+    const reply = await getSmartReply(next)
+    setTyping(false)
+    setMessages((m) => [...m, { from: 'agent', ...reply }])
+  }
+
+  const send = (e) => {
+    e.preventDefault()
+    ask(input)
   }
 
   return (
@@ -86,7 +91,7 @@ export default function LiveChatWidget() {
               <div className="min-w-0 flex-1">
                 <p className="text-[13px] font-semibold tracking-tight text-white">{brand.name}</p>
                 <p className="flex items-center gap-1.5 text-[11px] text-white/50">
-                  <span className="h-1.5 w-1.5 rounded-full bg-brass-400" /> Smart assistant · replies instantly
+                  <span className="h-1.5 w-1.5 rounded-full bg-brass-400" /> AI assistant · replies in seconds
                 </p>
               </div>
               <button
@@ -99,11 +104,11 @@ export default function LiveChatWidget() {
               </button>
             </div>
 
-            <div ref={scrollRef} className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto bg-mist-50 px-4 py-4 sm:max-h-80">
+            <div ref={scrollRef} role="log" aria-live="polite" className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto bg-mist-50 px-4 py-4 sm:max-h-80">
               {messages.map((m, i) => (
-                <div key={i} className={`flex ${m.from === 'user' ? 'justify-end' : 'justify-start'}`}>
+                <div key={i} className={`flex flex-col gap-2 ${m.from === 'user' ? 'items-end' : 'items-start'}`}>
                   <div
-                    className={`max-w-[80%] px-3.5 py-2.5 text-[13px] leading-relaxed ${
+                    className={`max-w-[85%] whitespace-pre-line break-words px-3.5 py-2.5 text-[13px] leading-relaxed ${
                       m.from === 'user'
                         ? 'bg-ink-950 text-white'
                         : 'border border-mist-200 bg-white text-ink-700'
@@ -111,8 +116,38 @@ export default function LiveChatWidget() {
                   >
                     {m.text}
                   </div>
+                  {m.page && (
+                    <Link to={m.page.path} onClick={() => setOpen(false)} className="text-[13px] font-semibold text-ink-950 underline underline-offset-2">
+                      {m.page.label}
+                    </Link>
+                  )}
+                  {m.whatsapp && (
+                    <div className="flex flex-col items-start gap-2">
+                      <span className="text-[12px] text-ink-500">Continue on WhatsApp</span>
+                      {whatsappOptions(messages, m.whatsapp).map((w, n) => (
+                        <a
+                          key={w.id}
+                          href={w.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={`rounded-full border border-[#0f7a3d] px-4 py-2.5 text-[13px] font-semibold transition-colors ${n === 0 ? 'bg-[#0f7a3d] text-white hover:bg-[#0b6231]' : 'bg-white text-[#0f7a3d] hover:bg-mist-100'}`}
+                        >
+                          {w.label}
+                        </a>
+                      ))}
+                    </div>
+                  )}
                 </div>
               ))}
+              {messages.length === 1 && (
+                <div className="flex flex-wrap gap-2">
+                  {SUGGESTIONS.map((s) => (
+                    <button key={s} type="button" onClick={() => ask(s)} className="rounded-full border border-mist-200 bg-white px-3 py-2 text-[12.5px] font-medium text-ink-700 transition-colors hover:border-ink-400">
+                      {s}
+                    </button>
+                  ))}
+                </div>
+              )}
               {typing && (
                 <div className="flex justify-start">
                   <div className="flex items-center gap-1 border border-mist-200 bg-white px-4 py-3">
@@ -131,6 +166,8 @@ export default function LiveChatWidget() {
 
             <form onSubmit={send} className="flex items-center gap-2 border-t border-mist-100 bg-white p-3">
               <input
+                aria-label="Your message"
+                maxLength={1000}
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Type a message…"
@@ -138,12 +175,23 @@ export default function LiveChatWidget() {
               />
               <button
                 type="submit"
-                className="flex h-9 w-9 shrink-0 items-center justify-center bg-ink-950 text-brass-300 transition-colors hover:bg-ink-800"
+                disabled={typing || !input.trim()}
+                className="flex h-10 w-10 shrink-0 items-center justify-center bg-ink-950 text-brass-300 transition-colors hover:bg-ink-800 disabled:opacity-40"
                 aria-label="Send message"
               >
                 <Send size={15} />
               </button>
             </form>
+            <p className="bg-white px-4 pb-3 text-[11px] leading-snug text-ink-500">
+              AI can make mistakes. Don&apos;t share passwords or ID numbers.{' '}
+              WhatsApp a person:{' '}
+              {whatsappOptions(messages).map((w, n) => (
+                <span key={w.id}>
+                  {n > 0 && ' or '}
+                  <a href={w.href} target="_blank" rel="noopener noreferrer" className="font-semibold underline">{w.label}</a>
+                </span>
+              ))}
+            </p>
           </motion.div>
         )}
       </AnimatePresence>
