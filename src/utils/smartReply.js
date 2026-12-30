@@ -13,7 +13,7 @@ export async function getSmartReply(messages, retry = true) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         site: 'assignment-solution',
-        messages: messages.slice(-10).map((m) => ({ role: m.from === 'user' ? 'user' : 'assistant', content: m.text })),
+        messages: messages.slice(-30).map((m) => ({ role: m.from === 'user' ? 'user' : 'assistant', content: m.text })),
       }),
       signal: AbortSignal.timeout(30000),
     })
@@ -22,6 +22,7 @@ export async function getSmartReply(messages, retry = true) {
     return {
       text: data.reply,
       whatsapp: data.whatsapp,
+      message: data.message,
       page: data.page && { label: data.page.label, path: new URL(data.page.url).pathname },
     }
   } catch {
@@ -33,10 +34,10 @@ export async function getSmartReply(messages, retry = true) {
   }
 }
 
-/** Both WhatsApp numbers, the better one for this chat first, with what the visitor already typed. */
-export function whatsappOptions(messages, first = 'sales') {
+/** Both WhatsApp numbers, the better one for this chat first, with a message that is already written from the chat. */
+export function whatsappOptions(messages, first = 'sales', message = '') {
   const asked = messages.filter((m) => m.from === 'user').map((m) => m.text).join(' / ').slice(0, 400)
-  const text = asked ? `Hi, I was chatting on your website. ${asked}` : 'Hi, I would like some help with my studies.'
+  const text = message || (asked ? `Hi, I was chatting on your website. ${asked}` : 'Hi, I would like some help with my studies.')
   const link = (number) => `https://wa.me/${number}?text=${encodeURIComponent(text)}`
   const options = [
     { id: 'sales', label: 'Quotes and support', href: link(brand.whatsapp) },

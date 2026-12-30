@@ -124,7 +124,7 @@ export default function LiveChatWidget() {
                   {m.whatsapp && (
                     <div className="flex flex-col items-start gap-2">
                       <span className="text-[12px] text-ink-500">Continue on WhatsApp</span>
-                      {whatsappOptions(messages, m.whatsapp).map((w, n) => (
+                      {whatsappOptions(messages, m.whatsapp, m.message).map((w, n) => (
                         <a
                           key={w.id}
                           href={w.href}
@@ -183,14 +183,7 @@ export default function LiveChatWidget() {
               </button>
             </form>
             <p className="bg-white px-4 pb-3 text-[11px] leading-snug text-ink-500">
-              AI can make mistakes. Don&apos;t share passwords or ID numbers.{' '}
-              WhatsApp a person:{' '}
-              {whatsappOptions(messages).map((w, n) => (
-                <span key={w.id}>
-                  {n > 0 && ' or '}
-                  <a href={w.href} target="_blank" rel="noopener noreferrer" className="font-semibold underline">{w.label}</a>
-                </span>
-              ))}
+              AI can make mistakes. Don&apos;t share passwords or ID numbers.
             </p>
           </motion.div>
         )}
