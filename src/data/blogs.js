@@ -439,7 +439,7 @@ export const blogPosts = [
               'Read the list once for punctuation only, one source type at a time.',
             ],
           },
-          { p: 'For source types not covered here, go to the publishers of the styles: [APA Style](https://apastyle.apa.org/style-grammar-guidelines/references/examples/journal-article-references), the [MLA Style Center](https://style.mla.org/works-cited/citations-by-format/), the [Chicago citation guide](https://www.chicagomanualofstyle.org/tools_citationguide.html) and [Cite Them Right](https://www.citethemrightonline.com/).' },
+          { p: 'For more APA patterns, see our [APA 7 referencing guide](/blogs/apa-7-referencing-guide), which has 30 examples. For other styles and source types, go to the publishers of the styles: [APA Style](https://apastyle.apa.org/style-grammar-guidelines/references/examples/journal-article-references), the [MLA Style Center](https://style.mla.org/works-cited/citations-by-format/), the [Chicago citation guide](https://www.chicagomanualofstyle.org/tools_citationguide.html) and [Cite Them Right](https://www.citethemrightonline.com/).' },
           { p: 'If you would like someone to check your own reference list, see our [referencing and formatting](/referencing-formatting) support. For a final language check at the same time, see [academic proofreading](/academic-proofreading).' },
         ],
       },
@@ -449,6 +449,219 @@ export const blogPosts = [
       { q: 'What is the difference between a reference list and a bibliography?', a: 'A reference list contains only the sources you cited in the text. A bibliography can also include works you read but did not cite. Usage varies, and Chicago calls its list a bibliography, so check what your brief asks for.' },
       { q: 'Do I need a page number when I paraphrase?', a: 'It depends on the style. APA requires a page number for direct quotations and treats it as optional for paraphrases. MLA normally gives the page for both when the source has page numbers. Many Harvard guides recommend one when you refer to a specific passage.' },
       { q: 'How do I cite a source with no date?', a: 'APA uses "n.d." in place of the year, and many Harvard guides write "no date". In MLA you can leave the date out and add the date you accessed the page. Check first that the date is not simply at the bottom of the page.' },
+    ],
+  },
+  {
+    slug: 'apa-7-referencing-guide',
+    title: 'APA 7 Referencing Guide With 30 Examples',
+    seoTitle: 'APA 7 Referencing Guide With 30 Examples',
+    seoDescription:
+      'See 30 APA 7 examples: in-text citations, journal articles, books, web pages, reports, theses, videos and AI chats, plus what to do when details are missing.',
+    date: '2026-12-30',
+    category: 'Referencing',
+    author: 'Assignment Solution Editorial',
+    excerpt:
+      'Thirty numbered APA 7 patterns for citations and reference list entries, with rules for missing authors, dates and DOIs.',
+    sections: [
+      {
+        id: 'how-apa-7-works',
+        heading: 'How does APA 7 referencing work?',
+        blocks: [
+          { p: 'APA 7 uses two linked parts. A short citation in the text gives the author and year, such as (Malik, 2021), and a full entry in the reference list tells the reader how to find that source. Every work you cite needs both parts, except personal communications such as private emails, which appear only in the text.' },
+          { p: 'Almost every entry answers four questions in the same order: who made it, when, what it is called and where it can be found. Once you can see those four parts, you can build an entry for a source that no guide lists.' },
+          {
+            table: {
+              head: ['Part', 'What to write', 'Example'],
+              rows: [
+                ['Author', 'Surname, then initials, or the name of the organisation', 'Malik, O.'],
+                ['Date', 'Year in brackets, with the month and day for web pages, news, videos and posts', '(2021).'],
+                ['Title', 'Sentence case: capitals for the first word, the first word after a colon, and names', '*Writing for university*.'],
+                ['Source', 'Publisher, journal or website, then the DOI or URL', 'Northgate Press.'],
+              ],
+            },
+          },
+          { p: 'We made up all the sources in this guide so that the patterns are easy to compare. Copy the pattern, not the source. The letters “xxxxx” stand for the rest of a real DOI, and example.com stands for a real web address.' },
+        ],
+      },
+      {
+        id: 'in-text-citations',
+        heading: 'How do you write in-text citations in APA 7?',
+        blocks: [
+          { p: 'Put the author\'s surname and the year in brackets, separated by a comma, or name the author in your sentence and put only the year in brackets. Use both names for two authors and “et al.” for three or more. Add a page number whenever you quote the exact words of a source.' },
+          {
+            table: {
+              head: ['Example', 'In brackets', 'In your sentence'],
+              rows: [
+                ['1. One author', '(Malik, 2021)', 'Malik (2021) argued that…'],
+                ['2. Two authors', '(Khan & Reed, 2023)', 'Khan and Reed (2023) found that…'],
+                ['3. Three or more authors', '(Osei et al., 2024)', 'Osei et al. (2024) reported that…'],
+                ['4. Organisation with a short name', 'First time: (Northgate Study Council [NSC], 2022). After that: (NSC, 2022)', 'First time: The Northgate Study Council (NSC, 2022) advised that…'],
+                ['5. Direct quotation', '“Plan the paragraph before the sentence” (Malik, 2021, p. 14)', 'Malik (2021) told students to “plan the paragraph before the sentence” (p. 14)'],
+                ['6. Source quoted in another source', '(Reed, 1998, as cited in Khan, 2022)', 'Reed (1998, as cited in Khan, 2022) suggested that…'],
+              ],
+            },
+          },
+          { p: 'Notice the small change in example 2. APA uses “&” inside brackets and “and” in your own sentence. In example 6, only Khan goes in the reference list, because that is the work you read. If you can get hold of the original, read it and cite it directly.' },
+          { p: 'A quotation of 40 words or more goes in an indented block without quotation marks. To cite several works at once, put them in alphabetical order with semicolons between them: (Khan & Reed, 2023; Malik, 2021).' },
+        ],
+      },
+      {
+        id: 'articles',
+        heading: 'How do you reference journal, magazine and newspaper articles?',
+        blocks: [
+          { p: 'Give the authors, date, article title, publication name, volume, issue, pages and DOI. The article title is in plain text and sentence case. The name of the journal, magazine or newspaper is in italics and keeps its capitals. The volume number is in italics too, but the issue number in brackets is not.' },
+          {
+            table: {
+              head: ['Example', 'Reference list entry', 'In the text'],
+              rows: [
+                ['7. Journal article with a DOI', 'Khan, S., & Reed, D. (2023). Sleep and exam revision in first-year students. *Journal of Study Skills*, *12*(3), 45–60. https://doi.org/xxxxx', '(Khan & Reed, 2023)'],
+                ['8. Journal article with an article number', 'Osei, K., Lind, M., & Farooq, A. (2024). Peer feedback in large classes. *Learning Research Online*, *8*(1), Article 104. https://doi.org/xxxxx', '(Osei et al., 2024)'],
+                ['9. Journal article without a DOI', 'Grant, P. (2015). Note-taking by hand. *Classroom Review*, *31*(2), 12–19.', '(Grant, 2015)'],
+                ['10. Magazine article', 'Lind, M. (2022, April). The return of the study group. *Campus Monthly*, *40*(4), 22–25.', '(Lind, 2022)'],
+                ['11. Newspaper article online', 'Byrne, L. (2024, May 9). Libraries open later for exam season. *The Northgate Times*. https://www.example.com/libraries-exam-season', '(Byrne, 2024)'],
+              ],
+            },
+          },
+          { p: 'If you read example 9 in a library database, end the entry after the page numbers. Database names and links are normally left out, because other readers may not be able to open them. When an article has up to 20 authors, list every one in the entry, even though the citation in the text uses “et al.”' },
+        ],
+      },
+      {
+        id: 'books',
+        heading: 'How do you reference books and chapters?',
+        blocks: [
+          { p: 'For a whole book, give the author, year, title in italics and publisher. Add the edition in brackets if it is not the first, and a DOI if there is one. For a chapter in an edited book, start with the person who wrote the chapter, then name the editors, the book and the chapter\'s pages.' },
+          {
+            table: {
+              head: ['Example', 'Reference list entry', 'In the text'],
+              rows: [
+                ['12. Book', 'Farooq, A. (2019). *Reading research with confidence*. Northgate Press.', '(Farooq, 2019)'],
+                ['13. Later edition', 'Malik, O. (2021). *Writing for university* (2nd ed.). Northgate Press.', '(Malik, 2021)'],
+                ['14. Edited book', 'Grant, P., & Osei, K. (Eds.). (2020). *Teaching first-year students*. Harbour Academic.', '(Grant & Osei, 2020)'],
+                ['15. Chapter in an edited book', 'Lind, M. (2020). Feedback that students use. In P. Grant & K. Osei (Eds.), *Teaching first-year students* (pp. 88–104). Harbour Academic.', '(Lind, 2020)'],
+                ['16. Translated book', 'Rossi, E. (2018). *The quiet classroom* (L. Byrne, Trans.). Northgate Press. (Original work published 1962)', '(Rossi, 1962/2018)'],
+              ],
+            },
+          },
+          { p: 'APA 7 does not ask for the place of publication, so “London: Northgate Press” is a habit from older guides. In example 15 the editors\' initials come before their surnames, which is the opposite of the author position. That switch is easy to miss.' },
+        ],
+      },
+      {
+        id: 'web-pages',
+        heading: 'How do you reference a website in APA 7?',
+        blocks: [
+          { p: 'Reference the page you used, not the whole website. Give the author, the full date, the page title in italics, the site name and the URL. Leave out the site name when it is the same as the author. Do not write “Available at”, and do not put a full stop after the link.' },
+          {
+            table: {
+              head: ['Example', 'Reference list entry', 'In the text'],
+              rows: [
+                ['17. Page with a named author', 'Patel, R. (2023, September 14). *How to read a marking rubric*. Study Desk. https://www.example.com/marking-rubric', '(Patel, 2023)'],
+                ['18. Page by an organisation', 'Northgate University Library. (2024, March 5). *How to plan a literature search*. https://www.example.com/literature-search', '(Northgate University Library, 2024)'],
+                ['19. Page with no date', 'Northgate Study Council. (n.d.). *Preparing for a viva*. https://www.example.com/viva', '(Northgate Study Council, n.d.)'],
+                ['20. Page with no author', '*How revision timetables work*. (2022, January 10). Study Desk. https://www.example.com/timetables', '(*How Revision Timetables Work*, 2022)'],
+              ],
+            },
+          },
+          { p: 'In example 20 the title moves into the author\'s place. It is in sentence case in the list and title case in the text. Before you decide that a page has no author, check whether the organisation that runs the site is responsible for it. If so, the organisation is the author.' },
+          { p: 'You only need a retrieval date when a page is meant to change and is not archived, such as a live statistics page. In that case write “Retrieved December 30, 2026, from” before the URL.' },
+        ],
+      },
+      {
+        id: 'reports-theses-data',
+        heading: 'How do you reference reports, theses, conference papers and data?',
+        blocks: [
+          { p: 'Treat these as works that stand alone, so the title is in italics. For theses, conference papers and data sets, add a short description in square brackets after the title to say what the source is. Then give the publisher, university, database or conference, followed by a DOI or URL if there is one.' },
+          {
+            table: {
+              head: ['Example', 'Reference list entry', 'In the text'],
+              rows: [
+                ['21. Report by an organisation', 'Northgate Study Council. (2022). *Student study habits: Annual report 2022*. https://www.example.com/annual-report-2022', '(Northgate Study Council, 2022)'],
+                ['22. Doctoral thesis from a database', 'Osei, K. (2021). *Group work in online degrees* (Publication No. 0000000) [Doctoral dissertation, Northgate University]. ProQuest Dissertations and Theses Global.', '(Osei, 2021)'],
+                ['23. Unpublished master\'s thesis', 'Byrne, L. (2020). *Reading habits of part-time students* [Unpublished master\'s thesis]. Northgate University.', '(Byrne, 2020)'],
+                ['24. Conference paper presented', 'Farooq, A., & Grant, P. (2023, June 14–16). *Teaching statistics without fear* [Paper presentation]. Northgate Teaching Conference, Leeds, United Kingdom.', '(Farooq & Grant, 2023)'],
+                ['25. Data set', 'Northgate Study Council. (2023). *Library visits by month, 2018–2022* (Version 2) [Data set]. https://doi.org/xxxxx', '(Northgate Study Council, 2023)'],
+              ],
+            },
+          },
+          { p: 'If a report names individual people as its authors, put them first and give the organisation as the publisher. Example 24 is for a talk or paper presented at an event. A conference paper published in a journal follows the article pattern, and one published as a chapter in a book follows example 15.' },
+        ],
+      },
+      {
+        id: 'video-social-ai',
+        heading: 'How do you reference videos, podcasts, social media and AI tools?',
+        blocks: [
+          { p: 'Start with the person or account responsible, add the full date, then say what the source is in square brackets, such as [Video] or [Film]. The platform or production company follows. For a video, the author is whoever uploaded it, even if someone else is speaking.' },
+          {
+            table: {
+              head: ['Example', 'Reference list entry', 'In the text'],
+              rows: [
+                ['26. YouTube video', 'Study Desk. (2024, February 2). *Five ways to start an essay* [Video]. YouTube. https://www.example.com/video', '(Study Desk, 2024)'],
+                ['27. Podcast episode', 'Patel, R. (Host). (2023, October 3). Beating exam nerves (No. 12) [Audio podcast episode]. In *The study hour*. Study Desk. https://www.example.com/podcast', '(Patel, 2023)'],
+                ['28. Film', 'Rossi, E. (Director). (2017). *The last lecture hall* [Film]. Harbour Pictures.', '(Rossi, 2017)'],
+                ['29. Social media post', 'Northgate University Library [@northgatelib]. (2024, May 1). *We are open until midnight during exams* [Post]. X. https://www.example.com/post', '(Northgate University Library, 2024)'],
+                ['30. AI chat', 'OpenAI. (2026, October 8). *Revision plan for statistics* [Generative AI chat]. ChatGPT. https://www.example.com/shared-chat', '(OpenAI, 2026)'],
+              ],
+            },
+          },
+          { p: 'For a social media post, use up to the first 20 words as the title. For a quotation from a video or podcast, give a time instead of a page number: (Study Desk, 2024, 1:35).' },
+          { p: 'Example 30 follows the format APA published in 2025. Many older guides show an earlier version with “[Large language model]”. A correct reference does not mean that you were allowed to use the tool, so check your university\'s AI policy first. Do not use an AI answer as proof of a fact. Find the original source, read it and cite that.' },
+        ],
+      },
+      {
+        id: 'missing-details',
+        heading: 'What do you do when author, date or page details are missing?',
+        blocks: [
+          { p: 'Look again before you leave anything out, because the detail is often in the page footer, the “About” page or the PDF version. If it really is missing, APA has a set replacement for each part. Never guess a date or invent an author to make an entry look complete.' },
+          {
+            table: {
+              head: ['What is missing', 'In the reference list', 'In the text'],
+              rows: [
+                ['Author', 'Move the title to the author\'s place', 'Use the title and the year'],
+                ['Date', 'Write (n.d.)', '(Patel, n.d.)'],
+                ['Title', 'Describe the work in square brackets', 'Author and year as usual'],
+                ['DOI', 'Use a working URL, or stop after the pages if you used a library database', 'No change'],
+                ['Page numbers for a quotation', 'No change', 'Give the paragraph or section: (Patel, 2023, para. 4)'],
+              ],
+            },
+          },
+          { p: 'Sometimes two works look the same in the text. If one author has two works from the same year, add letters: (Patel, 2023a) and (Patel, 2023b). Use the same letters after the year in the list.' },
+        ],
+      },
+      {
+        id: 'reference-list-format',
+        heading: 'How do you format an APA 7 reference list?',
+        blocks: [
+          { p: 'Start the list on a new page after your text, with the word “References” in bold and centred at the top. Put entries in alphabetical order by the first author\'s surname, use double spacing, and give each entry a hanging indent of 0.5 inches (1.27 cm). Do not number the entries or group them by type.' },
+          {
+            example: {
+              title: 'Correcting a chapter entry',
+              lines: [
+                '**Before:** Lind, Maria. “Feedback That Students Use” in Teaching First-Year Students, Grant, P. and Osei, K. (2020) London: Harbour Academic, 88-104',
+                '**After:** Lind, M. (2020). Feedback that students use. In P. Grant & K. Osei (Eds.), *Teaching first-year students* (pp. 88–104). Harbour Academic.',
+                '**What changed:** an initial replaces the first name, the year follows the author, the quotation marks and place of publication are gone, both titles are in sentence case, only the book title is in italics, and the editors are labelled “Eds.”',
+              ],
+            },
+          },
+          { p: 'Use this order for a final check. It is quicker than reading each entry from start to finish, because you look for one kind of mistake at a time.' },
+          {
+            steps: [
+              'Match every citation in the text to an entry, and every entry to a citation.',
+              'Compare the spelling of names and the years in both places.',
+              'Check the titles for sentence case, then check the italics.',
+              'Click every DOI and link to make sure it opens the right source.',
+              'Check the alphabetical order and the hanging indent last.',
+            ],
+          },
+          { p: 'For source types not shown here, use the official [APA Style reference examples](https://apastyle.apa.org/style-grammar-guidelines/references/examples) or the free [Purdue OWL APA guide](https://owl.purdue.edu/owl/research_and_citation/apa_style/apa_formatting_and_style_guide/index.html). If your department\'s guide says something different, follow your department.' },
+          { p: 'Not sure that APA is the style you need? Our guide to [citation styles](/blogs/citation-styles-explained) compares it with MLA, Harvard and Chicago. If you want someone to check the entries in your own paper and explain the mistakes, see [referencing and formatting](/referencing-formatting) support.' },
+        ],
+      },
+    ],
+    faqs: [
+      { q: 'Is APA 7 still the current edition?', a: 'Yes. The seventh edition of the APA Publication Manual came out in 2019 and is still the current one as of December 2026. APA adds guidance for newer source types on its website, so check there for things like AI chats.' },
+      { q: 'Do I need a page number when I paraphrase in APA 7?', a: 'No, it is optional. APA requires a page number, or another locator such as a paragraph number, for direct quotations. For a paraphrase you can add one to help the reader find the passage in a long work, and some lecturers ask for it.' },
+      { q: 'How do I cite lecture slides in APA 7?', a: 'If your readers can open the slides, give the lecturer, the date, the title in italics, [PowerPoint slides], the site name and the URL. If only you have access, for example to your own notes, cite them in the text as a personal communication. It is usually better to find and cite the source that the lecturer used.' },
+      { q: 'What is the difference between APA 6 and APA 7?', a: 'APA 7 drops the place of publication, uses “et al.” from the first citation for three or more authors, lists up to 20 authors in an entry, and writes DOIs as full links. It also has a simpler title page for student papers.' },
+      { q: 'Can I use a citation generator for APA 7?', a: 'Yes, as a first draft, unless your university says otherwise. Check each entry against the source, especially capital letters, italics, missing authors and dates. The generator can only work with the details it is given.' },
     ],
   },
 ]

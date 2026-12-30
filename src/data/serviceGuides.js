@@ -36,7 +36,7 @@ export const serviceGuides = {
         heading: 'Who is this service for?',
         blocks: [
           { p: 'It suits students who have a finished or nearly finished draft and are unsure about the references or layout. That includes first-year students using a citation style for the first time, students moving between departments with different styles, and postgraduates with a long source list built up over many months.' },
-          { p: 'It also helps if a marker has written “check your referencing” on earlier work without saying what was wrong. Send that feedback with your draft. If you have not started writing yet, begin with our free [guide to citation styles](/blogs/citation-styles-explained), which shows the same source in four styles.' },
+          { p: 'It also helps if a marker has written “check your referencing” on earlier work without saying what was wrong. Send that feedback with your draft. If you have not started writing yet, begin with our free [guide to citation styles](/blogs/citation-styles-explained), which shows the same source in four styles, or our [APA 7 guide with 30 examples](/blogs/apa-7-referencing-guide).' },
         ],
       },
       {
