@@ -52,26 +52,60 @@ function table(rows) {
     .map(
       ([k, v]) => `
         <tr>
-          <td style="padding:10px 14px;border-bottom:1px solid #e4ebf0;color:#4d7089;font-size:13px;width:170px;vertical-align:top">${escapeHtml(k)}</td>
-          <td style="padding:10px 14px;border-bottom:1px solid #e4ebf0;color:#0c1620;font-size:14px;white-space:pre-wrap">${escapeHtml(v)}</td>
+          <td class="stack" style="padding:12px 0;border-bottom:1px solid #e4ebf0;color:#4d7089;font-size:12px;letter-spacing:.04em;text-transform:uppercase;width:132px;vertical-align:top">${escapeHtml(k)}</td>
+          <td class="stack" style="padding:12px 0;border-bottom:1px solid #e4ebf0;color:#0c1620;font-size:15px;line-height:1.5;font-weight:600;white-space:pre-wrap">${escapeHtml(v)}</td>
         </tr>`,
     )
     .join('')
-  return `<table cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;background:#fff;border:1px solid #e4ebf0;border-radius:12px;overflow:hidden">${body}</table>`
+  return `<table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse">${body}</table>`
 }
 
-function layout(title, intro, inner) {
-  return `<!doctype html><html><body style="margin:0;background:#f3f6f8;font-family:Segoe UI,Arial,sans-serif">
-  <div style="max-width:640px;margin:0 auto;padding:28px 16px">
-    <div style="background:#0c1620;border-radius:14px 14px 0 0;padding:22px 26px">
-      <div style="color:#ccae7f;font-size:12px;letter-spacing:2px;text-transform:uppercase">${BRAND}</div>
-      <div style="color:#fff;font-size:20px;font-weight:600;margin-top:6px">${escapeHtml(title)}</div>
-    </div>
-    <div style="background:#f7f8f7;border-radius:0 0 14px 14px;padding:22px 26px">
-      <p style="color:#324859;font-size:14px;line-height:1.6;margin:0 0 18px">${intro}</p>
-      ${inner}
-    </div>
-  </div></body></html>`
+function layout(title, intro, inner, cta = '') {
+  return `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>${escapeHtml(title)}</title>
+  <style>
+    @media only screen and (max-width:620px) {
+      .wrap { padding:12px 8px !important; }
+      .pad { padding:22px 16px !important; }
+      .stack { display:block !important; width:100% !important; padding-bottom:4px !important; }
+      .btn a { display:block !important; text-align:center !important; }
+      h1 { font-size:22px !important; }
+    }
+  </style>
+</head>
+<body style="margin:0;padding:0;background:#efe8dc;font-family:Segoe UI,Helvetica,Arial,sans-serif">
+  <div style="display:none;max-height:0;overflow:hidden">${escapeHtml(title)}</div>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="wrap" style="background:#efe8dc;padding:28px 12px">
+    <tr><td align="center">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#fffdf9;border-radius:18px;overflow:hidden;border:1px solid #e4ebf0">
+        <tr><td style="background:#0c1620;padding:26px 28px">
+          <div style="color:#ccae7f;font-size:11px;letter-spacing:.16em;text-transform:uppercase">${BRAND}</div>
+          <h1 style="color:#ffffff;font-size:24px;font-weight:800;margin:8px 0 0;line-height:1.25">${escapeHtml(title)}</h1>
+          <div style="height:3px;width:56px;background:#ccae7f;margin-top:14px;border-radius:99px"></div>
+        </td></tr>
+        <tr><td class="pad" style="padding:28px">
+          <p style="color:#324859;font-size:15px;line-height:1.65;margin:0 0 18px">${intro}</p>
+          ${inner}
+          ${cta}
+        </td></tr>
+        <tr><td style="padding:16px 28px;background:#f7f1e6;color:#4d7089;font-size:12px;border-top:1px solid #e4ebf0">
+          www.assignmentsolution.online · +92 312 2264055 · WhatsApp
+        </td></tr>
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>`
+}
+
+function replyButton(email, label) {
+  if (!email) return ''
+  return `<div class="btn" style="margin-top:22px"><a href="mailto:${escapeHtml(email)}" style="display:inline-block;background:#0c1620;color:#ccae7f;text-decoration:none;padding:14px 22px;border-radius:999px;font-size:15px;font-weight:700">${escapeHtml(label)}</a></div>`
 }
 
 function textVersion(rows) {
@@ -97,6 +131,7 @@ async function deliver({ subject, title, rows, replyTo, customer }) {
   const t = getTransporter()
   const from = `"${env('MAIL_FROM_NAME', BRAND)}" <${env('SMTP_USER')}>`
   const to = env('MAIL_TO', env('SMTP_USER'))
+  const visitorEmail = customer?.email || ''
 
   await t.sendMail({
     from,
@@ -104,7 +139,12 @@ async function deliver({ subject, title, rows, replyTo, customer }) {
     replyTo,
     subject,
     text: textVersion(rows),
-    html: layout(title, 'A new submission arrived from the website. Reply to this email to answer the student directly.', table(rows)),
+    html: layout(
+      title,
+      'A new submission arrived from the website. Reply to this email to answer the student directly.',
+      table(rows),
+      replyButton(visitorEmail, 'Reply to the student'),
+    ),
   })
 
   if (customer && env('AUTO_REPLY', 'true') !== 'false') {
