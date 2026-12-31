@@ -8,7 +8,7 @@ export const blogPosts = [
     seoDescription:
       'Learn how to structure a research argument: turn a topic into a claim, build an evidence ladder, handle counterarguments and conclude. With worked examples.',
     date: '2025-11-12',
-    updated: '2026-12-27',
+    updated: '2026-12-31',
     category: 'Writing Craft',
     author: 'Assignment Solution Editorial',
     excerpt:
@@ -145,7 +145,7 @@ export const blogPosts = [
               'Does the conclusion go further than the introduction?',
             ],
           },
-          { p: 'If you want a second reader, our [research paper guidance](/research-paper-guidance) helps you plan and test your own argument, and [academic editing](/academic-editing) gives feedback on the clarity and flow of a draft you have already written.' },
+          { p: 'If you want a second reader, our [research paper guidance](/research-paper-guidance) helps you plan and test your own argument, and [academic editing](/academic-editing) gives feedback on the clarity and flow of a draft you have already written. If the paper also needs a review of earlier studies, see our guide on [how to structure a literature review](/blogs/how-to-structure-a-literature-review).' },
         ],
       },
     ],
@@ -162,7 +162,7 @@ export const blogPosts = [
     seoDescription:
       'A calm two-week thesis schedule: separate drafting from feedback days, plan 90-minute blocks, keep a revision backlog and recover when you fall behind.',
     date: '2026-02-03',
-    updated: '2026-12-27',
+    updated: '2026-12-31',
     category: 'Productivity',
     author: 'Assignment Solution Editorial',
     excerpt:
@@ -290,7 +290,7 @@ export const blogPosts = [
               'Aim to submit at least a day before the deadline.',
             ],
           },
-          { p: 'If you want regular support with your own project, our [thesis and dissertation guidance](/thesis-dissertation-guidance) can be timed around your response days, so that feedback arrives when you have room to use it.' },
+          { p: 'If you want regular support with your own project, our [thesis and dissertation guidance](/thesis-dissertation-guidance) can be timed around your response days, so that feedback arrives when you have room to use it. For the review chapter itself, see our guide on [how to structure a literature review](/blogs/how-to-structure-a-literature-review).' },
         ],
       },
     ],
@@ -662,6 +662,238 @@ export const blogPosts = [
       { q: 'How do I cite lecture slides in APA 7?', a: 'If your readers can open the slides, give the lecturer, the date, the title in italics, [PowerPoint slides], the site name and the URL. If only you have access, for example to your own notes, cite them in the text as a personal communication. It is usually better to find and cite the source that the lecturer used.' },
       { q: 'What is the difference between APA 6 and APA 7?', a: 'APA 7 drops the place of publication, uses “et al.” from the first citation for three or more authors, lists up to 20 authors in an entry, and writes DOIs as full links. It also has a simpler title page for student papers.' },
       { q: 'Can I use a citation generator for APA 7?', a: 'Yes, as a first draft, unless your university says otherwise. Check each entry against the source, especially capital letters, italics, missing authors and dates. The generator can only work with the details it is given.' },
+    ],
+  },
+  {
+    slug: 'how-to-structure-a-literature-review',
+    title: 'How to Structure a Literature Review',
+    seoTitle: 'How to Structure a Literature Review',
+    seoDescription:
+      'Learn how to structure a literature review: choose a thematic, funnel or chronological order, synthesise sources, and close on the research gap.',
+    date: '2026-12-31',
+    category: 'Writing Craft',
+    author: 'Assignment Solution Editorial',
+    excerpt:
+      'A practical plan for ordering a literature review: introduction, body and conclusion, synthesis instead of a source list, and a clear research gap.',
+    sections: [
+      {
+        id: 'what-is-the-structure',
+        heading: 'What is the structure of a literature review?',
+        blocks: [
+          { p: 'Most literature reviews use three parts: an introduction that sets the topic and the route, a body that groups sources and compares them, and a conclusion that says what the literature now shows. If the review sits inside a dissertation or research paper, the ending usually names the gap your own study will address. If the review is the whole assignment, the ending says what is known, where studies disagree, and what is still unclear.' },
+          { p: 'The body is where most drafts go wrong. A list of summaries, one source after another, is not a review. The reader needs to see how the studies relate: who agrees, who disagrees, and which question is still open. University library guides describe this as synthesis, meaning that sources are discussed in conversation with each other rather than in isolation.' },
+          {
+            table: {
+              head: ['Part', 'The question it answers', 'What to keep short'],
+              rows: [
+                ['Introduction', 'What is this review about, and how is it organised?', 'A long history of the whole field'],
+                ['Body', 'What do the studies show when they are grouped and compared?', 'A paragraph that only reports one paper'],
+                ['Conclusion', 'What can we now say, and what is still missing?', 'New sources that were not discussed above'],
+              ],
+            },
+          },
+          { p: 'There is no single required order. [Newcastle University\'s Academic Skills Kit](https://www.ncl.ac.uk/academic-skills-kit/assessment/dissertations-and-theses/structuring-a-literature-review/) says the structure depends on the aim of the review and on the literature that exists. Your department handbook and assignment brief come before any general guide, including this one.' },
+        ],
+      },
+      {
+        id: 'review-or-essay',
+        heading: 'How is a literature review different from an essay?',
+        blocks: [
+          { p: 'An essay answers a question with an argument and uses sources as support. A literature review takes the literature itself as the subject: what it shows, how reliable it is, and where it is thin. You still make a judgement, but the judgement is about the state of the research, not only about the topic in the world.' },
+          { p: 'The [University of Hull library](https://libguides.hull.ac.uk/literaturereviews/standalone) draws the same distinction for a stand-alone review. An essay can choose sources that support the claim. A review is expected to represent the main sides of the topic, including findings that do not fit the story you hoped to tell.' },
+          {
+            table: {
+              head: ['', 'Essay', 'Literature review'],
+              rows: [
+                ['Main job', 'Answer a question with a claim', 'Show what the research currently says'],
+                ['Use of sources', 'Evidence for your reasons', 'The material you compare and judge'],
+                ['Disagreement', 'A counterargument to your claim', 'A finding about the field itself'],
+                ['Ending', 'What follows if the claim holds', 'What is known, disputed or still open'],
+              ],
+            },
+          },
+          { p: 'If your paper needs both, keep them in their places. Our guide on [how to structure a research argument](/blogs/how-to-structure-a-research-argument) covers the claim, reasons and counterargument. The review supplies the map of earlier work that makes that claim necessary.' },
+        ],
+      },
+      {
+        id: 'choose-a-pattern',
+        heading: 'Which organising pattern should you choose?',
+        blocks: [
+          { p: 'Choose the pattern that matches the job of the review. A thematic or funnel order suits most student reviews, because it groups studies by idea and then narrows towards your question. A chronological order suits a review whose main point is how a field changed. A methods or theory order suits a review that must justify how you will study the topic.' },
+          {
+            table: {
+              head: ['Pattern', 'When it helps', 'Main risk'],
+              rows: [
+                ['Thematic', 'Several ideas run through the reading', 'Themes that overlap and repeat the same studies'],
+                ['Funnel', 'You need to move from context to a specific gap', 'Opening so widely that the real topic arrives too late'],
+                ['Chronological', 'The point is how the field developed', 'A dated list with little comparison'],
+                ['By method or theory', 'You must justify an approach', 'Describing methods without saying what they found'],
+                ['Mixed', 'The review has more than one job', 'Changing the organising rule without telling the reader'],
+              ],
+            },
+          },
+          { p: '[Purdue OWL](https://owl.purdue.edu/owl/research_and_citation/conducting_research/writing_a_literature_review.html) lists chronological, thematic, methodological and theoretical patterns. Newcastle adds a funnel, from broad to specific, and a mixed approach when the review has more than one aim. You can use one pattern for the whole review and another inside a section, for example themes overall and dates inside one theme.' },
+          { p: 'Ask three questions before you lock the plan. What should the reader take away? Which studies need to sit together? Which order lets you do that without circling back? If a draft later becomes descriptive or repetitive, [Newcastle](https://www.ncl.ac.uk/academic-skills-kit/assessment/dissertations-and-theses/structuring-a-literature-review/) advises checking whether another pattern would carry the same material more clearly.' },
+        ],
+      },
+      {
+        id: 'funnel-order',
+        heading: 'How does a funnel structure work?',
+        blocks: [
+          { p: 'A funnel starts with the widest useful context and narrows to the studies closest to your question. The [University of Southampton library](https://library.soton.ac.uk/writing_the_dissertation/literature_review) notes that the top of the funnel is widest in theme, but the discussion should grow longer as you move down, because the literature nearest the gap needs the most attention. Cover the broad background quickly. Spend the words where the reader needs to see the open question.' },
+          { p: '[Sheffield Hallam University](https://libguides.shu.ac.uk/literaturereviews/Structure) describes a similar three-tier move: studies that give context for the title, studies that show key themes, theories or methods, and studies directly related to the topic. If you can name a gap, introduce it towards the end, after the reader has followed the evidence.' },
+          {
+            example: {
+              title: 'Example funnel (topic written for this guide)',
+              lines: [
+                '**Question:** How do recorded lectures affect first-year students who already attend class?',
+                '**Wide:** Research on the move from school to university study.',
+                '**Narrower:** Research on lecture attendance and note-taking.',
+                '**Narrower still:** Studies of recorded lectures as review, not as a replacement for class.',
+                '**Gap to test:** Few of those studies separate students who attend from students who skip the live lecture.',
+                'The sources named in a real review would be papers you have read. This outline only shows the order.',
+              ],
+            },
+          },
+          { p: 'Southampton also warns about scope. Opening on the whole history of a huge field wastes the word count. Starting on the narrowest study, with no context, leaves the reader without a map. Pick the first step that a student on your course still needs.' },
+        ],
+      },
+      {
+        id: 'plan-before-writing',
+        heading: 'How do you plan the review before you write?',
+        blocks: [
+          { p: 'Plan from a table, not from a pile of PDFs. Give each source one row: the question it asked, the method, the main finding, a limit you noticed, and the theme it belongs to. Then sort the rows by theme. The groups that appear are the first draft of your headings. A source that fits nowhere may be background, or it may not belong in this review.' },
+          {
+            table: {
+              head: ['Theme', 'What the sources share', 'Where they disagree', 'What is still thin'],
+              rows: [
+                ['Attendance', 'Several studies link attendance with later results', 'Some find the link only in first year', 'Part-time students are rarely separated out'],
+                ['Recordings as review', 'Students report returning to difficult sections', 'Lab studies and classroom studies differ', 'Few papers follow the same students across a term'],
+                ['Recordings as replacement', 'Some papers report lower live attendance', 'Others find no change once workload is counted', 'The reason for missing class is often unmeasured'],
+              ],
+            },
+          },
+          { p: 'The table above is an illustration of the planning grid, not a report of real studies. Fill your own grid from papers you have read. Sheffield Hallam offers similar note templates, including an appraisal grid and tables organised by theme, theory and perspective, on its [literature review structure page](https://libguides.shu.ac.uk/literaturereviews/Structure).' },
+          { p: 'Southampton advises against writing the review before you have read enough to compare sources. If you sit down and have nothing to say, read more. If you have too much to say, stop and outline. You are not expected to read everything ever published on the topic. Read what the question needs, and keep a record so you can find each paper again.' },
+        ],
+      },
+      {
+        id: 'introduction',
+        heading: 'What should the introduction do?',
+        blocks: [
+          { p: 'The introduction names the topic, says why a review of this literature is needed, and tells the reader how the body is organised. Purdue OWL also allows a short note on how sources were found, especially in a stand-alone review. In a chapter inside a longer paper, a few sentences can be enough, because the main introduction of the paper has already set the scene.' },
+          {
+            example: {
+              title: 'Two openings for the same review',
+              lines: [
+                '**Weak:** This literature review will discuss recorded lectures. Many studies have been done. The topic is important for universities.',
+                '**Stronger:** Recorded lectures are now common in first-year courses, but studies disagree on whether they support students who attend class or mainly replace attendance. This review groups the research by how the recording was used, then asks which student groups the studies actually measured.',
+              ],
+            },
+          },
+          { p: 'The weaker opening names a topic and stops. The stronger one states the problem in the literature and forecasts the order. Hull suggests that a stand-alone introduction also place the topic in the wider field and summarise the main findings, with the detail saved for the body and the conclusion.' },
+        ],
+      },
+      {
+        id: 'body-sections',
+        heading: 'How should each body section be built?',
+        blocks: [
+          { p: 'Open each section with the theme, not with an author\'s name. Then bring in the studies that speak to that theme, compare them, and close by saying what this group of papers adds to your question. A heading such as "Smith (2019)" pulls the review back into a list. A heading such as "Recordings used after the lecture" tells the reader what the next pages will decide.' },
+          {
+            steps: [
+              '**Theme.** Name the idea this section will test.',
+              '**Studies.** Bring in the papers that address it, with citations.',
+              '**Comparison.** Say where they agree, differ, or use unlike methods.',
+              '**Judgement.** Note a strength, a limit, or a group the studies left out.',
+              '**Link.** Connect the section to the next theme or to the gap.',
+            ],
+          },
+          { p: 'Southampton asks writers to signpost and to keep relating the discussion to the research topic. After a dense comparison, one sentence that says why the comparison matters is enough. Without that sentence, the reader has to guess why these papers were placed together.' },
+          { p: 'Subheadings help while you draft. Sheffield Hallam suggests adding a subheading whenever you move to a new theme, then deleting the ones that are no longer useful. The finished review can keep the headings that still guide the reader.' },
+        ],
+      },
+      {
+        id: 'synthesise',
+        heading: 'How do you synthesise sources instead of listing them?',
+        blocks: [
+          { p: 'Synthesis means putting sources in the same paragraph and saying how they relate. Purdue OWL suggests looking at the citations in each paragraph: a paragraph that cites only one source is often summary, while a paragraph that cites several is more likely to be comparing them. That is a useful check, not a rule that every paragraph must hold three names.' },
+          {
+            example: {
+              title: 'From a source list to a comparison (written for this guide)',
+              lines: [
+                '**List:** Khan (2021) studied recorded lectures. Reed (2022) studied attendance. Osei (2023) studied first-year note-taking.',
+                '**Comparison:** Studies of recorded lectures do not all measure the same behaviour. Khan (2021) asked whether recordings changed exam marks, Reed (2022) asked whether live attendance fell, and Osei (2023) asked how first-year students took notes when a recording was available. Read together, the papers show that "using a recording" can mean review, replacement or a change in note-taking, so a review that treats those uses as one activity will blur the findings.',
+                'The author names and years are invented so the pattern is easy to see. In your review, cite papers you have read.',
+              ],
+            },
+          },
+          { p: 'Southampton calls the list pattern an "islands" structure: each source sits alone, as it would in an annotated bibliography. An annotated bibliography is a useful planning tool. It is not the finished review. If you are stuck, take one subtopic, write one sentence from one source, then add a second source that supports, extends or contradicts the first.' },
+          { p: 'Include studies that disagree with the pattern you expected. Leaving them out makes the review look tidy and incomplete. A disagreement is often the clearest reason a further study is needed.' },
+        ],
+      },
+      {
+        id: 'research-gap',
+        heading: 'Where does the research gap go?',
+        blocks: [
+          { p: 'In a dissertation or research paper, the gap usually sits at the end of the review, after the reader has seen what the literature already covers. Sheffield Hallam says you do not always need a gap, but naming one is a clear way to show that you have compared the sources. Southampton stresses that a gap does not have to be a completely new topic. It can be a new group of people, a new place, a different method, a theory used less often, a finding that has been tested only a few times, or a question that needs updating because the setting has changed.' },
+          {
+            table: {
+              head: ['Kind of gap', 'What you would be adding', 'What you still need to show'],
+              rows: [
+                ['People or place', 'A group or location earlier studies rarely included', 'Why that group or place might change the finding'],
+                ['Method', 'A way of studying the question that earlier papers used less', 'What the new method can see that the old one missed'],
+                ['Theory', 'A lens that the main debate has not used', 'How that lens changes the question, not only the vocabulary'],
+                ['Too few tests', 'Another careful test of a finding that rests on little work', 'What was weak or narrow in the earlier tests'],
+                ['Time', 'An update after a change in technology, policy or practice', 'What has changed since the older studies'],
+              ],
+            },
+          },
+          { p: 'The examples of gap types follow the categories in Southampton\'s dissertation guide. Your gap still has to come from your own reading. Do not invent a hole in the literature because the assignment asked for one. If the reading shows that the question is already well covered, narrow the question or change the angle, and discuss that with your supervisor.' },
+        ],
+      },
+      {
+        id: 'conclusion',
+        heading: 'What should the conclusion do?',
+        blocks: [
+          { p: 'The conclusion restates what the literature shows, how the themes relate, and what remains open. Hull asks for the main findings in a little more detail than the introduction, plus any implication for the wider field. Purdue asks you to connect those findings back to the research question. Do not add a new study here. If a paper matters, it belongs in the body.' },
+          {
+            example: {
+              title: 'Two ways to end the same review',
+              lines: [
+                '**Summary only:** This review has discussed attendance, recordings and note-taking.',
+                '**Finding and gap:** Taken together, the studies suggest that recordings used after attendance and recordings used instead of attendance should not be treated as the same practice. What they do not yet show clearly is how first-year students who already attend class use the recording in the week after the lecture.',
+              ],
+            },
+          },
+          { p: 'If the review is a chapter, the last lines can lead into your method: the gap is the reason the next chapter exists. If the review is the whole assignment, stop at the state of knowledge. Do not pretend you collected new data unless the brief asked for a study as well.' },
+        ],
+      },
+      {
+        id: 'check-your-draft',
+        heading: 'How can you check the structure of a finished draft?',
+        blocks: [
+          { p: 'Read the draft once for order only. Ignore style on that pass. Sheffield Hallam suggests writing the theme of each paragraph on a note and lining the notes up: if you cannot explain the move from one note to the next, the join is missing or the paragraphs are in the wrong place. Then check synthesis, coverage and the ending.' },
+          {
+            list: [
+              'Can you say, in one sentence, what the review concludes about the literature?',
+              'Does each body section open with a theme rather than an author?',
+              'Does more than one source appear in the paragraphs that compare findings?',
+              'Are studies that disagree included and explained?',
+              'Is the broad background shorter than the discussion nearest your question?',
+              'Does the ending follow from the body, without new sources?',
+              'Does every citation match the reference list? See our [APA 7 referencing guide](/blogs/apa-7-referencing-guide) if that is the style you need.',
+            ],
+          },
+          { p: 'If you want help planning the review of your own reading, [research paper guidance](/research-paper-guidance) and [thesis and dissertation guidance](/thesis-dissertation-guidance) are there for structure and feedback. We do not write the review for you or add sources you have not read. For a language check after the structure has settled, see [academic editing](/academic-editing).' },
+        ],
+      },
+    ],
+    faqs: [
+      { q: 'How long should a literature review be?', a: 'Use the length in your assignment brief or ask your supervisor. A section inside a short paper may be a few paragraphs. A dissertation chapter is longer because it has to map the field and lead to a gap. Word count is a limit, not a target to fill with extra summaries.' },
+      { q: 'Do I need a chapter called Literature Review?', a: 'Not always. Southampton notes that some disciplines give the review its own chapter, while others weave the literature into the introduction and later chapters. Follow your department. You still need to show that you know the relevant research, even if the heading is different.' },
+      { q: 'How many sources should I include?', a: 'There is no universal number. Include the sources needed to cover the main themes, methods and disagreements for your question, and leave out papers that do not help the reader follow that path. Your supervisor can tell you what is usual in your subject.' },
+      { q: 'Can I organise the review by author?', a: 'Only if the brief asks for that, which is uncommon. Author-by-author order usually becomes a list of summaries. Group by theme, date, method or theory, and bring each author in where their work helps that comparison.' },
+      { q: 'What if I cannot find a research gap?', a: 'Narrow the question. A crowded field can still have a smaller opening: a group, place, method or time period that the main studies did not cover. If the brief is a stand-alone review, you may not need a gap at all. You still need a conclusion about what the literature shows.' },
     ],
   },
 ]
