@@ -2,6 +2,108 @@
 // Text supports three inline marks: **bold**, *italic* and [label](/path or https://url).
 export const blogPosts = [
   {
+    slug: 'ai-tools-and-academic-integrity',
+    title: 'How to Use AI Tools Without Breaking Academic Integrity Rules',
+    seoTitle: 'How to Use AI Tools Without Breaking Academic Integrity Rules',
+    seoDescription:
+      'Check the assessment brief first, do not paste AI text into your work, declare permitted use, and keep the thinking yours. University guidance, with a checklist.',
+    date: '2027-01-02',
+    category: 'Academic Integrity',
+    author: 'Assignment Solution Editorial',
+    excerpt:
+      'AI tools can help you plan or check spelling. They become misconduct when the submitted work is not yours, or when you hide a use the brief did not allow.',
+    sections: [
+      {
+        id: 'check-the-brief-first',
+        heading: 'What should you check before you use an AI tool?',
+        blocks: [
+          { p: 'Check the assessment brief and your department guidance before you open the tool. The University of Sheffield calls this the golden rule: use of generative AI may be banned on some modules, even if another module allowed it. If the brief is silent or unclear, ask the module tutor. Do not guess.' },
+          { p: 'Oxford’s student guidance is stricter still: any use of AI in assessed work is unauthorised unless the faculty or department has said in writing, in advance, that it is allowed for that assessment. A use that was allowed last term does not carry over. UCL says that if no instructions are given, the default is to use the tool only to assist, and to keep the final submission substantially your own work.' },
+          { p: 'Universities do not share one rule. This article uses published guidance from Sheffield, UCL and Oxford, read on 2 January 2027. Your own brief wins if it says something different.' },
+        ],
+      },
+      {
+        id: 'what-counts-as-misconduct',
+        heading: 'When does AI use become academic misconduct?',
+        blocks: [
+          { p: 'Sheffield lists the usual risks. Plagiarism includes submitting a generative AI response as if it were your own work, or using an idea from that response without knowing where it came from. Fabrication includes made-up quotations, results or survey findings. Generative AI can write a confident answer when it has found nothing reliable. Collusion can arise if several students paste similar AI text into work that was meant to be individual.' },
+          { p: 'UCL says it is not acceptable to use a generative AI tool to write the entire assessment and present it as your own. It also says an unfair advantage includes hiding how you worked, taking words or ideas without acknowledgement, and not following the assessment guidance.' },
+          {
+            table: {
+              head: ['Use', 'Usually safer if the brief allows help', 'Usually unsafe'],
+              rows: [
+                ['Planning', 'Asking for a list of questions you might research', 'Submitting the AI outline as your essay plan without your own thinking'],
+                ['Language', 'A spelling or grammar check that does not rewrite the argument', 'Letting the tool rewrite most of the draft'],
+                ['Sources', 'Using the tool to suggest search terms, then reading the real sources', 'Citing the AI tool, or citing a paper you never opened'],
+                ['Submission', 'Declaring a permitted use in the form the brief asks for', 'Pasting AI paragraphs into the file you hand in'],
+              ],
+            },
+          },
+        ],
+      },
+      {
+        id: 'how-to-use-it',
+        heading: 'How can you use an AI tool without handing in its words?',
+        blocks: [
+          { p: 'Sheffield says do not copy and paste generative AI output into your work. Use an output to inform further research and thinking. Do not use those outputs as sources, and do not cite the tool, because the content is not reliable and often cannot be retrieved later. Oxford says the same in different words: cross-check every AI output against established sources.' },
+          {
+            steps: [
+              'Read the brief. Write down what AI use, if any, is allowed for this assessment.',
+              'Do the thinking yourself first: the question, the claim, and the sources you will actually read.',
+              'If a tool is allowed, use it for a narrow job, such as a spelling check or a list of search terms.',
+              'Check every fact, quotation and reference against the original source. Throw away anything you cannot verify.',
+              'Write the submission in your own words. If the brief asks you to declare AI use, declare it in that form.',
+              'Keep a short note of what you asked and what you used, in case a marker asks how the work was made.',
+            ],
+          },
+          {
+            example: {
+              title: 'Example: a literature search, not a literature review',
+              lines: [
+                '**The task:** find sources on recorded lectures and first-year attendance.',
+                '**Unsafe:** paste “write my literature review” and submit the answer.',
+                '**Safer, if the brief allows help:** ask for search terms, then search the library yourself, read the papers, and write the review from your notes.',
+                '**Still required:** if the brief bans AI, do not use the tool even for search terms. Ask the tutor.',
+              ],
+            },
+          },
+          { p: 'This example is made up for teaching. It is not a real student’s work. For the writing itself, see our guide on [how to structure a literature review](/blogs/how-to-structure-a-literature-review).' },
+        ],
+      },
+      {
+        id: 'declare-and-privacy',
+        heading: 'Do you have to declare AI use, and what should you not paste in?',
+        blocks: [
+          { p: 'If the brief allows AI and asks for a declaration, declare it. Sheffield says you will not be penalised for declaring a use that the guidance allows. Declaring a use that the brief did not allow does not make that use safe. Oxford asks for a formal declaration of any permitted use, in the format the assessment setter gives.' },
+          { p: 'Sheffield also says not to put personal, private or confidential information into prompts. Oxford warns that third-party tools may not meet university security rules, and that unpublished or confidential material should not be uploaded. That includes other people’s data, interview recordings and draft exam answers.' },
+          { p: 'Sheffield and UCL both say they do not use generative AI detectors when marking. A marker who asks how you wrote the work is not automatically accusing you. You should still be able to explain the argument in your own words.' },
+        ],
+      },
+      {
+        id: 'how-we-can-help',
+        heading: 'How can Assignment Solution help without doing the assessed work?',
+        blocks: [
+          { p: 'We can explain a brief, help you plan, and give feedback on a draft you wrote. We do not write assessed work, rewrite a submission with AI, or help anyone hide AI use. Our [academic integrity policy](/academic-integrity) states those limits. If you need language checked after the argument is finished, see [academic proofreading](/academic-proofreading) and [proofreading vs editing](/blogs/proofreading-vs-editing).' },
+        ],
+      },
+      {
+        id: 'sources',
+        heading: 'Sources',
+        blocks: [
+          { p: 'These pages were read on 2 January 2027. Rules change, and they differ by university and by assessment. Follow your own brief if it disagrees with this guide.' },
+          { p: 'University of Sheffield, “Generative AI and academic integrity”: [sheffield.ac.uk](https://sheffield.ac.uk/study-skills/assessment/academic-integrity/ai-and-academic-integrity). UCL, “Engaging with Generative AI in your education and assessment”: [ucl.ac.uk](https://www.ucl.ac.uk/study/current-students/exams-and-assessments/assessment-success-guide/engaging-generative-ai-your-education-and-assessment). University of Oxford, “Guidance on safe and responsible use of GenAI”: [ox.ac.uk](https://www.ox.ac.uk/students/life/it/genai-tools/guidance-on-safe-and-responsible-use-of-genai).' },
+        ],
+      },
+    ],
+    faqs: [
+      { q: 'Can I use ChatGPT to write my assignment if I rewrite it?', a: 'Only if your brief allows that use. Sheffield says do not copy and paste generative AI output into your work. UCL says the final submission must still be substantially your own. If the brief is silent, ask the module tutor.' },
+      { q: 'Do I have to declare AI use?', a: 'If your university or brief asks for a declaration, yes. Oxford asks for a formal declaration of any permitted use. Declaring a banned use does not make it allowed.' },
+      { q: 'Can I cite ChatGPT as a source?', a: 'Sheffield says generative AI outputs should not be used as sources and should not be cited, because they are not reliable and often cannot be retrieved later. Find and read the original source.' },
+      { q: 'Is a grammar checker allowed?', a: 'UCL says using a tool to check grammar or spelling is usually appropriate if it is not rewriting a large part of the work. Your brief can still ban all AI tools. Check it.' },
+      { q: 'Will the university run an AI detector?', a: 'Sheffield and UCL both say they do not use generative AI detectors when marking. A marker may still ask you to explain your work.' },
+    ],
+  },
+  {
     slug: 'how-to-structure-a-research-argument',
     title: 'How to Structure a Research Argument Without Losing the Reader',
     seoTitle: 'How to Structure a Research Argument, With Examples',
