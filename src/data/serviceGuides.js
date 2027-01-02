@@ -380,4 +380,438 @@ export const serviceGuides = {
       text: 'Send the question, the word limit and the chapter you are writing. We will say what feedback is possible and what it would cost.',
     },
   },
+
+  'essay-guidance': {
+    heading: 'Essay guidance for an essay you write yourself',
+    intro:
+      'Learn how to read the question, choose a thesis, plan the paragraphs and get feedback on a draft you wrote. We do not write the essay.',
+    asideHeading: 'The question comes before the draft',
+    asideText:
+      'A fluent essay that answers a different question still misses the brief. We start from the instruction words and the marking criteria.',
+    highlights: [
+      'Question and thesis checked',
+      'A paragraph plan you can write from',
+      'Feedback on your own draft',
+    ],
+    sections: [
+      {
+        id: 'what-is-included',
+        heading: 'What does essay guidance include?',
+        blocks: [
+          { p: 'Essay guidance helps you turn a question into a plan, then improve a draft that is already yours. Purdue OWL describes an essay as a short piece that tests or examines an idea, and that needs a clear purpose. We use that idea: the essay has to stay on the question, not wander through everything you know about the topic.' },
+          {
+            list: [
+              '**The question:** what “discuss”, “evaluate”, “compare” or “to what extent” is asking.',
+              '**The thesis:** one sentence that says what the essay will argue or explain.',
+              '**The plan:** one idea per paragraph, with the evidence that belongs there.',
+              '**The draft:** comments on order, missing links and whether the evidence supports the claim.',
+            ],
+          },
+          { p: 'Purdue OWL lists four common essay types: description, narration, exposition and argument. An argumentative essay needs a clear thesis, evidence in the body, a look at a different view, and a conclusion that returns to the thesis in light of that evidence. If your brief names a type, that type comes first.' },
+        ],
+      },
+      {
+        id: 'how-to-plan',
+        heading: 'How do you plan an essay before you write?',
+        blocks: [
+          { p: 'Purdue OWL’s thesis advice is simple: decide whether the paper is analytical, explanatory or argumentative, keep the thesis specific, and usually place it at the end of the first paragraph. The same lab’s outline advice is to group related ideas, then order them before you write full sentences.' },
+          {
+            steps: [
+              '**Underline the instruction words** and any limits, such as a country, a date or a theory.',
+              '**Write one thesis sentence.** If you cannot, the question is still too wide.',
+              '**List the points** that support that sentence. Drop points that do not.',
+              '**Give each point a paragraph** and note the source or example that belongs with it.',
+            ],
+          },
+          {
+            example: {
+              title: 'Example: a thesis that is still a topic',
+              lines: [
+                '**The question:** “Evaluate whether remote work improves productivity.”',
+                '**A weak start:** “This essay will discuss remote work.” That names the topic. It does not answer the question.',
+                '**A usable thesis:** “Remote work can raise output for focused tasks, but it weakens the informal learning that new staff get in an office.” The essay now has two sides to test.',
+                '**What we would not do:** write those paragraphs for you. We can say whether your own thesis answers the question.',
+              ],
+            },
+          },
+          { p: 'This example is made up for teaching. It is not a real student’s essay. Sources for the planning advice: [Purdue OWL essay writing](https://owl.purdue.edu/owl/general_writing/academic_writing/essay_writing/index.html), [argumentative essays](https://owl.purdue.edu/owl/general_writing/academic_writing/essay_writing/argumentative_essays.html) and [thesis statement tips](https://owl.purdue.edu/owl/general_writing/the_writing_process/thesis_statement_tips.html), read on 2 January 2027.' },
+        ],
+      },
+      {
+        id: 'what-we-do-not-do',
+        heading: 'What will you not do?',
+        blocks: [
+          { p: 'We do not write the essay, add sources you have not read, or submit the work. If the draft is finished and you only need spelling and punctuation checked, see [academic proofreading](/academic-proofreading). If the sentences are hard to follow, see [academic editing](/academic-editing). The free guide [proofreading vs editing](/blogs/proofreading-vs-editing) explains the order. Our [academic integrity policy](/academic-integrity) states the limits.' },
+        ],
+      },
+    ],
+    faqs: [
+      { q: 'Will you write my essay?', a: 'No. We explain the question, help you plan, and comment on an essay you wrote. The sentences stay yours.' },
+      { q: 'Can you help if I only have the question?', a: 'Yes. We can turn the question into a thesis and a paragraph plan. You still write the draft.' },
+      { q: 'Do you cover argumentative and reflective essays?', a: 'Yes, if the brief names the type. Reflective writing follows your course rules, which we ask you to send with the question.' },
+      { q: 'How is the price set?', a: 'Each job is quoted from the level, length and deadline. The price is confirmed before work starts. A showcase starting point is on the pricing page.' },
+      { q: 'What should I send?', a: 'Send the question, the marking criteria, the word limit, the deadline, and any plan or draft you already have.' },
+    ],
+    related: ['assignment-help', 'academic-editing', 'referencing-formatting'],
+    cta: {
+      heading: 'Send the essay question',
+      text: 'Send the question, your level and the deadline. We will say what we can help with and what it would cost.',
+    },
+  },
+
+  'coursework-guidance': {
+    heading: 'Coursework guidance for work you complete yourself',
+    intro:
+      'Understand the brief, plan the tasks and get feedback on coursework you wrote. We do not complete the coursework for you.',
+    asideHeading: 'Read the task before you research',
+    asideText:
+      'Coursework often mixes a report, a calculation, a reflection or a portfolio. The brief decides which parts you actually need.',
+    highlights: [
+      'Brief and deadline broken into tasks',
+      'A plan matched to the marking criteria',
+      'Feedback on work you produced',
+    ],
+    sections: [
+      {
+        id: 'what-is-included',
+        heading: 'What does coursework guidance include?',
+        blocks: [
+          { p: 'Coursework guidance helps you see what the module is asking, in what order, and how the marks are split. The University of Southampton Library writing guide starts every assignment with understanding: read the description, note the verb, and note any required structure, evidence or theories. We use the same first step.' },
+          {
+            list: [
+              '**The brief:** the tasks, the word or page limit, the files you must submit, and the deadline.',
+              '**The criteria:** which parts carry the marks, so the plan spends time where the marks are.',
+              '**The plan:** research, drafting, checking and a buffer before the deadline.',
+              '**The draft:** comments on whether your own work answers the brief.',
+            ],
+          },
+          { p: 'Southampton also describes writing as a process you return to: understand, gather ideas, research, plan, draft, revise, then proofread. Coursework often needs that loop more than once, especially when a calculation or a reflection has to match the written part.' },
+        ],
+      },
+      {
+        id: 'how-to-start',
+        heading: 'How should you start a coursework brief?',
+        blocks: [
+          {
+            steps: [
+              '**Mark the real deadline** and set an earlier date for a full draft.',
+              '**List every required part.** A missing appendix or reflection can lose marks even if the essay is strong.',
+              '**Match each part to a criterion.** If a criterion asks for evaluation, description alone will not meet it.',
+              '**Write down what you do not yet understand.** That is the first question to bring to a tutor or to us.',
+            ],
+          },
+          { p: 'If a topic itself is unclear, [online tutoring](/online-tutoring) can teach the method with practice questions that are not your assessed task. If the brief is a single essay question, [essay guidance](/essay-guidance) is the closer fit. Source for the writing-process steps: [University of Southampton Library, Writing Process](https://library.soton.ac.uk/writing_process), read on 2 January 2027.' },
+        ],
+      },
+      {
+        id: 'what-to-send',
+        heading: 'What should you send for coursework guidance?',
+        blocks: [
+          { p: 'Send the full brief, the marking criteria, the list of files you must submit, the deadline, and any draft, calculation notes or reflection you have already started. If a marker commented on earlier coursework, send that too. We quote the job before any work starts. A showcase starting point is on the [pricing page](/pricing).' },
+          {
+            table: {
+              head: ['If the brief asks you to', 'The plan should include', 'A common slip'],
+              rows: [
+                ['Describe or explain', 'The facts and the concept, in the order the brief names', 'Evaluating before the facts are clear'],
+                ['Analyse or evaluate', 'A judgement, with evidence for and against', 'A long description and no judgement'],
+                ['Reflect', 'What happened, what you learned, and what you would change', 'A diary with no link to the module'],
+                ['Submit several files', 'A checklist of every required file and name', 'A strong essay and a missing appendix'],
+              ],
+            },
+          },
+        ],
+      },
+      {
+        id: 'what-we-do-not-do',
+        heading: 'What will you not do?',
+        blocks: [
+          { p: 'We do not complete calculations for submission, write reflections, fill in a portfolio, or log in to a university system. We can explain a method and comment on work you produced. Check your module rules if you are unsure what outside help is allowed. Our [academic integrity policy](/academic-integrity) states the limits we keep in every case.' },
+        ],
+      },
+    ],
+    faqs: [
+      { q: 'Will you do my coursework?', a: 'No. We help you understand the brief, plan the tasks and get feedback on work you produced.' },
+      { q: 'Can you help with a group coursework brief?', a: 'We can help you understand your own part and comment on writing that is yours. We do not write another student’s section.' },
+      { q: 'What if the brief has several files?', a: 'Send the full brief, the criteria and the list of files. We plan from the whole submission, not from one part.' },
+      { q: 'How is the price set?', a: 'Each job is quoted from the subject, level, length and deadline. The price is confirmed before work starts.' },
+      { q: 'Can I add proofreading at the end?', a: 'Yes, after the content has stopped changing. Proofreading a draft you are about to rewrite is wasted.' },
+    ],
+    related: ['assignment-help', 'essay-guidance', 'online-tutoring'],
+    cta: {
+      heading: 'Send the coursework brief',
+      text: 'Send the brief, the criteria and the deadline. We will say what we can help with and what it would cost.',
+    },
+  },
+
+  'case-study-guidance': {
+    heading: 'Case study guidance for an analysis you write yourself',
+    intro:
+      'Learn how to read a case, pick the issues that matter, link them to theory and plan recommendations. We do not write the case study.',
+    asideHeading: 'Describe less, analyse more',
+    asideText:
+      'Markers already have the case. Marks come from the issues you identify and the theory you use to explain them.',
+    highlights: [
+      'Facts, people and events listed',
+      'Theory linked to the case',
+      'Recommendations you can justify',
+    ],
+    sections: [
+      {
+        id: 'what-is-a-case-study',
+        heading: 'What is a case study assignment?',
+        blocks: [
+          { p: 'The University of Hull Library describes a case study assignment as an analysis of a specific organisation, group, person, event or issue, showing how that case relates to theory. You may also need solutions or recommendations. The same guide says the brief decides the purpose: answer a question, explain what happened, recommend action, or write a plan.' },
+          { p: 'Hull’s reading method is to go through the case more than once. First get a feel for the whole. Then list the facts you are sure about, what happened, and who was involved, by role. After that, read the extra material the case needs, such as accounts for a company or background on a treatment for a patient.' },
+        ],
+      },
+      {
+        id: 'how-to-analyse',
+        heading: 'How do you analyse a case without retelling it?',
+        blocks: [
+          {
+            steps: [
+              '**Read the brief first.** Note whether you must recommend, or only explain.',
+              '**List facts, events and people.** Keep opinion out of this list.',
+              '**Choose the theory or model** your course has taught, or the one the brief names. Hull gives SWOT and Porter’s Five Forces as business examples.',
+              '**Ask what the theory explains** and where the case does not fit the theory. Real cases are messy.',
+              '**Write the point first,** then the case evidence, then the theory. Sheffield Hallam calls this Topic, Evidence, Discussion.',
+            ],
+          },
+          {
+            table: {
+              head: ['If the brief asks you to', 'The write-up usually needs', 'A common slip'],
+              rows: [
+                ['Answer a question', 'A case study essay: short case summary, your position, themed paragraphs', 'Retelling the case in the introduction'],
+                ['Diagnose and recommend', 'A report: issues, analysis, conclusion, recommendations', 'Recommendations that the analysis did not support'],
+                ['Apply one model', 'A short method note that says why that model fits', 'Naming a model and never using it'],
+              ],
+            },
+          },
+          { p: 'Hull notes that a case study essay still has an introduction, a main body and a conclusion, and that each paragraph should return to the position in the introduction. A report may add a contents page, an optional executive summary, analysis and recommendations. Check your own handbook, because departments differ.' },
+          { p: 'Sources, read on 2 January 2027: [University of Hull Library, case studies](https://libguides.hull.ac.uk/other/cases) and [Sheffield Hallam University, structuring your case study](https://libguides.shu.ac.uk/casestudies/structure).' },
+        ],
+      },
+      {
+        id: 'what-we-do-not-do',
+        heading: 'What will you not do?',
+        blocks: [
+          { p: 'We do not write the analysis, invent case facts, or add theory you have not been taught or read. We can help you see which issues the brief is pointing at and comment on a draft you wrote. If the draft needs language work after the analysis is settled, see [academic editing](/academic-editing). Our [academic integrity policy](/academic-integrity) states the limits.' },
+        ],
+      },
+    ],
+    faqs: [
+      { q: 'Will you write my case study?', a: 'No. We help you read the case, choose the issues and comment on an analysis you wrote.' },
+      { q: 'Do I have to use SWOT?', a: 'Only if your brief or course asks for it. Use the model your module taught, and say why it fits this case.' },
+      { q: 'Should I rewrite the case in the introduction?', a: 'No. Hull advises a short summary of the parts that matter for your question, not a second copy of the case.' },
+      { q: 'Can you give me recommendations?', a: 'We can test whether your recommendations follow from your analysis. The recommendations themselves stay yours.' },
+      { q: 'What should I send?', a: 'Send the case, the brief, the marking criteria, the word limit and any draft you have.' },
+    ],
+    related: ['assignment-help', 'essay-guidance', 'academic-editing'],
+    cta: {
+      heading: 'Send the case and the brief',
+      text: 'Send the case, the question and the deadline. We will say what we can help with and what it would cost.',
+    },
+  },
+
+  'research-paper-guidance': {
+    heading: 'Research paper guidance for a paper you write yourself',
+    intro:
+      'Get help with the question, the source plan, the structure and feedback on a draft you wrote. We do not write the paper.',
+    asideHeading: 'The question keeps the paper narrow',
+    asideText:
+      'A research paper answers one question. Extra reading that does not serve that question makes the paper longer, not stronger.',
+    highlights: [
+      'Research question tested',
+      'Structure matched to the paper type',
+      'Feedback on your own draft',
+    ],
+    sections: [
+      {
+        id: 'what-is-included',
+        heading: 'What does research paper guidance include?',
+        blocks: [
+          { p: 'Research paper guidance helps you keep a paper pointed at one question. The University of Southampton Library says a good research question does not have a simple single answer, but it still stays focused. We use that test: if the question can be answered with yes or no and then stop, it is not ready.' },
+          {
+            list: [
+              '**The question:** whether it is narrow enough for the word limit and the time.',
+              '**The sources:** whether they are the right kind for your subject, and whether your notes can be found again.',
+              '**The structure:** whether the paper is an argument essay, a literature-based paper, or a scientific report.',
+              '**The draft:** whether each section does the job the brief asks.',
+            ],
+          },
+          { p: 'Southampton also says good research is organised: name the files, keep notes you can search, and pause to plan before you draft. A pile of unread PDFs is not a paper.' },
+        ],
+      },
+      {
+        id: 'which-structure',
+        heading: 'Which structure does a research paper need?',
+        blocks: [
+          { p: 'Not every research paper uses the same headings. A paper that argues from published sources often follows an essay shape: introduction, themed sections, conclusion. A paper that reports a study often follows a scientific report. The University of Exeter Library gives the usual scientific order as abstract, introduction, methods, results, discussion and conclusion, and notes that not every report needs an abstract. Exeter also describes an hourglass shape: wide background, narrow methods and results, then a wider discussion of what the findings mean.' },
+          {
+            table: {
+              head: ['Paper type', 'The reader needs', 'Check before you draft'],
+              rows: [
+                ['Argument from sources', 'A claim, evidence and a reply to another view', 'Does every section serve the claim?'],
+                ['Literature-based paper', 'Sources grouped by theme, not listed one by one', 'See the literature review guide'],
+                ['Scientific report', 'What you did, how, what you found, what it means', 'Does the discussion answer the introduction?'],
+              ],
+            },
+          },
+          { p: 'For a review chapter, start with the free guide [how to structure a literature review](/blogs/how-to-structure-a-literature-review). For a longer project with several chapters, see [thesis and dissertation guidance](/thesis-dissertation-guidance). Sources, read on 2 January 2027: [University of Southampton Library, Writing Process](https://library.soton.ac.uk/writing_process) and [University of Exeter Library, scientific report structure](https://libguides.exeter.ac.uk/c.php?g=727004&p=5291084).' },
+        ],
+      },
+      {
+        id: 'what-we-do-not-do',
+        heading: 'What will you not do?',
+        blocks: [
+          { p: 'We do not write the paper, invent results, collect data for you to submit as your own, or add sources you have not read. We can comment on whether your method, results and discussion match. Our [academic integrity policy](/academic-integrity) states the limits. If you still need the proposal stage, see [research proposal guidance](/research-proposal-guidance).' },
+        ],
+      },
+    ],
+    faqs: [
+      { q: 'Will you write my research paper?', a: 'No. We help you test the question, plan the structure and comment on a draft you wrote.' },
+      { q: 'Can you find sources for me?', a: 'We can explain how to search and how to judge a source. You choose and read the sources you cite.' },
+      { q: 'Do you analyse my data?', a: 'We can explain a method and look at whether the write-up matches the method. We do not invent results.' },
+      { q: 'How is the price set?', a: 'Each job is quoted from the level, length and deadline. The price is confirmed before work starts.' },
+      { q: 'What should I send?', a: 'Send the brief, the question, the word limit, the deadline, and any outline or draft you have.' },
+    ],
+    related: ['research-proposal-guidance', 'thesis-dissertation-guidance', 'referencing-formatting'],
+    cta: {
+      heading: 'Send the research question',
+      text: 'Send the question, the brief and the deadline. We will say what we can help with and what it would cost.',
+    },
+  },
+
+  'research-proposal-guidance': {
+    heading: 'Research proposal guidance for a plan you write yourself',
+    intro:
+      'Turn a wide topic into a question, a short literature review and a method you can defend. We do not write the proposal.',
+    asideHeading: 'A proposal has to be doable',
+    asideText:
+      'A proposal is a plan. It has to show what you will study, why it matters, and how you will do it in the time you have.',
+    highlights: [
+      'Topic narrowed to a question',
+      'Method matched to the question',
+      'Feedback on your own draft',
+    ],
+    sections: [
+      {
+        id: 'what-is-a-proposal',
+        heading: 'What is a research proposal for?',
+        blocks: [
+          { p: 'The University of Sheffield study skills guide says a research proposal describes what you will investigate, why it matters, and how you will do the research. It also has to persuade the reader that the project is worthwhile. Sheffield groups the job under relevance, context, approach and feasibility: the project must fit the time and the access you actually have.' },
+          { p: 'The University of Hull Library adds that a proposal should say what the research is and what it is not, why it is needed, how it can be done, and the main details of the method. Hull notes that proposals often have a tight word count, so every section has to earn its place.' },
+        ],
+      },
+      {
+        id: 'what-to-include',
+        heading: 'What should a research proposal include?',
+        blocks: [
+          { p: 'Sheffield says most proposals need at least an introduction, a literature review, a research design and a reference list, and that student proposals often sit between 500 and 1,500 words. Larger projects can be longer. Your handbook comes first if it names a different shape.' },
+          {
+            table: {
+              head: ['Part', 'What it has to do', 'A common slip'],
+              rows: [
+                ['Introduction', 'Say what you will study and why the reader should care', 'A topic with no question'],
+                ['Literature review', 'Show the main ideas and where your project fits', 'A list of summaries with no link to your question'],
+                ['Research design', 'Name the method and defend why it can answer the question', 'A list of methods with no reason'],
+                ['Feasibility', 'Show time, access and ethics can be handled', 'A plan that needs data you cannot get'],
+              ],
+            },
+          },
+          { p: 'Hull suggests a working title that names the topic, the focus, the context and, if useful, the method. The title can change later. The question should not stay wide while you write. For the review section, see [how to structure a literature review](/blogs/how-to-structure-a-literature-review). Sources, read on 2 January 2027: [University of Sheffield, how to write a research proposal](https://sheffield.ac.uk/study-skills/research/methods/proposal) and [University of Hull Library, research proposals](https://libguides.hull.ac.uk/other/proposals).' },
+        ],
+      },
+      {
+        id: 'what-we-do-not-do',
+        heading: 'What will you not do?',
+        blocks: [
+          { p: 'We do not write the proposal, invent a gap in the literature, or choose a method you cannot carry out. We can test whether the question is too wide and comment on a draft you wrote. After the proposal is approved, [thesis and dissertation guidance](/thesis-dissertation-guidance) covers the later chapters. Our [academic integrity policy](/academic-integrity) states the limits.' },
+        ],
+      },
+    ],
+    faqs: [
+      { q: 'Will you write my research proposal?', a: 'No. We help you narrow the topic and comment on a proposal you wrote.' },
+      { q: 'Can you choose my research question?', a: 'We can test whether a question is too wide or too narrow. You choose the final question.' },
+      { q: 'Do I need a full literature review in a proposal?', a: 'Usually not. Sheffield says you need an overview of the key research, not the full review you will write later.' },
+      { q: 'How is the price set?', a: 'Each job is quoted from the level, length and deadline. The price is confirmed before work starts.' },
+      { q: 'What should I send?', a: 'Send the brief, any topic ideas, the word limit, the deadline, and a draft if you have one.' },
+    ],
+    related: ['thesis-dissertation-guidance', 'research-paper-guidance', 'academic-editing'],
+    cta: {
+      heading: 'Send the proposal brief',
+      text: 'Send the brief, your topic and the deadline. We will say what we can help with and what it would cost.',
+    },
+  },
+
+  'personal-statement-cv-editing': {
+    heading: 'Personal statement and CV editing for documents you wrote',
+    intro:
+      'Get feedback on the clarity, structure and language of a personal statement or CV that is already yours. We do not write the application.',
+    asideHeading: 'The facts have to stay yours',
+    asideText:
+      'An editor can make your own experience easier to read. An editor cannot add jobs, grades or achievements you do not have.',
+    highlights: [
+      'Your own draft, edited for clarity',
+      'UCAS questions checked as one statement',
+      'CV layout checked against the role',
+    ],
+    sections: [
+      {
+        id: 'personal-statement',
+        heading: 'What does personal statement editing include?',
+        blocks: [
+          { p: 'UCAS says a personal statement is your chance to talk about yourself beyond grades. The current UCAS format uses three questions, each with a minimum of 350 characters, and a 4,000 character limit across the whole statement, including spaces. Admissions staff still read the answers as one statement, so the same evidence should not be repeated in every answer.' },
+          {
+            list: [
+              '**Question 1:** why you want to study the course or subject.',
+              '**Question 2:** how your qualifications and studies have prepared you.',
+              '**Question 3:** what else you have done outside education, and why those experiences are useful.',
+            ],
+          },
+          { p: 'UCAS advice includes being specific, avoiding clichés and other people’s quotations, not exaggerating, and proofreading more than once. UCAS also says not to copy and paste, and not to share the statement widely. We edit a draft you wrote. We do not supply a statement for you to paste into UCAS.' },
+          { p: 'UCAS currently tells applicants to submit by the 13 January deadline for equal consideration. Check the live UCAS page before you rely on that date, because deadlines can change. Source: [UCAS, how to write your personal statement](https://www.ucas.com/applying/applying-to-university/writing-your-personal-statement/how-to-write-your-personal-statement), read on 2 January 2027. The hub page is [Writing your personal statement](https://www.ucas.com/applying/applying-to-university/writing-your-personal-statement).' },
+        ],
+      },
+      {
+        id: 'cv-editing',
+        heading: 'What does CV editing include?',
+        blocks: [
+          { p: 'CV editing checks whether a reader can find the relevant facts quickly. The University of Sheffield Careers service says a UK CV for most placement and graduate roles is usually two sides of A4, uses a clear typeface, keeps headings consistent, and puts the most relevant information first. Sheffield also says a UK CV should not include a photo, and that spelling mistakes can get a CV rejected.' },
+          { p: 'The University of Edinburgh Careers Service likewise treats a two-page UK CV as standard, advises reverse chronological order, and says you do not need a picture, date of birth, gender or nationality. Edinburgh notes there is no single right CV, but a strong one is easy to read, clearly structured and tailored to the organisation.' },
+          {
+            table: {
+              head: ['Check', 'What we look for', 'What we do not add'],
+              rows: [
+                ['Relevance', 'The first page matches the role or course', 'Jobs or grades you did not earn'],
+                ['Evidence', 'Duties are turned into what you did and what changed', 'Achievements you cannot explain'],
+                ['Layout', 'Headings, dates and bullets stay consistent', 'A copied template that hides your facts'],
+                ['Language', 'Spelling, grammar and unclear lines', 'A new career story that is not yours'],
+              ],
+            },
+          },
+          { p: 'Sources, read on 2 January 2027: [University of Sheffield, writing a CV](https://sheffield.ac.uk/careers/support/apply/cv/writing) and [University of Edinburgh, building your CV](https://careers.ed.ac.uk/cvs-and-applications/building-your-cv). If the employer or university asks for a different length or format, that instruction comes first.' },
+        ],
+      },
+      {
+        id: 'what-we-do-not-do',
+        heading: 'What will you not do?',
+        blocks: [
+          { p: 'We do not write a personal statement or CV from notes, invent experience, or submit an application. We comment on a draft you wrote and explain what to change. If you want language checked only, that is closer to [academic proofreading](/academic-proofreading). Our [academic integrity policy](/academic-integrity) still applies to application documents.' },
+        ],
+      },
+    ],
+    faqs: [
+      { q: 'Will you write my personal statement?', a: 'No. We edit a statement you wrote, so the experiences and the wording stay yours.' },
+      { q: 'Has the UCAS personal statement changed?', a: 'Yes. UCAS now uses three questions, each with at least 350 characters, and a 4,000 character limit for the whole statement, including spaces.' },
+      { q: 'Can you add experience to my CV?', a: 'No. We can help you describe experience you have. We do not invent roles, dates or results.' },
+      { q: 'Do you edit CVs for jobs outside the UK?', a: 'We can edit for clarity. Length and photo rules differ by country, so send the employer’s instructions if you have them.' },
+      { q: 'How is the price set?', a: 'Each job is quoted from the document length and the deadline. The price is confirmed before work starts.' },
+    ],
+    related: ['academic-proofreading', 'academic-editing', 'assignment-help'],
+    cta: {
+      heading: 'Send the draft you wrote',
+      text: 'Send the personal statement or CV, the course or role, and the deadline. We will say what editing is possible and what it would cost.',
+    },
+  },
 }
