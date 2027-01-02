@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { ArrowRight, MessageCircle } from 'lucide-react'
-import { img } from '../data/images'
+import { img, imageSize } from '../data/images'
 import { brand } from '../data/brand'
 
 export default function CTABanner() {
@@ -20,6 +20,7 @@ export default function CTABanner() {
             alt="Student studying with confidence"
             className="absolute inset-0 -z-10 img-cover opacity-30"
             loading="lazy"
+            {...imageSize(img.studentRelaxing)}
           />
 
           <div className="absolute inset-0 -z-10 bg-gradient-to-r from-ink-950 via-ink-950/90 to-ink-950/40" />

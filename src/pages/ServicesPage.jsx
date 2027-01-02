@@ -4,7 +4,7 @@ import { ArrowUpRight } from 'lucide-react'
 import Seo from '../components/Seo'
 import PageHeader from '../components/PageHeader'
 import { servicesContent } from '../data/servicesContent'
-import { img, servicePhotos } from '../data/images'
+import { img, servicePhotos, imageSize } from '../data/images'
 
 const serviceGroups = [
   {
@@ -149,6 +149,7 @@ export default function ServicesPage() {
                               alt={photo.alt}
                               loading="lazy"
                               className="img-cover transition-transform duration-700 group-hover:scale-105"
+                              {...imageSize(photo.src)}
                             />
 
                             <div className="absolute inset-0 bg-gradient-to-t from-ink-950/90 via-ink-950/25 to-transparent" />

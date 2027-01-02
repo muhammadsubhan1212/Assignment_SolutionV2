@@ -8,7 +8,7 @@ import {
   MessageCircle,
   CheckCircle2,
 } from 'lucide-react'
-import { img } from '../data/images'
+import { img, imageSize } from '../data/images'
 
 const ease = [0.16, 1, 0.3, 1]
 
@@ -144,6 +144,7 @@ export default function Hero() {
               alt="Academic research, study materials and professional educational support"
               className="img-cover ken-burns"
               fetchPriority="high"
+              {...imageSize(img.hero)}
             />
             <div className="absolute inset-0 bg-gradient-to-t from-ink-950/60 via-transparent to-transparent" />
           </div>

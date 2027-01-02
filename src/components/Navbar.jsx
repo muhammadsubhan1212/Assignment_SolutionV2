@@ -40,6 +40,8 @@ function Logo({ onClick }) {
       <img
         src="/logo-mark-white.png"
         alt=""
+        width="221"
+        height="184"
         className="h-9 w-auto transition-transform duration-300 group-hover:-rotate-3"
       />
 

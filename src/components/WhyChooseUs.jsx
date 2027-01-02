@@ -6,7 +6,7 @@ import {
   Lightbulb,
   Target,
 } from 'lucide-react'
-import { whyPhotos, img } from '../data/images'
+import { whyPhotos, img, imageSize } from '../data/images'
 import SectionHeading from './SectionHeading'
 
 const items = [
@@ -51,6 +51,7 @@ export default function WhyChooseUs() {
                 alt="Student developing academic skills"
                 loading="lazy"
                 className="aspect-[3/4] img-cover"
+                {...imageSize(whyPhotos[0] || img.studentConsulting)}
               />
             </div>
 
@@ -61,6 +62,7 @@ export default function WhyChooseUs() {
                   alt="Academic notes and study materials"
                   loading="lazy"
                   className="aspect-square img-cover"
+                  {...imageSize(whyPhotos[2] || img.editorDocs)}
                 />
               </div>
 
@@ -70,6 +72,7 @@ export default function WhyChooseUs() {
                   alt="Student receiving educational guidance"
                   loading="lazy"
                   className="aspect-[4/5] img-cover"
+                  {...imageSize(img.studentConsulting2)}
                 />
               </div>
             </div>

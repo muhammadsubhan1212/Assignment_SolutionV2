@@ -4,7 +4,7 @@ import {
   MessageSquareText,
   GraduationCap,
 } from 'lucide-react'
-import { img } from '../data/images'
+import { img, imageSize } from '../data/images'
 import SectionHeading from './SectionHeading'
 
 const features = [
@@ -68,6 +68,7 @@ export default function Features() {
                     alt={feature.alt}
                     loading="lazy"
                     className="img-cover transition-transform duration-700 group-hover:scale-105"
+                    {...imageSize(feature.image)}
                   />
 
                   <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-[11px] font-bold tracking-wider text-ink-950 backdrop-blur">

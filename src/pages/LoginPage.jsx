@@ -7,7 +7,7 @@ import Seo from '../components/Seo'
 import { Field, Input } from '../components/Field'
 import { useAuth } from '../context/AuthContext'
 import { isValidEmail, getInitials } from '../utils/helpers'
-import { img } from '../data/images'
+import { img, imageSize } from '../data/images'
 
 export default function LoginPage() {
   const {
@@ -55,6 +55,7 @@ export default function LoginPage() {
             src={img.studentPhone}
             alt=""
             className="absolute inset-0 h-full w-full object-cover"
+            {...imageSize(img.studentPhone)}
           />
 
           <div className="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/70 to-ink-950/40 lg:bg-gradient-to-r lg:from-ink-950/30 lg:via-ink-950/55 lg:to-ink-950/80" />

@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { ChevronRight } from 'lucide-react'
-import { img } from '../data/images'
+import { img, imageSize } from '../data/images'
 
 export default function PageHeader({
   eyebrow,
@@ -15,7 +15,7 @@ export default function PageHeader({
 
   return (
     <section className="relative isolate overflow-hidden bg-ink-950">
-      <img src={image} alt="" className="absolute inset-0 img-cover opacity-40" />
+      <img src={image} alt="" className="absolute inset-0 img-cover opacity-40" {...imageSize(image)} />
       <div className="absolute inset-0 bg-gradient-to-r from-ink-950 via-ink-950/88 to-ink-950/55" />
       <div className="absolute inset-0" style={{ background: 'radial-gradient(ellipse 60% 70% at 100% 0%, rgba(184,149,106,0.22), transparent 60%)' }} />
 

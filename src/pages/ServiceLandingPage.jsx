@@ -8,7 +8,7 @@ import { ArticleSections } from '../components/ArticleBody'
 import { SITE, ORG_ID, breadcrumbs, faqPage } from '../utils/schema'
 import { getServiceBySlug, allServiceEntries } from '../data/servicesContent'
 import { serviceGuides } from '../data/serviceGuides'
-import { img, servicePhotos } from '../data/images'
+import { img, servicePhotos, imageSize } from '../data/images'
 
 export default function ServiceLandingPage() {
   const { slug } = useParams()
@@ -90,6 +90,7 @@ export default function ServiceLandingPage() {
               src={img.studentWriting}
               alt=""
               className="absolute inset-0 h-full w-full object-cover opacity-30"
+              {...imageSize(img.studentWriting)}
             />
 
             <div className="absolute inset-0 bg-gradient-to-br from-ink-950 via-ink-950/90 to-ink-900/70" />
@@ -286,6 +287,7 @@ export default function ServiceLandingPage() {
                           alt=""
                           loading="lazy"
                           className="img-cover"
+                          {...imageSize(photo.src)}
                         />
                       </div>
 

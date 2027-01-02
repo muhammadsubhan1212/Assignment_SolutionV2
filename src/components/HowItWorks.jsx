@@ -7,7 +7,7 @@ import {
   BookOpen,
   Lightbulb,
 } from 'lucide-react'
-import { img } from '../data/images'
+import { img, imageSize } from '../data/images'
 import SectionHeading from './SectionHeading'
 
 const steps = [
@@ -130,6 +130,7 @@ export default function HowItWorks() {
             alt="Student working on their academic development"
             loading="lazy"
             className="h-56 w-full object-cover sm:h-72 lg:h-80"
+            {...imageSize(img.studentConsulting)}
           />
 
           <div className="absolute inset-0 bg-gradient-to-r from-ink-950/90 via-ink-950/50 to-transparent" />

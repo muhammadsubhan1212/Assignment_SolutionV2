@@ -97,6 +97,8 @@ export default function Footer() {
               <img
                 src="/logo-mark-white.png"
                 alt=""
+                width="221"
+                height="184"
                 className="h-10 w-auto transition-transform duration-300 group-hover:-rotate-3"
               />
 

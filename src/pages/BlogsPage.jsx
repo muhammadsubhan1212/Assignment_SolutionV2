@@ -7,7 +7,7 @@ import { blogPosts as allPosts } from '../data/blogs'
 
 const blogPosts = [...allPosts].sort((a, b) => b.date.localeCompare(a.date))
 import { formatDate } from '../utils/helpers'
-import { img } from '../data/images'
+import { img, imageSize } from '../data/images'
 
 const blogPhotos = [
   img.woodDesk,
@@ -61,6 +61,7 @@ export default function BlogsPage() {
                     src={blogPhotos[0]}
                     alt=""
                     className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    {...imageSize(blogPhotos[0])}
                   />
                   <div className="absolute inset-0 bg-ink-950/55" />
                   <div className="absolute inset-x-0 bottom-0 p-8">
@@ -122,6 +123,7 @@ export default function BlogsPage() {
                           alt=""
                           loading="lazy"
                           className="img-cover transition-transform duration-700 group-hover:scale-105"
+                          {...imageSize(photo)}
                         />
                       </div>
 

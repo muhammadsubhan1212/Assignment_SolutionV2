@@ -12,7 +12,7 @@ import {
 import Seo from '../components/Seo'
 import Accordion from '../components/Accordion'
 import { SITE, ORG_ID, breadcrumbs, faqPage } from '../utils/schema'
-import { img, servicePhotos } from '../data/images'
+import { img, servicePhotos, imageSize } from '../data/images'
 import { allServiceEntries } from '../data/servicesContent'
 
 const SEO_TITLE = 'Academic Editing'
@@ -145,6 +145,7 @@ export default function AcademicEditingPage() {
               src={img.editorDocs}
               alt="Editor reviewing an academic document on screen"
               className="absolute inset-0 h-full w-full object-cover opacity-30"
+              {...imageSize(img.editorDocs)}
             />
             <div className="absolute inset-0 bg-gradient-to-br from-ink-950 via-ink-950/90 to-ink-900/70" />
 
@@ -594,6 +595,7 @@ export default function AcademicEditingPage() {
                             alt=""
                             loading="lazy"
                             className="img-cover"
+                            {...imageSize(photo.src)}
                           />
                         </div>
                         <div className="min-w-0 flex-1">

@@ -6,7 +6,7 @@ import ArticleBody from '../components/ArticleBody'
 import { getPostBySlug, blogPosts } from '../data/blogs'
 import { formatDate } from '../utils/helpers'
 import { SITE, ORG_ID, breadcrumbs, faqPage } from '../utils/schema'
-import { img } from '../data/images'
+import { img, imageSize } from '../data/images'
 
 const relatedPhotos = [
   img.woodDesk,
@@ -201,6 +201,7 @@ export default function BlogPostPage() {
                       alt=""
                       loading="lazy"
                       className="img-cover transition-transform duration-700 group-hover:scale-105"
+                      {...imageSize(relatedPhotos[i % relatedPhotos.length])}
                     />
                   </div>
 

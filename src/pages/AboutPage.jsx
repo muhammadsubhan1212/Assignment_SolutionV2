@@ -3,7 +3,7 @@ import { Check, BookOpen, GraduationCap, Lightbulb, ShieldCheck } from 'lucide-r
 import Seo from '../components/Seo'
 import PageHeader from '../components/PageHeader'
 import { Link } from 'react-router-dom'
-import { img, whyPhotos } from '../data/images'
+import { img, whyPhotos, imageSize } from '../data/images'
 
 const values = [
   'Helping students understand challenging academic concepts',
@@ -140,6 +140,7 @@ export default function AboutPage() {
                     alt="Educational learning and study support"
                     loading="lazy"
                     className="img-cover"
+                    {...imageSize(mosaic[0])}
                   />
                 </div>
 
@@ -149,6 +150,7 @@ export default function AboutPage() {
                     alt="Academic study environment"
                     loading="lazy"
                     className="img-cover"
+                    {...imageSize(mosaic[1])}
                   />
                 </div>
               </div>
@@ -160,6 +162,7 @@ export default function AboutPage() {
                     alt="Student learning resources"
                     loading="lazy"
                     className="img-cover"
+                    {...imageSize(mosaic[2])}
                   />
                 </div>
 
@@ -169,6 +172,7 @@ export default function AboutPage() {
                     alt="Academic learning environment"
                     loading="lazy"
                     className="img-cover"
+                    {...imageSize(mosaic[3])}
                   />
                 </div>
               </div>

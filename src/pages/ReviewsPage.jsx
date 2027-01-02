@@ -9,7 +9,7 @@ import {
 import { Link } from 'react-router-dom'
 import Seo from '../components/Seo'
 import PageHeader from '../components/PageHeader'
-import { img } from '../data/images'
+import { img, imageSize } from '../data/images'
 
 const principles = [
   {
@@ -67,6 +67,7 @@ export default function ReviewsPage() {
           alt=""
           className="absolute inset-0 img-cover opacity-30"
           loading="lazy"
+          {...imageSize(img.library2)}
         />
 
         <div className="absolute inset-0 bg-gradient-to-r from-ink-950 via-ink-950/95 to-ink-950/75" />

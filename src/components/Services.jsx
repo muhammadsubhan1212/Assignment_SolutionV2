@@ -11,7 +11,7 @@ import {
   Languages,
 } from 'lucide-react'
 import { allServiceEntries } from '../data/servicesContent'
-import { servicePhotos, img } from '../data/images'
+import { servicePhotos, img, imageSize } from '../data/images'
 import SectionHeading from './SectionHeading'
 
 const icons = [
@@ -63,6 +63,7 @@ export default function Services() {
                 alt="Student studying and developing academic skills"
                 loading="lazy"
                 className="absolute inset-0 img-cover transition-transform duration-700 group-hover:scale-105"
+                {...imageSize(img.studentWriting)}
               />
 
               <div className="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/55 to-ink-950/10" />

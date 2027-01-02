@@ -86,7 +86,7 @@ export default function LiveChatWidget() {
           >
             <div className="flex items-center gap-3 bg-ink-950 px-5 py-4">
               <div className="flex h-9 w-9 items-center justify-center bg-white/10">
-                <img src="/logo-mark-white.png" alt="" className="h-5 w-auto" />
+                <img src="/logo-mark-white.png" alt="" width="221" height="184" className="h-5 w-auto" />
               </div>
               <div className="min-w-0 flex-1">
                 <p className="text-[13px] font-semibold tracking-tight text-white">{brand.name}</p>
