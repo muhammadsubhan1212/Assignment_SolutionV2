@@ -22,7 +22,7 @@ const SEO_DESC =
 const faqs = [
   {
     q: 'What is the difference between proofreading and editing?',
-    a: 'Proofreading focuses on surface-level errors: grammar, spelling, punctuation, capitalisation and typographical mistakes. Editing goes deeper, addressing sentence structure, clarity, flow and academic tone. We offer both as separate services so you can choose the level of feedback you need.',
+    a: 'Proofreading focuses on surface-level errors: grammar, spelling, punctuation, capitalisation and typographical mistakes. Editing goes deeper, addressing sentence structure, clarity, flow and academic tone. The free guide Proofreading vs editing explains which stage comes first. We offer both as separate services so you can choose the level of feedback you need.',
   },
   {
     q: 'Will you change the meaning or arguments in my work?',
@@ -192,7 +192,12 @@ export default function AcademicProofreadingPage() {
                 Even strong arguments lose marks when grammar errors,
                 inconsistent spelling or missing punctuation distract the
                 reader. A professional proofread catches what spell-check
-                misses and gives your work the finish it deserves.
+                misses and gives your work the finish it deserves. If the
+                structure is still moving, start with editing. The guide{' '}
+                <Link to="/blogs/proofreading-vs-editing" className="font-semibold text-brass-700 underline">
+                  proofreading vs editing
+                </Link>{' '}
+                shows which stage comes first.
               </p>
               <ul className="mt-7 space-y-4">
                 {[

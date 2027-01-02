@@ -896,6 +896,118 @@ export const blogPosts = [
       { q: 'What if I cannot find a research gap?', a: 'Narrow the question. A crowded field can still have a smaller opening: a group, place, method or time period that the main studies did not cover. If the brief is a stand-alone review, you may not need a gap at all. You still need a conclusion about what the literature shows.' },
     ],
   },
+  {
+    slug: 'proofreading-vs-editing',
+    title: 'Proofreading vs Editing: What Is the Difference?',
+    seoTitle: 'Proofreading vs Editing: What Is the Difference?',
+    seoDescription:
+      'Proofreading checks grammar, spelling and punctuation after the draft is finished. Editing checks structure, clarity and evidence first. See which one you need.',
+    date: '2027-01-02',
+    category: 'Writing Craft',
+    author: 'Assignment Solution Editorial',
+    excerpt:
+      'Editing and proofreading are different stages. Editing looks at structure, clarity and evidence. Proofreading looks at surface errors, and it comes last.',
+    sections: [
+      {
+        id: 'what-is-the-difference',
+        heading: 'What is the difference between proofreading and editing?',
+        blocks: [
+          { p: 'Editing and proofreading are not the same job. The [UNC Writing Center](https://writingcenter.unc.edu/tips-and-tools/editing-and-proofreading/) says they are two stages of revision: both need careful reading, but they look at different things. Editing starts when the first draft is done and asks whether the paper is organised, whether the evidence supports the claim, and whether each sentence is clear. Proofreading is the last stage. It looks for surface errors such as spelling, grammar and punctuation, after the other revisions are finished.' },
+          { p: '[Purdue OWL](https://owl.purdue.edu/owl/general_writing/the_writing_process/proofreading/index.html) describes proofreading as a search for inconsistencies, grammatical errors, style problems and spelling. It also says to leave time after you finish writing, even twenty minutes, so you can see the page instead of the version in your head. Your assignment brief and department handbook come before this guide if they disagree with it.' },
+          {
+            table: {
+              head: ['', 'Editing', 'Proofreading'],
+              rows: [
+                ['When it happens', 'After a draft exists, while the argument can still move', 'After the content has stopped changing'],
+                ['Main question', 'Does the paper do what the brief asks, and can a reader follow it?', 'Are the sentences correct on the page?'],
+                ['Typical changes', 'Order, missing evidence, unclear sentences, tone, paragraph focus', 'Spelling, punctuation, grammar, capital letters, repeated words'],
+                ['What it does not do', 'Write the paper or add sources you have not read', 'Rebuild the argument'],
+                ['A useful sign you need it', 'A marker said the structure or clarity was weak', 'A marker said the ideas were fine but the language was careless'],
+              ],
+            },
+          },
+        ],
+      },
+      {
+        id: 'what-editing-covers',
+        heading: 'What does editing cover?',
+        blocks: [
+          { p: 'UNC groups editing into content, overall structure, paragraph structure, clarity, style and citations. In plain terms: check that the paper answers the brief, that the claim is stated, that each section supports that claim, that each paragraph has one main point, and that a reader can tell what each sentence means. Citations are part of editing when a source is missing or a paraphrase is too close to the original.' },
+          { p: 'Editing can change wording. It should not replace your argument with someone else\'s. If a sentence is hard to follow, the editor should show a clearer version of the same point, or mark the problem and explain it, so you can rewrite it. If the research itself is missing, editing cannot invent it.' },
+          {
+            example: {
+              title: 'A labelled example, not a real student paper',
+              lines: [
+                'Draft: “Many studies show social media is bad and also the method was interviews with students and the results were mixed but it is important.”',
+                'Editing note: This sentence holds three jobs. Split them. First, state the claim. Second, say what the studies actually found, including the mixed results. Third, move the method to the paragraph that describes how the studies were done.',
+                'Proofreading note: There is nothing to correct for spelling until that sentence has been rewritten. Fixing the comma would not fix the problem.',
+              ],
+            },
+          },
+        ],
+      },
+      {
+        id: 'what-proofreading-covers',
+        heading: 'What does proofreading cover?',
+        blocks: [
+          { p: 'Proofreading looks at the finished sentences. UNC says to do it only after the other editing is done, and not to rely only on a spell checker. A checker misses real words in the wrong place, such as “their” and “there”. Purdue and UNC both suggest reading slowly, reading aloud, and reading from the end so the argument does not hide the mistakes.' },
+          { p: 'A practical proofreading pass checks one kind of error at a time: spelling, then punctuation, then agreement, then capital letters, then names and numbers. Doing all of them in one fast read is how errors survive. References can be checked in the same late stage if the text is no longer moving. Our [APA 7 guide](/blogs/apa-7-referencing-guide) is the place for that style.' },
+        ],
+      },
+      {
+        id: 'which-one-you-need',
+        heading: 'Which one do you need?',
+        blocks: [
+          { p: 'If the draft still has gaps, a weak order, or sentences a reader has to guess at, start with editing. If the argument is settled and you want a last check of language before you submit, proofreading is enough. Paying for proofreading on a draft you are about to rewrite wastes the work, because the sentences will change.' },
+          {
+            table: {
+              head: ['Your situation', 'Start with', 'Why'],
+              rows: [
+                ['The marker said “unclear” or “structure”', 'Editing', 'The problem is how the ideas are arranged'],
+                ['The marker circled spelling and commas', 'Proofreading', 'The ideas were accepted'],
+                ['You finished the draft this morning and the deadline is tonight', 'A short proofreading pass on the conclusion and the first page', 'There is no time for a full edit; those pages are read first'],
+                ['You are still adding sources', 'Neither, yet', 'Finish the draft, then edit, then proofread'],
+                ['You are not sure which problem you have', 'Ask for a look at one chapter', 'A short sample shows whether the issue is structure or surface errors'],
+              ],
+            },
+          },
+          { p: 'We offer both as separate support. [Academic editing](/academic-editing) looks at clarity, flow and tone in a draft you wrote. [Academic proofreading](/academic-proofreading) checks grammar, spelling, punctuation and consistency. Neither service writes the assignment or adds sources you have not read. The price is quoted for the work. A showcase starting point is on the [pricing page](/pricing).' },
+        ],
+      },
+      {
+        id: 'how-to-do-it-yourself',
+        heading: 'How can you edit and proofread your own draft?',
+        blocks: [
+          { p: 'Leave a gap between writing and checking, as Purdue and UNC both recommend. Then edit first. Make a reverse outline: write the job of each paragraph in the margin. If two paragraphs do the same job, combine them. If a paragraph has no job, cut it or move the useful sentence. Read one sentence at a time from the end when you are checking clarity.' },
+          {
+            steps: [
+              'Compare the draft with the brief and the marking criteria. Mark anything the brief asked for that is missing.',
+              'Check the claim, then the order of sections. Move paragraphs before you polish sentences.',
+              'Read aloud. Mark sentences you stumble on. Those are editing problems, not proofreading problems.',
+              'Only then proofread. Use one pass for spelling, one for punctuation, and one for names, dates and numbers.',
+              'Check citations last, when you know which sentences will stay.',
+            ],
+          },
+          { p: 'If English is not your first language, the same order still applies. A grammar checker can point at possible problems. You still have to decide whether the suggestion keeps your meaning. UNC notes that grammar checkers miss errors and sometimes suggest the wrong fix.' },
+        ],
+      },
+      {
+        id: 'sources',
+        heading: 'Sources',
+        blocks: [
+          { p: 'These two pages were read on 2 January 2027. The UNC handout is written with a few deliberate errors so readers can practise; this article does not copy those errors. If your department guide says something different, follow the department.' },
+          { p: 'University of North Carolina Writing Center, “Editing and Proofreading”: [writingcenter.unc.edu/tips-and-tools/editing-and-proofreading](https://writingcenter.unc.edu/tips-and-tools/editing-and-proofreading/). Purdue OWL, “Proofreading”: [owl.purdue.edu](https://owl.purdue.edu/owl/general_writing/the_writing_process/proofreading/index.html).' },
+        ],
+      },
+    ],
+    faqs: [
+      { q: 'Should I proofread before I edit?', a: 'No. Proofreading comes after the content has stopped changing. If you fix commas in a paragraph you later delete, the time is wasted. The UNC Writing Center says to keep the two stages separate.' },
+      { q: 'Can a spell checker replace proofreading?', a: 'No. It misses real words used in the wrong place, and it cannot tell whether a sentence answers the brief. Use it as one tool, then read the page yourself.' },
+      { q: 'Is editing the same as rewriting my assignment?', a: 'No. Editing improves a draft you wrote. It can suggest clearer wording and a better order. It does not produce a new paper, add sources you have not read, or submit the work for you.' },
+      { q: 'What if I only have a few hours?', a: 'Edit the introduction and the conclusion first, because those are read closely, then proofread the first page and the reference list. Say in your notes what you did not have time to check.' },
+      { q: 'Which service should I ask for?', a: 'Ask for editing if the structure or clarity is the problem. Ask for proofreading if the argument is finished and you want a language check. If you are unsure, send one chapter and the marker’s comments. We will say which one fits before any work starts.' },
+    ],
+  },
 ]
 
 const stripMarks = (text) =>

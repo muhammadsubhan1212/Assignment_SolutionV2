@@ -268,4 +268,116 @@ export const serviceGuides = {
       text: 'Send us your subject, study level and the topic. We will tell you whether we have a suitable tutor and what it would cost.',
     },
   },
+
+  'assignment-help': {
+    heading: 'Assignment guidance for work you write yourself',
+    intro:
+      'Bring the brief, the marking criteria and whatever you have already written. We explain the task, help you plan, and give feedback on your own draft. We do not write the assignment.',
+    asideHeading: 'The brief comes first',
+    asideText:
+      'Most weak assignments start from a misunderstood instruction. We read the brief with you before we talk about the answer.',
+    highlights: [
+      'Brief and marking criteria explained',
+      'A plan you can follow',
+      'Feedback on a draft you wrote',
+    ],
+    sections: [
+      {
+        id: 'what-is-included',
+        heading: 'What does assignment guidance include?',
+        blocks: [
+          { p: 'Assignment guidance helps you understand what the task is asking, choose a workable approach, and improve a draft that is already yours. It can cover the instruction words, the structure, the evidence you need, and the comments a marker has already made.' },
+          {
+            list: [
+              '**The brief:** what “discuss”, “evaluate” or “compare” is asking you to do.',
+              '**The plan:** a section order you can write from, matched to the marking criteria.',
+              '**The draft:** comments on clarity, missing parts and whether the evidence supports the claim.',
+              '**The limits:** we do not write the answer, add sources you have not read, or submit the work.',
+            ],
+          },
+          { p: 'If the draft is finished and you only need language checked, [academic proofreading](/academic-proofreading) is the better fit. If the sentences are hard to follow, [academic editing](/academic-editing) goes further than a spelling check. The free guide [proofreading vs editing](/blogs/proofreading-vs-editing) explains the difference.' },
+        ],
+      },
+      {
+        id: 'who-is-it-for',
+        heading: 'Who is assignment guidance for?',
+        blocks: [
+          { p: 'It suits students who have a brief and some time, but are unsure how to start or how to use feedback. That includes first assignments in a new subject, students returning after a gap, and students whose last marker said the structure was unclear.' },
+        ],
+      },
+      {
+        id: 'what-to-send',
+        heading: 'What should you send?',
+        blocks: [
+          { p: 'Send the brief, the marking criteria, the word limit, the deadline, and any draft or notes you already have. If a marker commented on earlier work, send that too. We quote the job before any work starts. A showcase starting point is on the [pricing page](/pricing).' },
+        ],
+      },
+    ],
+    faqs: [
+      { q: 'Will you write my assignment?', a: 'No. We explain the brief, help you plan, and comment on writing that is yours. We do not produce an assignment for you to submit.' },
+      { q: 'Can you help if I have not started?', a: 'Yes. We can turn the brief into a plan and a section order. You still write the draft.' },
+      { q: 'Do you cover every subject?', a: 'We cover the subjects listed on the subjects page, including business, computing, engineering, health, law and the social sciences. If a brief is outside what we can support, we say so before you pay.' },
+      { q: 'How is the price set?', a: 'Each job is quoted from the subject, level, length and deadline. The price is confirmed before work starts.' },
+      { q: 'Can I add proofreading at the end?', a: 'Yes, after the content has stopped changing. Proofreading a draft you are about to rewrite is wasted. See proofreading vs editing for the order.' },
+    ],
+    related: ['essay-guidance', 'academic-editing', 'online-tutoring'],
+    cta: {
+      heading: 'Send the brief',
+      text: 'Send the assignment instructions, your level and the deadline. We will say what we can help with and what it would cost.',
+    },
+  },
+
+  'thesis-dissertation-guidance': {
+    heading: 'Thesis and dissertation guidance for your own project',
+    intro:
+      'Get help with the structure, the research question, the chapter order and feedback on chapters you have written. We do not write the thesis.',
+    asideHeading: 'One chapter at a time',
+    asideText:
+      'A full thesis is too large to fix in one pass. We work from the question and the current chapter, then you revise before the next one.',
+    highlights: [
+      'Research question and chapter map',
+      'Feedback on chapters you wrote',
+      'No ghostwriting',
+    ],
+    sections: [
+      {
+        id: 'what-is-included',
+        heading: 'What does thesis guidance include?',
+        blocks: [
+          { p: 'Thesis and dissertation guidance helps you keep a long project pointed at one question. We look at the proposal or the current chapter, the order of the argument, and whether the method matches the question. You keep the writing.' },
+          {
+            table: {
+              head: ['Stage', 'What we look at', 'What you still do'],
+              rows: [
+                ['Before writing', 'Whether the question can be answered in the time and word limit', 'Choose the question and the sources'],
+                ['Literature review', 'Whether sources are grouped, not listed one by one', 'Read the sources and write the synthesis'],
+                ['Method', 'Whether the method can answer the question', 'Collect and record the data'],
+                ['Draft chapter', 'Clarity, order and missing links to the question', 'Revise the chapter'],
+              ],
+            },
+          },
+          { p: 'For the review chapter, start with the free guide [how to structure a literature review](/blogs/how-to-structure-a-literature-review). For week-by-week pacing, see [time management for thesis season](/blogs/time-management-for-thesis-season).' },
+        ],
+      },
+      {
+        id: 'what-we-do-not-do',
+        heading: 'What will you not do?',
+        blocks: [
+          { p: 'We do not write chapters, invent data, add sources you have not read, or contact your supervisor as if we were you. Universities differ on what outside help is allowed. Check your own rules. Our [academic integrity policy](/academic-integrity) states the limits we keep in every case.' },
+        ],
+      },
+    ],
+    faqs: [
+      { q: 'Can you write a dissertation chapter for me?', a: 'No. We can comment on a chapter you wrote and explain what to change. The sentences stay yours.' },
+      { q: 'Can you help with the research question?', a: 'Yes. We can test whether a question is too wide for the word limit and suggest how to narrow it. You choose the final question.' },
+      { q: 'Do you analyse my data?', a: 'We can explain a method and look at whether your write-up matches the method. We do not invent results or run analysis you then submit as your own without understanding it.' },
+      { q: 'How long does feedback take?', a: 'It depends on the chapter length and the deadline. We confirm the time in the quote, before work starts.' },
+      { q: 'Is tutoring included?', a: 'Thesis guidance is feedback on your project. If you need teaching on a method, [online tutoring](/online-tutoring) is quoted separately.' },
+    ],
+    related: ['research-proposal-guidance', 'research-paper-guidance', 'academic-editing'],
+    cta: {
+      heading: 'Which chapter are you on?',
+      text: 'Send the question, the word limit and the chapter you are writing. We will say what feedback is possible and what it would cost.',
+    },
+  },
 }
