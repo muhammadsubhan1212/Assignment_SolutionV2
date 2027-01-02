@@ -12,7 +12,6 @@ import {
   ArrowRight,
 } from 'lucide-react'
 import { brand, navLinks, serviceNavGroups } from '../data/brand'
-import CurrencySelector from './CurrencySelector'
 import AnnouncementBar from './AnnouncementBar'
 
 const DARK_HERO_ROUTES = [
@@ -183,8 +182,6 @@ export default function Navbar() {
             </div>
 
             <div className="hidden items-center gap-2 lg:flex">
-              <CurrencySelector variant="onDark" />
-
               <Link
                 to="/login"
                 className="rounded-full px-3 py-2 text-[13.5px] font-medium text-white/75 transition-colors hover:text-white"
@@ -336,13 +333,6 @@ function MobileMenu({ isActive, onClose }) {
             )
           )}
         </ul>
-
-        <div className="mt-6 flex items-center justify-between">
-          <span className="text-[12px] font-medium text-white/50">
-            Show prices in
-          </span>
-          <CurrencySelector variant="onDark" />
-        </div>
 
         <div className="mt-6 grid grid-cols-2 gap-3">
           <Link

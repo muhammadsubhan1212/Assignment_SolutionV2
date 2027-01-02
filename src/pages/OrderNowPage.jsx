@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
-import { motion } from 'framer-motion'
 import toast from 'react-hot-toast'
 import { ArrowRight, ShieldCheck, Clock, RefreshCw } from 'lucide-react'
 import Seo from '../components/Seo'
@@ -30,7 +29,7 @@ const trustItems = [
 
 export default function OrderNowPage() {
   const [submitting, setSubmitting] = useState(false)
-  const { formatPrice, currencyCode } = useCurrency()
+  const { currencyCode } = useCurrency()
 
   const {
     register,
@@ -63,15 +62,7 @@ export default function OrderNowPage() {
 
   const quote = useFare(levelId, deadlineId, words, paperType, 'words')
 
-  const {
-    total,
-    writingGross,
-    deskFee,
-    volumeSaved,
-    urgencyFee,
-    pages,
-    loading,
-  } = quote
+  const { total, pages } = quote
 
   const onSubmit = async (values) => {
     setSubmitting(true)
@@ -107,7 +98,7 @@ export default function OrderNowPage() {
     <>
       <Seo
         title="Order Academic Services | Assignment Solution"
-        description="Request assignment and coursework guidance, essay support, research assistance, dissertation editing, proofreading and academic services. Get an estimated price based on your requirements."
+        description="Request assignment and coursework guidance, essay support, research assistance, dissertation editing, proofreading and academic services. We confirm a custom price before any work starts."
         path="/order-now"
         keywords="assignment help, coursework guidance, essay support, research paper guidance, dissertation support, academic proofreading, academic editing, academic services, Assignment Solution"
       />
@@ -115,7 +106,7 @@ export default function OrderNowPage() {
       <PageHeader
         eyebrow="Our academic services"
         title="Tell us about your requirements"
-        subtitle="Select your service, subject, academic level and deadline. Your estimated price updates automatically. The initial payment is 50%, with the remaining balance due according to the agreed service terms."
+        subtitle="Select your service, subject, academic level and deadline. We reply with a price made for this work. Nothing starts until you agree."
         crumbs={[{ label: 'Order Now' }]}
         image={img.orderLaptop2}
       />
@@ -328,7 +319,7 @@ export default function OrderNowPage() {
               <div className="overflow-hidden rounded-[24px] bg-ink-950 shadow-[0_30px_70px_-24px_rgba(21,37,54,0.55)]">
                 <div className="border-b border-white/10 px-6 py-5">
                   <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-brass-300">
-                    Price estimate
+                    Your request
                   </p>
 
                   <h2 className="mt-1 font-heading text-lg font-bold tracking-tight text-white">
@@ -336,7 +327,7 @@ export default function OrderNowPage() {
                   </h2>
 
                   <p className="mt-1 text-[13px] text-white/50">
-                    Live price estimate based on your selected requirements.
+                    We will send a custom quote. The price is not fixed on this page.
                   </p>
                 </div>
 
@@ -360,52 +351,9 @@ export default function OrderNowPage() {
                     value={deadlines.find((d) => d.id === deadlineId)?.label}
                   />
 
-                  <div className="my-1 border-t border-white/10" />
-
-                  <Row
-                    label={`Service (${formatPrice(quote.ratePer100)}/100 words)`}
-                    value={loading ? '…' : formatPrice(writingGross)}
-                  />
-
-                  {volumeSaved > 0 && (
-                    <Row
-                      label="Volume adjustment"
-                      value={`−${formatPrice(volumeSaved)}`}
-                    />
-                  )}
-
-                  <Row
-                    label="Desk & QA"
-                    value={loading ? '…' : formatPrice(deskFee)}
-                  />
-
-                  {urgencyFee > 0 && (
-                    <Row
-                      label="Urgency"
-                      value={`+${formatPrice(urgencyFee)}`}
-                    />
-                  )}
-
-                  <div className="mt-4 flex items-baseline justify-between border-t border-white/10 pt-4">
-                    <span className="text-[13px] font-medium text-white/50">
-                      Estimated total
-                    </span>
-
-                    <motion.span
-                      key={loading ? 'l' : total}
-                      initial={{ opacity: 0.4, y: 3 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      className="font-heading text-2xl font-bold tabular-nums tracking-tight text-brass-300"
-                    >
-                      {loading ? '—' : formatPrice(total)}
-                    </motion.span>
-                  </div>
-
-                  {currencyCode !== 'USD' && !loading && (
-                    <p className="text-[11px] text-white/35">
-                      ≈ ${total.toFixed(2)} USD · payment processed in USD.
-                    </p>
-                  )}
+                  <p className="border-t border-white/10 pt-4 text-[13px] leading-relaxed text-white/70">
+                    Showcase starting point for document support: from PKR 3 per word. Your quote can be different.
+                  </p>
                 </div>
 
                 <div className="px-6 pb-6">

@@ -38,7 +38,7 @@ export const homeFaqs = [
   {
     question: 'How much do your academic services cost?',
     answer:
-      'Standard support costs PKR 3 to 4 per word (about USD 11 to 14 or GBP 8 to 11 per 1,000 words), and urgent work within 24 to 48 hours costs PKR 5 per word. Bulk orders like dissertations or several assignments get a lower package price. These prices are not fixed and we are happy to discuss them. See the Pricing page for every currency.',
+      'Each job is quoted for the subject, level, length and deadline. As a showcase, document support can start from PKR 3 per word. That is not a fixed rate. We confirm the price before any work starts.',
   },
   {
     question: 'Can you follow my university guidelines and referencing requirements?',

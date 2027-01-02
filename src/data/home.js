@@ -268,11 +268,11 @@ export const faqs = [
   },
   {
     q: 'Can you handle tight deadlines?',
-    a: 'Yes. Choose urgency options down to six hours when capacity allows. Faster timelines increase per-page rates accordingly.',
+    a: 'Yes. Choose urgency options down to six hours when capacity allows. A short deadline can change the quote, and we confirm the price before any work starts.',
   },
   {
     q: 'How do I start?',
-    a: 'Use the price calculator or Order Now form, share files and instructions, confirm the quote, and we assign a writer after payment confirmation.',
+    a: 'Use the Order Now form, share files and instructions, confirm the custom quote, and we assign a writer after payment confirmation.',
   },
   {
     q: 'Are revisions included?',

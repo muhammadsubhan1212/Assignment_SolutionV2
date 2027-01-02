@@ -118,7 +118,7 @@ export const serviceGuides = {
               '**Review and finish.** Fill in missing source details, check the corrections and ask about anything you do not understand.',
             ],
           },
-          { p: 'Standard support costs PKR 3 to 4 per word and urgent work, needed within 24 to 48 hours, costs PKR 5 per word. These rates are a starting guide and longer projects get a package price. The [pricing page](/pricing) shows approximate amounts in other currencies.' },
+          { p: 'The price is made for your paper, not copied from a public rate card. As a showcase, document support can start from PKR 3 per word. We confirm the amount after we see the length, deadline and referencing style. See the [pricing page](/pricing).' },
         ],
       },
       {
@@ -232,7 +232,7 @@ export const serviceGuides = {
         heading: 'How much does online tutoring cost?',
         blocks: [
           { p: 'Tutoring is quoted individually, because the price depends on the subject, your study level and how much support you want. Tutoring across a whole semester is priced as a package. Tell us your topic and budget and we will give you a price before you decide whether to go ahead.' },
-          { p: 'The per-word rates on our [pricing page](/pricing) are for document-based support such as proofreading. The same page lists the currencies we can quote in, including US dollars, pounds, euros, dirhams and riyals.' },
+          { p: 'Document support, such as proofreading, has a showcase starting point on the [pricing page](/pricing). Tutoring is always a separate quote. We can quote in US dollars, pounds, euros, dirhams, riyals or rupees.' },
         ],
       },
       {
